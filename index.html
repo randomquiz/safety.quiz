@@ -128,7 +128,7 @@
                             <div>
                                 <div class="text-[11px] text-slate-500 font-medium leading-tight">ผู้เข้าเยี่ยมชมเว็บไซต์</div>
                                 <div class="text-base sm:text-lg font-bold text-ocean-800 leading-tight">
-                                    <span id="public-visitor-count">-</span> <span class="text-xs font-normal text-slate-500">คน</span>
+                                    <span id="public-visitor-count">0</span> <span class="text-xs font-normal text-slate-500">คน</span>
                                 </div>
                             </div>
                         </div>
@@ -140,7 +140,7 @@
                             <div>
                                 <div class="text-[11px] text-slate-500 font-medium leading-tight">เข้าทำแบบทดสอบแล้ว</div>
                                 <div class="text-base sm:text-lg font-bold text-safety-800 leading-tight">
-                                    <span id="public-quiz-attempt-count">-</span> <span class="text-xs font-normal text-slate-500">ครั้ง</span>
+                                    <span id="public-quiz-attempt-count">0</span> <span class="text-xs font-normal text-slate-500">ครั้ง</span>
                                 </div>
                             </div>
                         </div>
@@ -1792,7 +1792,7 @@
                     "โรคพิษสารหนู"
                 ],
                 answer: 1,
-                explanation: "เมื่อลดความกดอากาศเร็วเกินไป ก๊าซไนโตรเจนที่ละลายอยู่ในเลือดและเนื้อเยื่อจะขยายตัวกลายเป็นฟองก๊าซอุดตันหลอดเลือดและข้อต่อ ทำให้เกิดอาการปวดข้ออย่างรุนแรง อัมพาต หรือเสียชีวิต เรียกว่า Decompression Sickness",
+                explanation: "เมื่อลดความดันเร็วเกินไป ก๊าซไนโตรเจนที่ละลายอยู่ในเลือดและเนื้อเยื่อจะขยายตัวกลายเป็นฟองก๊าซอุดตันหลอดเลือดและข้อต่อ ทำให้เกิดอาการปวดข้ออย่างรุนแรง อัมพาต หรือเสียชีวิต เรียกว่า Decompression Sickness",
                 wrongExplanations: [
                     "Heat Stroke เกิดจากความร้อนสูง ไม่เกี่ยวกับความกดอากาศ",
                     "",
@@ -2706,7 +2706,7 @@
             },
             {
                 id: 419, topicId: 4,
-                question: "หากต้องทำงานในพื้นที่ที่มีเสียงดังจัดมาก (เช่น 105 - 110 dB(A)) การสวมใส่อุปกรณ์ป้องกันเสียงแบบ 'Dual Protection' (ใส่ Ear Plugs ร่วมกับ Ear Muffs) จะช่วยเพิ่มการลดทอนเสียงได้อีกประมาณกี่เดซิเบลจากค่าตัวที่สูงกว่า?",
+                question: "หากต้องทำงานในพื้นที่ที่มีเสียงดังจัดมาก (เช่น 105 - 110 dB(A)) การสวมใส่อุปกรณ์ป้องกันเสียงแบบ 'Dual Protection' (ใส่ Ear Plugs คู่กับ Ear Muffs) จะช่วยเพิ่มการลดทอนเสียงได้อีกประมาณกี่เดซิเบลจากค่าตัวที่สูงกว่า?",
                 options: [
                     "เพิ่มได้อีก 5 dB",
                     "เพิ่มได้อีก 30 dB (นำค่า NRR สองตัวมาบวกกันตรงๆ)",
@@ -4131,7 +4131,7 @@
         }
     </script>
 
-    <!-- ==================== FIREBASE REAL-TIME ANALYTICS & ADMIN BACKEND ==================== -->
+    <!-- ==================== FIREBASE REAL-TIME ANALYTICS & EXTERNAL CLOUD FALLBACK ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -4147,21 +4147,74 @@
         let visitorId = null;
         let unsubVisitors = null;
         let unsubSessions = null;
+        let hasFirebasePublicCounters = false;
 
-        // สร้างหรือดึง Unique Visitor ID ประจำเบราว์เซอร์ (ไม่ใช้ localStorage เพื่อความปลอดภัยสูงสุดใน iFrame แต่ผูกกับ Auth UID + Session Fingerprint)
+        // ระบบสำรองตัวนับออนไลน์สำหรับเว็บจริงภายนอก (เช่น GitHub Pages) เมื่อไม่มี __firebase_config
+        const PUBLIC_COUNTER_NS = 'ohs-safety-quiz-randomquiz-2026';
+
+        function setPublicCounterDisplay(visitorVal, attemptVal) {
+            const vEl = document.getElementById('public-visitor-count');
+            const aEl = document.getElementById('public-quiz-attempt-count');
+            if (vEl && typeof visitorVal === 'number') {
+                vEl.textContent = Math.max(0, visitorVal).toLocaleString();
+            }
+            if (aEl && typeof attemptVal === 'number') {
+                aEl.textContent = Math.max(0, attemptVal).toLocaleString();
+            }
+        }
+
+        async function hitExternalCounter(key, increment = true) {
+            const endpoint = increment
+                ? `https://api.counterapi.dev/v1/${PUBLIC_COUNTER_NS}/${key}/up`
+                : `https://api.counterapi.dev/v1/${PUBLIC_COUNTER_NS}/${key}`;
+            const res = await fetch(endpoint, { cache: 'no-store' });
+            if (!res.ok) throw new Error('CounterAPI response not ok');
+            const data = await res.json();
+            return typeof data.count === 'number' ? data.count : null;
+        }
+
+        async function initExternalPublicCounters(shouldIncrementVisitor) {
+            if (hasFirebasePublicCounters) return;
+            try {
+                const vCount = await hitExternalCounter('visitors', shouldIncrementVisitor);
+                const aCount = await hitExternalCounter('attempts', false);
+                if (!hasFirebasePublicCounters) {
+                    setPublicCounterDisplay(vCount ?? 1, aCount ?? 0);
+                }
+            } catch (_) {
+                // หากเครือข่ายบล็อกบริการภายนอก ให้แสดงตัวเลขเริ่มต้นอย่างน้อย 1 สำหรับผู้เข้าชมปัจจุบัน
+                if (!hasFirebasePublicCounters) {
+                    const vEl = document.getElementById('public-visitor-count');
+                    if (vEl && (vEl.textContent === '-' || vEl.textContent === '0')) {
+                        vEl.textContent = '1';
+                    }
+                }
+            }
+        }
+
+        // สร้างหรือดึง Unique Visitor ID
         function resolveVisitorId(uid) {
             return uid || ('visitor-' + Math.random().toString(36).substring(2, 10));
         }
 
         // เริ่มต้นเชื่อมต่อ Firebase Auth และบันทึกการเข้าชม (Unique Visitor)
         async function initAnalyticsBackend() {
-            if (!firebaseConfig) return;
+            const sessionVisitedKey = 'ohs_quiz_session_visited_v1';
+            const alreadyCountedInTab = sessionStorage.getItem(sessionVisitedKey) === '1';
+            if (!alreadyCountedInTab) {
+                sessionStorage.setItem(sessionVisitedKey, '1');
+            }
+
+            if (!firebaseConfig) {
+                await initExternalPublicCounters(!alreadyCountedInTab);
+                return;
+            }
+
             try {
                 const app = initializeApp(firebaseConfig);
                 auth = getAuth(app);
                 db = getFirestore(app);
 
-                // กฎข้อที่ 3: ยืนยันตัวตนก่อนดำเนินการใดๆ กับฐานข้อมูลเสมอ
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                     const cred = await signInWithCustomToken(auth, __initial_auth_token);
                     currentUser = cred.user;
@@ -4170,10 +4223,12 @@
                     currentUser = cred.user;
                 }
 
-                if (!currentUser) return;
+                if (!currentUser) {
+                    await initExternalPublicCounters(!alreadyCountedInTab);
+                    return;
+                }
                 visitorId = resolveVisitorId(currentUser.uid);
 
-                // บันทึกหรืออัปเดตข้อมูล Unique Visitor ลงใน /artifacts/{appId}/public/data/quiz_visitors/{visitorId}
                 const visitorRef = doc(db, 'artifacts', appId, 'public', 'data', 'quiz_visitors', visitorId);
                 const snap = await getDoc(visitorRef);
                 const nowIso = new Date().toISOString();
@@ -4194,29 +4249,28 @@
                     });
                 }
 
-                // เปิดการอัปเดตตัวเลขสถิติสาธารณะแบบ Real-time ให้ทุกคนเห็นเฉพาะจำนวนรวม
                 subscribePublicCounters();
             } catch (err) {
                 console.error("Analytics initialization notice:", err);
+                await initExternalPublicCounters(!alreadyCountedInTab);
             }
         }
 
         // อัปเดตตัวเลขสถิติบนหน้าหลักแบบเรียลไทม์ (แสดงเฉพาะจำนวนคนและจำนวนครั้ง ไม่ระบุตัวตน)
         function subscribePublicCounters() {
             if (!db || !currentUser) return;
+            hasFirebasePublicCounters = true;
 
             const visitorsCol = collection(db, 'artifacts', appId, 'public', 'data', 'quiz_visitors');
             onSnapshot(visitorsCol, (snapshot) => {
-                const el = document.getElementById('public-visitor-count');
-                if (el) el.textContent = snapshot.size.toLocaleString();
+                setPublicCounterDisplay(snapshot.size, null);
             }, (err) => {
                 console.error("Public visitors counter error:", err);
             });
 
             const sessionsCol = collection(db, 'artifacts', appId, 'public', 'data', 'quiz_sessions');
             onSnapshot(sessionsCol, (snapshot) => {
-                const el = document.getElementById('public-quiz-attempt-count');
-                if (el) el.textContent = snapshot.size.toLocaleString();
+                setPublicCounterDisplay(null, snapshot.size);
             }, (err) => {
                 console.error("Public sessions counter error:", err);
             });
@@ -4224,6 +4278,21 @@
 
         // บันทึกเมื่อกดเริ่มทำข้อสอบ (Total Attempts)
         window.recordQuizStartAnalytics = async function(info) {
+            if (!hasFirebasePublicCounters) {
+                try {
+                    const newAttemptCount = await hitExternalCounter('attempts', true);
+                    if (typeof newAttemptCount === 'number') {
+                        setPublicCounterDisplay(null, newAttemptCount);
+                    }
+                } catch (_) {
+                    const aEl = document.getElementById('public-quiz-attempt-count');
+                    if (aEl) {
+                        const cur = parseInt((aEl.textContent || '0').replace(/,/g, ''), 10) || 0;
+                        aEl.textContent = (cur + 1).toLocaleString();
+                    }
+                }
+            }
+
             if (!db || !currentUser) return null;
             try {
                 const sessionsCol = collection(db, 'artifacts', appId, 'public', 'data', 'quiz_sessions');
@@ -4293,7 +4362,6 @@
                 if (snap.exists() && snap.data().adminPassword) {
                     return inputPassword === snap.data().adminPassword;
                 } else {
-                    // สร้างเอกสารตั้งค่าเริ่มต้นอัตโนมัติหากยังไม่เคยมี
                     if (inputPassword === 'safety2026') {
                         await setDoc(configRef, {
                             adminPassword: 'safety2026',
@@ -4335,7 +4403,6 @@
             const statusEl = document.getElementById('admin-db-status');
             if (statusEl) statusEl.textContent = 'เชื่อมต่อข้อมูลเรียลไทม์แล้ว';
 
-            // 1. ดึงข้อมูล Unique Visitors (กฎข้อที่ 1 & 2: ใช้ collection() ตรงๆ แล้วจัดเรียงใน JS)
             const visitorsCol = collection(db, 'artifacts', appId, 'public', 'data', 'quiz_visitors');
             unsubVisitors = onSnapshot(visitorsCol, (snapshot) => {
                 latestVisitors = [];
@@ -4345,7 +4412,6 @@
                 console.error("Visitors snapshot error:", error);
             });
 
-            // 2. ดึงข้อมูล Sessions การเข้าทำข้อสอบทั้งหมด
             const sessionsCol = collection(db, 'artifacts', appId, 'public', 'data', 'quiz_sessions');
             unsubSessions = onSnapshot(sessionsCol, (snapshot) => {
                 latestSessions = [];
@@ -4368,7 +4434,6 @@
             const completedSessions = latestSessions.filter(s => s.status === 'completed');
             const completedCount = completedSessions.length;
 
-            // คำนวณคะแนนเฉลี่ยรวม (%)
             let avgScoreText = '-';
             if (completedCount > 0) {
                 const sumPercent = completedSessions.reduce((acc, cur) => acc + (cur.percent || 0), 0);
@@ -4380,7 +4445,6 @@
             document.getElementById('stat-completed-quizzes').textContent = completedCount.toLocaleString();
             document.getElementById('stat-avg-score').textContent = avgScoreText;
 
-            // จัดกลุ่มสถิติแยกตามหมวดหมู่ (สอบกลางภาค 80 ข้อ vs หัวข้อ 1-5)
             const categories = [
                 { key: 'midterm', label: 'แนวข้อสอบกลางภาคจำลอง (80 ข้อ)', match: s => s.mode === 'midterm' },
                 { key: 't1', label: 'หัวข้อที่ 1: บทนำและกฎหมายความปลอดภัย (30 ข้อ)', match: s => s.mode === 'topic' && s.topicId === 1 },
@@ -4422,7 +4486,6 @@
                 catBody.appendChild(tr);
             });
 
-            // เรียงลำดับประวัติการเข้าทำล่าสุดใน JS (ใหม่สุดอยู่บน)
             const sortedLogs = [...latestSessions].sort((a, b) => {
                 const tA = a.startedAt ? new Date(a.startedAt).getTime() : 0;
                 const tB = b.startedAt ? new Date(b.startedAt).getTime() : 0;
@@ -4464,7 +4527,7 @@
             }
         }
 
-        // ฟังก์ชันรีเซ็ตสถิติทั้งหมด (ลบเอกสารใน quiz_visitors และ quiz_sessions)
+        // ฟังก์ชันรีเซ็ตสถิติทั้งหมด
         window.resetAllAnalyticsData = async function() {
             if (!db || !currentUser) return;
             try {
