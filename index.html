@@ -119,16 +119,16 @@
                         รวบรวมเนื้อหาครอบคลุมทั้ง 5 บทเรียนหลัก (รวม 150 ข้อ) พร้อมคำอธิบายเหตุผลอย่างละเอียดทั้งข้อที่ถูกและข้อที่ผิด เพื่อสร้างความเข้าใจเชิงลึกในหลักการทางวิศวกรรม กฎหมายความปลอดภัย และมาตรฐานสากล
                     </p>
 
-                    <!-- แถบแสดงสถิติจำนวนผู้เข้าเยี่ยมชมและจำนวนครั้งที่เข้าทำข้อสอบ (แสดงเฉพาะตัวเลขรวมสำหรับทุกคน) -->
+                    <!-- แถบแสดงสถิติจำนวนครั้งที่ผู้เข้าชมเข้าดูเว็บไซต์ และจำนวนครั้งที่เข้าทำแบบทดสอบ (แสดงเฉพาะตัวเลขรวมสำหรับทุกคน) -->
                     <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3 sm:gap-5">
                         <div class="inline-flex items-center gap-2.5 bg-sky-50/80 border border-sky-200/80 px-3.5 py-2 rounded-xl">
                             <div class="w-8 h-8 rounded-lg bg-ocean-600 text-white flex items-center justify-center text-sm shadow-sm">
-                                <i class="fa-solid fa-users"></i>
+                                <i class="fa-solid fa-eye"></i>
                             </div>
                             <div>
-                                <div class="text-[11px] text-slate-500 font-medium leading-tight">ผู้เข้าเยี่ยมชมเว็บไซต์</div>
+                                <div class="text-[11px] text-slate-500 font-medium leading-tight">ผู้เข้าชมเว็บไซต์</div>
                                 <div class="text-base sm:text-lg font-bold text-ocean-800 leading-tight">
-                                    <span id="public-visitor-count">0</span> <span class="text-xs font-normal text-slate-500">คน</span>
+                                    <span id="public-visitor-count">0</span> <span class="text-xs font-normal text-slate-500">ครั้ง</span>
                                 </div>
                             </div>
                         </div>
@@ -589,11 +589,11 @@
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
                     <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
                         <div class="flex items-center justify-between text-slate-500 text-xs mb-1">
-                            <span>ผู้เข้าทำทั้งหมด (ไม่ซ้ำคน)</span>
-                            <i class="fa-solid fa-users text-ocean-600 text-base"></i>
+                            <span>จำนวนครั้งที่เข้าชม</span>
+                            <i class="fa-solid fa-eye text-ocean-600 text-base"></i>
                         </div>
                         <div id="stat-unique-users" class="text-2xl sm:text-3xl font-bold text-slate-900">0</div>
-                        <div class="text-[11px] text-slate-400 mt-1">คน (Unique Visitors)</div>
+                        <div class="text-[11px] text-slate-400 mt-1">ครั้ง (Page Visits)</div>
                     </div>
 
                     <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
@@ -4131,7 +4131,7 @@
         }
     </script>
 
-    <!-- ==================== FIREBASE REAL-TIME ANALYTICS & EXTERNAL CLOUD FALLBACK ==================== -->
+    <!-- ==================== FIREBASE REAL-TIME ANALYTICS & EXTERNAL CLOUD COUNTER ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -4152,14 +4152,14 @@
         // ระบบสำรองตัวนับออนไลน์สำหรับเว็บจริงภายนอก (เช่น GitHub Pages) เมื่อไม่มี __firebase_config
         const PUBLIC_COUNTER_NS = 'ohs-safety-quiz-randomquiz-2026';
 
-        function setPublicCounterDisplay(visitorVal, attemptVal) {
+        function setPublicCounterDisplay(visitCountVal, attemptCountVal) {
             const vEl = document.getElementById('public-visitor-count');
             const aEl = document.getElementById('public-quiz-attempt-count');
-            if (vEl && typeof visitorVal === 'number') {
-                vEl.textContent = Math.max(0, visitorVal).toLocaleString();
+            if (vEl && typeof visitCountVal === 'number') {
+                vEl.textContent = Math.max(0, visitCountVal).toLocaleString();
             }
-            if (aEl && typeof attemptVal === 'number') {
-                aEl.textContent = Math.max(0, attemptVal).toLocaleString();
+            if (aEl && typeof attemptCountVal === 'number') {
+                aEl.textContent = Math.max(0, attemptCountVal).toLocaleString();
             }
         }
 
@@ -4173,16 +4173,15 @@
             return typeof data.count === 'number' ? data.count : null;
         }
 
-        async function initExternalPublicCounters(shouldIncrementVisitor) {
+        async function initExternalPublicCounters(shouldIncrementVisit) {
             if (hasFirebasePublicCounters) return;
             try {
-                const vCount = await hitExternalCounter('visitors', shouldIncrementVisitor);
+                const vCount = await hitExternalCounter('visits', shouldIncrementVisit);
                 const aCount = await hitExternalCounter('attempts', false);
                 if (!hasFirebasePublicCounters) {
                     setPublicCounterDisplay(vCount ?? 1, aCount ?? 0);
                 }
             } catch (_) {
-                // หากเครือข่ายบล็อกบริการภายนอก ให้แสดงตัวเลขเริ่มต้นอย่างน้อย 1 สำหรับผู้เข้าชมปัจจุบัน
                 if (!hasFirebasePublicCounters) {
                     const vEl = document.getElementById('public-visitor-count');
                     if (vEl && (vEl.textContent === '-' || vEl.textContent === '0')) {
@@ -4192,14 +4191,13 @@
             }
         }
 
-        // สร้างหรือดึง Unique Visitor ID
         function resolveVisitorId(uid) {
             return uid || ('visitor-' + Math.random().toString(36).substring(2, 10));
         }
 
-        // เริ่มต้นเชื่อมต่อ Firebase Auth และบันทึกการเข้าชม (Unique Visitor)
+        // เริ่มต้นเชื่อมต่อ Firebase Auth และบันทึกจำนวนครั้งที่ผู้เข้าชมเข้าดูเว็บไซต์ (Page Visits)
         async function initAnalyticsBackend() {
-            const sessionVisitedKey = 'ohs_quiz_session_visited_v1';
+            const sessionVisitedKey = 'ohs_quiz_page_visited_v1';
             const alreadyCountedInTab = sessionStorage.getItem(sessionVisitedKey) === '1';
             if (!alreadyCountedInTab) {
                 sessionStorage.setItem(sessionVisitedKey, '1');
@@ -4229,23 +4227,13 @@
                 }
                 visitorId = resolveVisitorId(currentUser.uid);
 
-                const visitorRef = doc(db, 'artifacts', appId, 'public', 'data', 'quiz_visitors', visitorId);
-                const snap = await getDoc(visitorRef);
                 const nowIso = new Date().toISOString();
-
-                if (!snap.exists()) {
-                    await setDoc(visitorRef, {
+                if (!alreadyCountedInTab) {
+                    const visitsCol = collection(db, 'artifacts', appId, 'public', 'data', 'quiz_visits');
+                    await addDoc(visitsCol, {
                         visitorId: visitorId,
-                        firstVisit: nowIso,
-                        lastVisit: nowIso,
-                        visitCount: 1,
+                        visitedAt: nowIso,
                         userAgent: navigator.userAgent.substring(0, 120)
-                    });
-                } else {
-                    const prevCount = snap.data().visitCount || 1;
-                    await updateDoc(visitorRef, {
-                        lastVisit: nowIso,
-                        visitCount: prevCount + 1
                     });
                 }
 
@@ -4256,16 +4244,16 @@
             }
         }
 
-        // อัปเดตตัวเลขสถิติบนหน้าหลักแบบเรียลไทม์ (แสดงเฉพาะจำนวนคนและจำนวนครั้ง ไม่ระบุตัวตน)
+        // อัปเดตตัวเลขสถิติบนหน้าหลักแบบเรียลไทม์ (จำนวนครั้งที่เข้าชมเว็บไซต์ และจำนวนครั้งที่เข้าทำแบบทดสอบ)
         function subscribePublicCounters() {
             if (!db || !currentUser) return;
             hasFirebasePublicCounters = true;
 
-            const visitorsCol = collection(db, 'artifacts', appId, 'public', 'data', 'quiz_visitors');
-            onSnapshot(visitorsCol, (snapshot) => {
+            const visitsCol = collection(db, 'artifacts', appId, 'public', 'data', 'quiz_visits');
+            onSnapshot(visitsCol, (snapshot) => {
                 setPublicCounterDisplay(snapshot.size, null);
             }, (err) => {
-                console.error("Public visitors counter error:", err);
+                console.error("Public visits counter error:", err);
             });
 
             const sessionsCol = collection(db, 'artifacts', appId, 'public', 'data', 'quiz_sessions');
@@ -4351,7 +4339,7 @@
             }
         };
 
-        // ตรวจสอบรหัสผ่าน Admin (ค่าเริ่มต้นคือ 'safety2026' หรือรหัสที่ผู้ดูแลเปลี่ยนไว้ใน Firestore)
+        // ตรวจสอบรหัสผ่าน Admin
         window.checkAdminAuth = async function(inputPassword) {
             if (!db || !currentUser) {
                 return inputPassword === 'safety2026';
@@ -4394,7 +4382,7 @@
         };
 
         // ติดตามสถิติแบบ Real-time สำหรับหน้า Admin Dashboard
-        let latestVisitors = [];
+        let latestVisits = [];
         let latestSessions = [];
 
         window.subscribeAdminStats = function() {
@@ -4403,13 +4391,13 @@
             const statusEl = document.getElementById('admin-db-status');
             if (statusEl) statusEl.textContent = 'เชื่อมต่อข้อมูลเรียลไทม์แล้ว';
 
-            const visitorsCol = collection(db, 'artifacts', appId, 'public', 'data', 'quiz_visitors');
-            unsubVisitors = onSnapshot(visitorsCol, (snapshot) => {
-                latestVisitors = [];
-                snapshot.forEach(d => latestVisitors.push({ id: d.id, ...d.data() }));
+            const visitsCol = collection(db, 'artifacts', appId, 'public', 'data', 'quiz_visits');
+            unsubVisitors = onSnapshot(visitsCol, (snapshot) => {
+                latestVisits = [];
+                snapshot.forEach(d => latestVisits.push({ id: d.id, ...d.data() }));
                 renderAdminAnalyticsUI();
             }, (error) => {
-                console.error("Visitors snapshot error:", error);
+                console.error("Visits snapshot error:", error);
             });
 
             const sessionsCol = collection(db, 'artifacts', appId, 'public', 'data', 'quiz_sessions');
@@ -4429,7 +4417,7 @@
 
         // แสดงผลตารางและตัวเลขสถิติใน Admin Dashboard
         function renderAdminAnalyticsUI() {
-            const uniqueCount = latestVisitors.length;
+            const totalVisits = latestVisits.length;
             const totalSessions = latestSessions.length;
             const completedSessions = latestSessions.filter(s => s.status === 'completed');
             const completedCount = completedSessions.length;
@@ -4440,7 +4428,7 @@
                 avgScoreText = Math.round(sumPercent / completedCount) + '%';
             }
 
-            document.getElementById('stat-unique-users').textContent = uniqueCount.toLocaleString();
+            document.getElementById('stat-unique-users').textContent = totalVisits.toLocaleString();
             document.getElementById('stat-total-sessions').textContent = totalSessions.toLocaleString();
             document.getElementById('stat-completed-quizzes').textContent = completedCount.toLocaleString();
             document.getElementById('stat-avg-score').textContent = avgScoreText;
@@ -4532,8 +4520,8 @@
             if (!db || !currentUser) return;
             try {
                 const deletePromises = [];
-                latestVisitors.forEach(v => {
-                    deletePromises.push(deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'quiz_visitors', v.id)));
+                latestVisits.forEach(v => {
+                    deletePromises.push(deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'quiz_visits', v.id)));
                 });
                 latestSessions.forEach(s => {
                     deletePromises.push(deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'quiz_sessions', s.id)));
