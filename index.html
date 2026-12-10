@@ -78,22 +78,22 @@
 <body class="text-slate-800 min-h-screen flex flex-col">
 
     <!-- แถบนำทางด้านบน (Header) -->
-    <header class="bg-gradient-to-r from-ocean-900 via-ocean-800 to-safety-800 text-white shadow-lg sticky top-0 z-30">
-        <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center space-x-3 cursor-pointer" onclick="confirmReturnHome()">
-                <div class="bg-white/15 p-2 rounded-xl backdrop-blur-sm border border-white/20">
-                    <i class="fa-solid fa-helmet-safety text-2xl text-emerald-300"></i>
+    <header class="bg-gradient-to-r from-ocean-900 via-ocean-800 to-safety-800 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center space-x-2.5 cursor-pointer" onclick="confirmReturnHome()">
+                <div class="bg-white/15 p-2 rounded-lg backdrop-blur-sm border border-white/20">
+                    <i class="fa-solid fa-helmet-safety text-lg text-emerald-300"></i>
                 </div>
                 <div>
-                    <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-tight">OHS & Safety Engineering</h1>
-                    <p class="text-xs text-ocean-100 opacity-90">คลังข้อสอบอาชีวอนามัยและความปลอดภัย (150 ข้อ)</p>
+                    <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">OHS & Safety Engineering</h1>
+                    <p class="text-[11px] text-ocean-100 opacity-90">คลังข้อสอบอาชีวอนามัยและความปลอดภัย (150 ข้อ)</p>
                 </div>
             </div>
             <div class="flex items-center space-x-2">
-                <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
-                    <i class="fa-solid fa-shield-halved mr-1.5"></i> Safety First Edition
+                <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+                    <i class="fa-solid fa-shield-halved mr-1"></i> Safety First Edition
                 </span>
-                <button id="btn-home-header" onclick="confirmReturnHome()" class="px-3 py-1.5 bg-white/15 hover:bg-white/25 text-white rounded-xl text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5 border border-white/25 cursor-pointer" title="กลับไปยังหน้าเมนูหลัก">
+                <button id="btn-home-header" onclick="confirmReturnHome()" class="px-2.5 py-1 bg-white/15 hover:bg-white/25 text-white rounded-lg text-xs font-semibold shadow-sm transition flex items-center gap-1.5 border border-white/25 cursor-pointer" title="กลับไปยังหน้าเมนูหลัก">
                     <i class="fa-solid fa-house text-emerald-300"></i> <span>หน้าหลัก</span>
                 </button>
             </div>
@@ -101,46 +101,46 @@
     </header>
 
     <!-- พื้นที่เนื้อหาหลัก -->
-    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-5 sm:py-6">
 
         <!-- ==================== 1. หน้าเมนูหลัก (DASHBOARD) ==================== -->
-        <section id="view-dashboard" class="fade-in space-y-8">
+        <section id="view-dashboard" class="fade-in space-y-6">
             <!-- แบนเนอร์ต้อนรับ -->
-            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-emerald-100/60 to-sky-100/40 rounded-bl-full -z-0 pointer-events-none"></div>
+            <div class="bg-white rounded-xl p-5 sm:p-6 shadow-sm border border-slate-200 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-48 h-48 bg-gradient-to-bl from-emerald-100/60 to-sky-100/40 rounded-bl-full -z-0 pointer-events-none"></div>
                 <div class="relative z-10 max-w-3xl">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ocean-50 text-ocean-700 text-xs font-semibold mb-3 border border-ocean-200">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-ocean-50 text-ocean-700 text-[11px] font-semibold mb-2.5 border border-ocean-200">
                         <i class="fa-solid fa-book-open"></i> เตรียมสอบกลางภาค & ทบทวนความรู้วิศวกรรมความปลอดภัย
                     </div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-3 leading-snug">
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2 leading-snug">
                         ระบบคลังข้อสอบและเฉลยวิเคราะห์เจาะลึก <span class="text-transparent bg-clip-text bg-gradient-to-r from-ocean-700 to-safety-600">อาชีวอนามัยและความปลอดภัย</span>
                     </h2>
-                    <p class="text-slate-600 text-base leading-relaxed">
+                    <p class="text-slate-600 text-sm leading-relaxed">
                         รวบรวมเนื้อหาครอบคลุมทั้ง 5 บทเรียนหลัก (รวม 150 ข้อ) พร้อมคำอธิบายเหตุผลอย่างละเอียดทั้งข้อที่ถูกและข้อที่ผิด เพื่อสร้างความเข้าใจเชิงลึกในหลักการทางวิศวกรรม กฎหมายความปลอดภัย และมาตรฐานสากล
                     </p>
 
                     <!-- แถบแสดงสถิติจำนวนครั้งที่ผู้เข้าชมเข้าดูเว็บไซต์ และจำนวนครั้งที่เข้าทำแบบทดสอบ (แสดงเฉพาะตัวเลขรวมสำหรับทุกคน) -->
-                    <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3 sm:gap-5">
-                        <div class="inline-flex items-center gap-2.5 bg-sky-50/80 border border-sky-200/80 px-3.5 py-2 rounded-xl">
-                            <div class="w-8 h-8 rounded-lg bg-ocean-600 text-white flex items-center justify-center text-sm shadow-sm">
+                    <div class="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center gap-3">
+                        <div class="inline-flex items-center gap-2 bg-sky-50/80 border border-sky-200/80 px-3 py-1.5 rounded-lg">
+                            <div class="w-7 h-7 rounded-md bg-ocean-600 text-white flex items-center justify-center text-xs shadow-sm">
                                 <i class="fa-solid fa-eye"></i>
                             </div>
                             <div>
-                                <div class="text-[11px] text-slate-500 font-medium leading-tight">ผู้เข้าชมเว็บไซต์</div>
-                                <div class="text-base sm:text-lg font-bold text-ocean-800 leading-tight">
-                                    <span id="public-visitor-count">0</span> <span class="text-xs font-normal text-slate-500">ครั้ง</span>
+                                <div class="text-[10px] text-slate-500 font-medium leading-tight">ผู้เข้าชมเว็บไซต์</div>
+                                <div class="text-sm sm:text-base font-bold text-ocean-800 leading-tight">
+                                    <span id="public-visitor-count">0</span> <span class="text-[11px] font-normal text-slate-500">ครั้ง</span>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="inline-flex items-center gap-2.5 bg-emerald-50/80 border border-emerald-200/80 px-3.5 py-2 rounded-xl">
-                            <div class="w-8 h-8 rounded-lg bg-safety-600 text-white flex items-center justify-center text-sm shadow-sm">
+                        <div class="inline-flex items-center gap-2 bg-emerald-50/80 border border-emerald-200/80 px-3 py-1.5 rounded-lg">
+                            <div class="w-7 h-7 rounded-md bg-safety-600 text-white flex items-center justify-center text-xs shadow-sm">
                                 <i class="fa-solid fa-pen-to-square"></i>
                             </div>
                             <div>
-                                <div class="text-[11px] text-slate-500 font-medium leading-tight">เข้าทำแบบทดสอบแล้ว</div>
-                                <div class="text-base sm:text-lg font-bold text-safety-800 leading-tight">
-                                    <span id="public-quiz-attempt-count">0</span> <span class="text-xs font-normal text-slate-500">ครั้ง</span>
+                                <div class="text-[10px] text-slate-500 font-medium leading-tight">เข้าทำแบบทดสอบแล้ว</div>
+                                <div class="text-sm sm:text-base font-bold text-safety-800 leading-tight">
+                                    <span id="public-quiz-attempt-count">0</span> <span class="text-[11px] font-normal text-slate-500">ครั้ง</span>
                                 </div>
                             </div>
                         </div>
@@ -150,60 +150,60 @@
 
             <!-- โหมดที่ 1: แนวข้อสอบกลางภาคจำลอง (80 ข้อ) -->
             <div>
-                <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
-                        <span class="w-8 h-8 rounded-lg bg-ocean-600 text-white flex items-center justify-center text-sm shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-ocean-600 text-white flex items-center justify-center text-xs shadow-sm">
                             <i class="fa-solid fa-file-signature"></i>
                         </span>
                         โหมดที่ 1: แนวข้อสอบกลางภาคจำลอง (Midterm Simulation)
                     </h3>
                 </div>
 
-                <div class="bg-gradient-to-br from-ocean-900 to-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-lg border border-ocean-700/50 relative overflow-hidden">
-                    <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl pointer-events-none">
+                <div class="bg-gradient-to-br from-ocean-900 to-slate-900 rounded-xl p-5 sm:p-6 text-white shadow-md border border-ocean-700/50 relative overflow-hidden">
+                    <div class="absolute -right-8 -bottom-8 opacity-10 text-8xl pointer-events-none">
                         <i class="fa-solid fa-award"></i>
                     </div>
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
-                        <div class="space-y-3 max-w-2xl">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
+                        <div class="space-y-2.5 max-w-2xl">
                             <div class="flex flex-wrap items-center gap-2">
-                                <span class="px-3 py-1 bg-amber-400/20 text-amber-300 border border-amber-400/30 rounded-full text-xs font-semibold">
+                                <span class="px-2.5 py-0.5 bg-amber-400/20 text-amber-300 border border-amber-400/30 rounded-full text-[11px] font-semibold">
                                     <i class="fa-solid fa-star mr-1"></i> แนะนำสำหรับเตรียมสอบจริง
                                 </span>
-                                <span class="px-3 py-1 bg-white/10 text-ocean-100 rounded-full text-xs">
+                                <span class="px-2.5 py-0.5 bg-white/10 text-ocean-100 rounded-full text-[11px]">
                                     จำนวน 80 ข้อ (ดึงจากคลัง 150 ข้อ)
                                 </span>
                             </div>
-                            <h4 class="text-2xl font-bold text-white">ชุดข้อสอบกลางภาคจำลองตามสัดส่วนจริง (80 ข้อ)</h4>
-                            <p class="text-ocean-100 text-sm leading-relaxed">
+                            <h4 class="text-lg sm:text-xl font-bold text-white">ชุดข้อสอบกลางภาคจำลองตามสัดส่วนจริง (80 ข้อ)</h4>
+                            <p class="text-ocean-100 text-xs sm:text-sm leading-relaxed">
                                 จัดสัดส่วนข้อสอบตรงตามโครงสร้างแนวข้อสอบกลางภาคอย่างแม่นยำ:
                             </p>
-                            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-1 text-xs">
-                                <div class="bg-white/10 rounded-lg p-2.5 border border-white/10">
+                            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-0.5 text-[11px]">
+                                <div class="bg-white/10 rounded-lg p-2 border border-white/10">
                                     <div class="text-emerald-300 font-bold">หัวข้อที่ 1</div>
                                     <div class="text-white/90">15 ข้อ (กฎหมาย)</div>
                                 </div>
-                                <div class="bg-white/10 rounded-lg p-2.5 border border-white/10">
+                                <div class="bg-white/10 rounded-lg p-2 border border-white/10">
                                     <div class="text-emerald-300 font-bold">หัวข้อที่ 2</div>
                                     <div class="text-white/90">15 ข้อ (สิ่งแวดล้อม)</div>
                                 </div>
-                                <div class="bg-white/10 rounded-lg p-2.5 border border-white/10">
+                                <div class="bg-white/10 rounded-lg p-2 border border-white/10">
                                     <div class="text-emerald-300 font-bold">หัวข้อที่ 3</div>
                                     <div class="text-white/90">15 ข้อ (Loss Control)</div>
                                 </div>
-                                <div class="bg-white/10 rounded-lg p-2.5 border border-white/10">
+                                <div class="bg-white/10 rounded-lg p-2 border border-white/10">
                                     <div class="text-amber-300 font-bold">หัวข้อที่ 4</div>
                                     <div class="text-white/90">20 ข้อ (การควบคุม/PPE)</div>
                                 </div>
-                                <div class="bg-white/10 rounded-lg p-2.5 border border-white/10 col-span-2 sm:col-span-1">
+                                <div class="bg-white/10 rounded-lg p-2 border border-white/10 col-span-2 sm:col-span-1">
                                     <div class="text-emerald-300 font-bold">หัวข้อที่ 5</div>
                                     <div class="text-white/90">15 ข้อ (สอบสวน/JSA)</div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
-                            <button onclick="openModeModal('midterm', 'แนวข้อสอบกลางภาคจำลอง (80 ข้อ)')" class="px-6 py-3.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-heading font-semibold rounded-xl shadow-lg shadow-emerald-900/30 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-play"></i> เริ่มทำข้อสอบ 80 ข้อ
+                        <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
+                            <button onclick="openModeModal('midterm', 'แนวข้อสอบกลางภาคจำลอง (80 ข้อ)')" class="px-5 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-heading font-semibold text-sm rounded-lg shadow transition flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-play text-xs"></i> เริ่มทำข้อสอบ 80 ข้อ
                             </button>
                         </div>
                     </div>
@@ -212,9 +212,9 @@
 
             <!-- โหมดที่ 2: ฝึกทำข้อสอบแยกตามหัวข้อ (หัวข้อละ 30 ข้อ) -->
             <div>
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                    <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
-                        <span class="w-8 h-8 rounded-lg bg-safety-600 text-white flex items-center justify-center text-sm shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 mb-3">
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-safety-600 text-white flex items-center justify-center text-xs shadow-sm">
                             <i class="fa-solid fa-layer-group"></i>
                         </span>
                         โหมดที่ 2: ฝึกทำข้อสอบแยกตามหัวข้อ (หัวข้อละ 30 ข้อ)
@@ -222,7 +222,7 @@
                     <span class="text-xs text-slate-500 font-medium">เลือกหัวข้อที่ต้องการเจาะลึกเนื้อหาเฉพาะด้าน</span>
                 </div>
 
-                <div id="topics-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div id="topics-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     <!-- การ์ดหัวข้อทั้ง 5 จะถูกสร้างด้วย JavaScript -->
                 </div>
             </div>
@@ -236,14 +236,14 @@
                         <span class="text-xs font-semibold uppercase tracking-wider text-ocean-600">ตั้งค่าการทำแบบทดสอบ</span>
                         <h3 id="modal-quiz-title" class="text-lg font-bold text-slate-900 mt-1">ชื่อชุดข้อสอบ</h3>
                     </div>
-                    <button onclick="closeModeModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+                    <button onclick="closeModeModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg cursor-pointer">
                         <i class="fa-solid fa-xmark text-xl"></i>
                     </button>
                 </div>
 
                 <p class="text-sm text-slate-600 mb-5">เลือกรูปแบบการจัดเรียงข้อสอบและตัวเลือกที่ต้องการ:</p>
 
-                <div class="space-y-3 mb-6">
+                <div class="space-y-3 mb-5">
                     <!-- ตัวเลือกที่ 1: แบบเรียงข้อ -->
                     <label class="flex items-start gap-3.5 p-4 rounded-xl border-2 border-ocean-500 bg-ocean-50/50 cursor-pointer transition hover:bg-ocean-50" id="opt-seq-label">
                         <input type="radio" name="quizOrderMode" value="sequential" checked class="mt-1 w-4 h-4 text-ocean-600 focus:ring-ocean-500" onchange="updateModalRadioStyle()">
@@ -267,11 +267,34 @@
                     </label>
                 </div>
 
+                <!-- ตัวเลือกการจับเวลา (แสดงเฉพาะชุดข้อสอบกลางภาค 80 ข้อ) -->
+                <div id="midterm-timer-options" class="hidden mb-6 pt-4 border-t border-slate-100">
+                    <div class="text-xs font-bold text-slate-800 mb-2.5 flex items-center gap-1.5">
+                        <i class="fa-solid fa-clock text-ocean-600"></i> การจับเวลาสำหรับชุดข้อสอบ 80 ข้อ:
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <label id="timer-opt-2h-label" class="flex items-center gap-2.5 p-3 rounded-xl border-2 border-ocean-500 bg-ocean-50/60 cursor-pointer transition">
+                            <input type="radio" name="quizTimerMode" value="120m" checked class="w-4 h-4 text-ocean-600 focus:ring-ocean-500" onchange="updateTimerRadioStyle()">
+                            <div>
+                                <div class="text-xs sm:text-sm font-bold text-slate-900">จับเวลา 2 ชม.</div>
+                                <div class="text-[11px] text-slate-500">นับถอยหลัง 120:00 นาที</div>
+                            </div>
+                        </label>
+                        <label id="timer-opt-none-label" class="flex items-center gap-2.5 p-3 rounded-xl border-2 border-slate-200 hover:border-safety-400 cursor-pointer transition">
+                            <input type="radio" name="quizTimerMode" value="none" class="w-4 h-4 text-safety-600 focus:ring-safety-500" onchange="updateTimerRadioStyle()">
+                            <div>
+                                <div class="text-xs sm:text-sm font-bold text-slate-900">ไม่จับเวลา</div>
+                                <div class="text-[11px] text-slate-500">ทำได้ต่อเนื่องไม่จำกัดเวลา</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
                 <div class="flex gap-3">
-                    <button onclick="closeModeModal()" class="flex-1 py-2.5 px-4 rounded-xl border border-slate-300 text-slate-700 font-medium hover:bg-slate-50 transition">
+                    <button onclick="closeModeModal()" class="flex-1 py-2.5 px-4 rounded-xl border border-slate-300 text-slate-700 font-medium hover:bg-slate-50 transition cursor-pointer">
                         ยกเลิก
                     </button>
-                    <button onclick="startQuizFromModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-ocean-600 to-safety-600 hover:from-ocean-700 hover:to-safety-700 text-white font-semibold shadow-md transition flex items-center justify-center gap-2">
+                    <button onclick="startQuizFromModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-ocean-600 to-safety-600 hover:from-ocean-700 hover:to-safety-700 text-white font-semibold shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
                         <span>เริ่มทำข้อสอบ</span> <i class="fa-solid fa-arrow-right"></i>
                     </button>
                 </div>
@@ -290,21 +313,31 @@
                         <h2 id="quiz-header-title" class="text-base sm:text-lg font-bold text-slate-800">ชื่อชุดข้อสอบ</h2>
                     </div>
 
-                    <!-- ตัวนับคะแนนสด (Score Tracker) -->
-                    <div class="flex items-center gap-3 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200">
-                        <div class="text-center">
-                            <span class="text-[11px] text-slate-500 block">ตอบถูก</span>
-                            <span id="live-correct" class="font-bold text-emerald-600 text-base">0</span>
+                    <!-- ตัวนับเวลาถอยหลัง + ตัวนับคะแนนสด (Score Tracker) -->
+                    <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                        <div id="quiz-timer-badge" class="hidden items-center gap-2 bg-ocean-50 text-ocean-900 px-3.5 py-2 rounded-xl border border-ocean-200 font-heading">
+                            <i class="fa-solid fa-stopwatch text-ocean-600 text-base"></i>
+                            <div>
+                                <span class="text-[10px] text-ocean-700 block leading-none mb-0.5">เวลาคงเหลือ</span>
+                                <span id="quiz-timer-display" class="font-bold text-sm sm:text-base tabular-nums leading-none">02:00:00</span>
+                            </div>
                         </div>
-                        <div class="h-6 w-px bg-slate-200"></div>
-                        <div class="text-center">
-                            <span class="text-[11px] text-slate-500 block">ตอบผิด</span>
-                            <span id="live-wrong" class="font-bold text-rose-600 text-base">0</span>
-                        </div>
-                        <div class="h-6 w-px bg-slate-200"></div>
-                        <div class="text-center">
-                            <span class="text-[11px] text-slate-500 block">ข้อที่</span>
-                            <span class="font-bold text-ocean-700 text-base"><span id="q-current-num">1</span>/<span id="q-total-num">30</span></span>
+
+                        <div class="flex items-center gap-3 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200">
+                            <div class="text-center">
+                                <span class="text-[11px] text-slate-500 block">ตอบถูก</span>
+                                <span id="live-correct" class="font-bold text-emerald-600 text-base">0</span>
+                            </div>
+                            <div class="h-6 w-px bg-slate-200"></div>
+                            <div class="text-center">
+                                <span class="text-[11px] text-slate-500 block">ตอบผิด</span>
+                                <span id="live-wrong" class="font-bold text-rose-600 text-base">0</span>
+                            </div>
+                            <div class="h-6 w-px bg-slate-200"></div>
+                            <div class="text-center">
+                                <span class="text-[11px] text-slate-500 block">ข้อที่</span>
+                                <span class="font-bold text-ocean-700 text-base"><span id="q-current-num">1</span>/<span id="q-total-num">30</span></span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -368,20 +401,20 @@
 
             <!-- ปุ่มควบคุมการเปลี่ยนข้อ (ย้อนกลับ / ข้าม / ข้อถัดไป / ส่งข้อสอบ) -->
             <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
-                <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-medium hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-2">
+                <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-medium hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-2 cursor-pointer">
                     <i class="fa-solid fa-chevron-left"></i> <span>ย้อนกลับ</span>
                 </button>
 
                 <div class="flex items-center gap-2">
-                    <button id="btn-navigator-toggle" onclick="toggleQuestionMap()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium transition flex items-center gap-1.5" title="ดูผังข้อสอบทั้งหมด">
+                    <button id="btn-navigator-toggle" onclick="toggleQuestionMap()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium transition flex items-center gap-1.5 cursor-pointer" title="ดูผังข้อสอบทั้งหมด">
                         <i class="fa-solid fa-table-cells"></i> <span class="hidden sm:inline">ผังข้อสอบ</span>
                     </button>
-                    <button id="btn-finish-early" onclick="finishQuiz()" class="px-3.5 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-sm font-semibold transition">
+                    <button id="btn-finish-early" onclick="finishQuiz()" class="px-3.5 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-sm font-semibold transition cursor-pointer">
                         ส่งคำตอบ & ดูผลสรุป
                     </button>
                 </div>
 
-                <button id="btn-next" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-semibold shadow-sm transition flex items-center gap-2">
+                <button id="btn-next" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-semibold shadow-sm transition flex items-center gap-2 cursor-pointer">
                     <span id="btn-next-text">ข้อถัดไป</span> <i class="fa-solid fa-chevron-right"></i>
                 </button>
             </div>
@@ -439,10 +472,10 @@
 
                 <!-- ปุ่มดำเนินการต่อ -->
                 <div class="flex flex-wrap items-center justify-center gap-3">
-                    <button onclick="restartCurrentQuiz()" class="px-6 py-3 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-semibold shadow-sm transition flex items-center gap-2">
+                    <button onclick="restartCurrentQuiz()" class="px-6 py-3 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-semibold shadow-sm transition flex items-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-rotate-right"></i> ทำชุดนี้อีกครั้ง
                     </button>
-                    <button onclick="returnToDashboard()" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold shadow-sm transition flex items-center gap-2">
+                    <button onclick="returnToDashboard()" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold shadow-sm transition flex items-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-house"></i> กลับหน้าเมนูหลัก
                     </button>
                 </div>
@@ -473,10 +506,10 @@
             <h3 class="text-lg font-bold text-slate-900 mb-2">ยืนยันการออกจากแบบทดสอบ?</h3>
             <p class="text-sm text-slate-600 mb-6">ความคืบหน้าและคะแนนของชุดข้อสอบปัจจุบันจะไม่ถูกบันทึก คุณต้องการกลับไปยังหน้าหลักใช่หรือไม่?</p>
             <div class="flex gap-3">
-                <button onclick="closeCustomConfirm()" class="flex-1 py-2.5 px-4 rounded-xl border border-slate-300 text-slate-700 font-medium hover:bg-slate-50 transition">
+                <button onclick="closeCustomConfirm()" class="flex-1 py-2.5 px-4 rounded-xl border border-slate-300 text-slate-700 font-medium hover:bg-slate-50 transition cursor-pointer">
                     ทำข้อสอบต่อ
                 </button>
-                <button onclick="executeReturnHome()" class="flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold transition">
+                <button onclick="executeReturnHome()" class="flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold transition cursor-pointer">
                     ออกสู่หน้าหลัก
                 </button>
             </div>
@@ -508,7 +541,7 @@
                         <p class="text-[11px] text-slate-500">พื้นที่เฉพาะเจ้าของระบบเท่านั้น</p>
                     </div>
                 </div>
-                <button onclick="closeAdminLoginModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+                <button onclick="closeAdminLoginModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg cursor-pointer">
                     <i class="fa-solid fa-xmark text-xl"></i>
                 </button>
             </div>
@@ -525,10 +558,10 @@
                 </div>
 
                 <div class="flex gap-2.5 pt-1">
-                    <button onclick="closeAdminLoginModal()" class="flex-1 py-2.5 px-4 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50 transition">
+                    <button onclick="closeAdminLoginModal()" class="flex-1 py-2.5 px-4 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50 transition cursor-pointer">
                         ปิดหน้าต่าง
                     </button>
-                    <button onclick="verifyAdminPassword()" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-1.5">
+                    <button onclick="verifyAdminPassword()" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-lock-open text-xs text-emerald-400"></i> เข้าสู่ระบบ
                     </button>
                 </div>
@@ -556,10 +589,10 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button onclick="toggleChangePasswordBox()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-slate-200 transition flex items-center gap-1.5">
+                    <button onclick="toggleChangePasswordBox()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-slate-200 transition flex items-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-key"></i> เปลี่ยนรหัสผ่าน
                     </button>
-                    <button onclick="closeAdminDashboard()" class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 text-xs font-medium transition flex items-center gap-1.5">
+                    <button onclick="closeAdminDashboard()" class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 text-xs font-medium transition flex items-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-xmark"></i> ปิด
                     </button>
                 </div>
@@ -574,7 +607,7 @@
                     <div class="flex items-center gap-2 flex-grow sm:flex-grow-0">
                         <input type="text" id="new-admin-pwd-input" placeholder="ระบุรหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)" 
                             class="px-3 py-1.5 rounded-lg border border-amber-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 w-full sm:w-56">
-                        <button onclick="saveNewAdminPassword()" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shrink-0 transition">
+                        <button onclick="saveNewAdminPassword()" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shrink-0 transition cursor-pointer">
                             บันทึกรหัสใหม่
                         </button>
                     </div>
@@ -683,15 +716,15 @@
                     <i class="fa-solid fa-circle-info text-ocean-500 mr-1"></i> เคล็ดลับเข้าหน้านี้: คลิกที่โลโก้ด้านบนซ้าย 5 ครั้งติดกัน หรือกดปุ่ม <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[10px]">Ctrl + Shift + A</kbd>
                 </div>
                 <div id="reset-confirm-group" class="flex items-center gap-2">
-                    <button id="btn-show-reset" onclick="promptResetStats()" class="px-3.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition flex items-center gap-1.5">
+                    <button id="btn-show-reset" onclick="promptResetStats()" class="px-3.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-trash-can"></i> รีเซ็ตสถิติทั้งหมด
                     </button>
                     <div id="reset-double-check" class="hidden flex items-center gap-2">
                         <span class="text-xs text-rose-700 font-semibold">ยืนยันลบสถิติทั้งหมด?</span>
-                        <button onclick="executeResetStats()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
+                        <button onclick="executeResetStats()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition cursor-pointer">
                             ยืนยันลบ
                         </button>
-                        <button onclick="cancelResetStats()" class="px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-medium transition">
+                        <button onclick="cancelResetStats()" class="px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-medium transition cursor-pointer">
                             ยกเลิก
                         </button>
                     </div>
@@ -3466,66 +3499,83 @@
 
         // ==================== สถานะของแอปพลิเคชัน (STATE) ====================
         let currentQuizConfig = {
-            mode: null,       // 'midterm' หรือ 'topic'
-            topicId: null,    // 1..5 (กรณีเลือกโหมด topic)
+            mode: null,              // 'midterm' หรือ 'topic'
+            topicId: null,           // 1..5 (กรณีเลือกโหมด topic)
             title: '',
-            orderMode: 'sequential' // 'sequential' หรือ 'random'
+            orderMode: 'sequential', // 'sequential' หรือ 'random'
+            timerMode: 'none'        // '120m' หรือ 'none' (เฉพาะโหมด midterm)
         };
 
-        let activeQuestions = [];   // รายการข้อสอบที่จัดเตรียมสำหรับรอบนี้
-        let userAnswers = [];       // เก็บคำตอบของผู้ใช้แต่ละข้อ (null = ยังไม่ตอบ, หรือ index 0..3)
-        let currentIndex = 0;       // ข้อปัจจุบัน (0-based)
+        let activeQuestions = [];      // รายการข้อสอบที่จัดเตรียมสำหรับรอบนี้
+        let userAnswers = [];          // เก็บคำตอบของผู้ใช้แต่ละข้อ (null = ยังไม่ตอบ, หรือ index 0..3)
+        let currentIndex = 0;          // ข้อปัจจุบัน (0-based)
         let isQuizFinished = false;
         let currentSessionDocId = null; // เก็บ ID ของรอบการทำข้อสอบปัจจุบันเพื่ออัปเดตคะแนนเมื่อทำจบ
+        let quizTimerInterval = null;   // ตัวจับเวลาถอยหลัง (วินาที)
+        let remainingSeconds = 0;
 
-        // ==================== การเริ่มต้นหน้าเว็บ (INIT) ====================
-        document.addEventListener('DOMContentLoaded', () => {
-            renderTopicsDashboard();
-            setupSecretAdminTriggers();
-        });
-
-        // สร้างการ์ดหัวข้อทั้ง 5 บนหน้า Dashboard
-        function renderTopicsDashboard() {
+        // ==================== การเริ่มต้นหน้าเว็บและการสร้างการ์ดหัวข้อ ====================
+        function renderTopicsGrid() {
             const grid = document.getElementById('topics-grid');
             if (!grid) return;
             grid.innerHTML = '';
 
-            const colorMap = {
-                ocean: { bg: 'bg-sky-50', text: 'text-sky-700', border: 'border-sky-200', btn: 'bg-sky-600 hover:bg-sky-700' },
-                amber: { bg: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-200', btn: 'bg-amber-600 hover:bg-amber-700' },
-                indigo: { bg: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-200', btn: 'bg-indigo-600 hover:bg-indigo-700' },
-                emerald: { bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200', btn: 'bg-emerald-600 hover:bg-emerald-700' },
-                rose: { bg: 'bg-rose-50', text: 'text-rose-700', border: 'border-rose-200', btn: 'bg-rose-600 hover:bg-rose-700' }
+            const colorStyles = {
+                ocean: {
+                    iconBg: 'bg-sky-100 text-sky-700',
+                    badge: 'bg-sky-50 text-sky-700 border-sky-200',
+                    btn: 'bg-sky-600 hover:bg-sky-700'
+                },
+                amber: {
+                    iconBg: 'bg-amber-100 text-amber-700',
+                    badge: 'bg-amber-50 text-amber-700 border-amber-200',
+                    btn: 'bg-amber-600 hover:bg-amber-700'
+                },
+                indigo: {
+                    iconBg: 'bg-indigo-100 text-indigo-700',
+                    badge: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+                    btn: 'bg-indigo-600 hover:bg-indigo-700'
+                },
+                emerald: {
+                    iconBg: 'bg-emerald-100 text-emerald-700',
+                    badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                    btn: 'bg-emerald-600 hover:bg-emerald-700'
+                },
+                rose: {
+                    iconBg: 'bg-rose-100 text-rose-700',
+                    badge: 'bg-rose-50 text-rose-700 border-rose-200',
+                    btn: 'bg-rose-600 hover:bg-rose-700'
+                }
             };
 
             TOPICS_META.forEach(topic => {
-                const c = colorMap[topic.color] || colorMap.ocean;
-                const count = QUESTION_BANK.filter(q => q.topicId === topic.id).length;
+                const countInBank = QUESTION_BANK.filter(q => q.topicId === topic.id).length;
+                const style = colorStyles[topic.color] || colorStyles.ocean;
 
                 const card = document.createElement('div');
-                card.className = "bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between hover:shadow-md transition";
+                card.className = "bg-white rounded-xl p-5 shadow-sm border border-slate-200 hover:shadow hover:border-slate-300 transition flex flex-col justify-between";
                 card.innerHTML = `
                     <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="w-10 h-10 rounded-xl ${c.bg} ${c.text} border ${c.border} flex items-center justify-center text-lg">
+                        <div class="flex items-start justify-between gap-2.5 mb-3">
+                            <div class="w-10 h-10 rounded-lg ${style.iconBg} flex items-center justify-center text-base shrink-0">
                                 <i class="fa-solid ${topic.icon}"></i>
-                            </span>
-                            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">
-                                ${count} ข้อ (สอบจริง ${topic.midtermCount} ข้อ)
+                            </div>
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${style.badge}">
+                                ${countInBank} ข้อ
                             </span>
                         </div>
-                        <h4 class="font-bold text-slate-900 text-base mb-2 leading-snug">${topic.title}</h4>
-                        <p class="text-xs text-slate-600 leading-relaxed mb-5">${topic.desc}</p>
+                        <h4 class="text-base font-bold text-slate-900 mb-1.5 leading-snug">${topic.title}</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4">${topic.desc}</p>
                     </div>
-                    <button onclick="openModeModal('topic', '${topic.title}', ${topic.id})" class="w-full py-2.5 px-4 rounded-xl ${c.btn} text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2">
-                        <span>ฝึกทำหัวข้อนี้ (${count} ข้อ)</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                    <button onclick="openModeModal('topic', '${topic.title} (${countInBank} ข้อ)', ${topic.id})" class="w-full py-2 px-3.5 rounded-lg ${style.btn} text-white font-heading font-semibold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-play text-xs"></i> <span>เริ่มฝึกทำหัวข้อนี้</span>
                     </button>
                 `;
                 grid.appendChild(card);
             });
         }
 
-        // ==================== การจัดการ MODAL เลือกโหมดเรียง/สุ่ม ====================
+        // ==================== การจัดการ MODAL เลือกโหมดเรียง/สุ่ม และเวลา ====================
         function openModeModal(mode, title, topicId = null) {
             currentQuizConfig.mode = mode;
             currentQuizConfig.title = title;
@@ -3534,6 +3584,17 @@
             document.getElementById('modal-quiz-title').textContent = title;
             document.querySelector('input[name="quizOrderMode"][value="sequential"]').checked = true;
             updateModalRadioStyle();
+
+            // แสดงตัวเลือกจับเวลา 2 ชม. / ไม่จับเวลา เฉพาะชุดข้อสอบ 80 ข้อ (midterm)
+            const timerBox = document.getElementById('midterm-timer-options');
+            if (mode === 'midterm') {
+                timerBox.classList.remove('hidden');
+                document.querySelector('input[name="quizTimerMode"][value="120m"]').checked = true;
+                updateTimerRadioStyle();
+            } else {
+                timerBox.classList.add('hidden');
+            }
+
             document.getElementById('mode-modal').classList.remove('hidden');
         }
 
@@ -3542,7 +3603,9 @@
         }
 
         function updateModalRadioStyle() {
-            const selected = document.querySelector('input[name="quizOrderMode"]:checked').value;
+            const selectedEl = document.querySelector('input[name="quizOrderMode"]:checked');
+            if (!selectedEl) return;
+            const selected = selectedEl.value;
             const seqLabel = document.getElementById('opt-seq-label');
             const randLabel = document.getElementById('opt-rand-label');
 
@@ -3553,6 +3616,77 @@
                 seqLabel.className = "flex items-start gap-3.5 p-4 rounded-xl border-2 border-slate-200 hover:border-ocean-400 cursor-pointer transition";
                 randLabel.className = "flex items-start gap-3.5 p-4 rounded-xl border-2 border-safety-500 bg-safety-50/50 cursor-pointer transition";
             }
+        }
+
+        function updateTimerRadioStyle() {
+            const selectedTimer = document.querySelector('input[name="quizTimerMode"]:checked');
+            if (!selectedTimer) return;
+            const opt2h = document.getElementById('timer-opt-2h-label');
+            const optNone = document.getElementById('timer-opt-none-label');
+
+            if (selectedTimer.value === '120m') {
+                opt2h.className = "flex items-center gap-2.5 p-3 rounded-xl border-2 border-ocean-500 bg-ocean-50/60 cursor-pointer transition";
+                optNone.className = "flex items-center gap-2.5 p-3 rounded-xl border-2 border-slate-200 hover:border-safety-400 cursor-pointer transition";
+            } else {
+                opt2h.className = "flex items-center gap-2.5 p-3 rounded-xl border-2 border-slate-200 hover:border-ocean-400 cursor-pointer transition";
+                optNone.className = "flex items-center gap-2.5 p-3 rounded-xl border-2 border-safety-500 bg-safety-50/60 cursor-pointer transition";
+            }
+        }
+
+        function formatCountdownTime(totalSec) {
+            const safeSec = Math.max(0, Math.floor(totalSec));
+            const hrs = Math.floor(safeSec / 3600);
+            const mins = Math.floor((safeSec % 3600) / 60);
+            const secs = safeSec % 60;
+            return [hrs, mins, secs].map(v => String(v).padStart(2, '0')).join(':');
+        }
+
+        function stopQuizCountdown() {
+            if (quizTimerInterval) {
+                clearInterval(quizTimerInterval);
+                quizTimerInterval = null;
+            }
+        }
+
+        function updateTimerBadgeStyle(secLeft) {
+            const badge = document.getElementById('quiz-timer-badge');
+            if (!badge) return;
+            if (secLeft <= 300) {
+                badge.className = "flex items-center gap-2 bg-rose-50 text-rose-900 px-3.5 py-2 rounded-xl border border-rose-300 font-heading animate-pulse";
+            } else if (secLeft <= 900) {
+                badge.className = "flex items-center gap-2 bg-amber-50 text-amber-900 px-3.5 py-2 rounded-xl border border-amber-300 font-heading";
+            } else {
+                badge.className = "flex items-center gap-2 bg-ocean-50 text-ocean-900 px-3.5 py-2 rounded-xl border border-ocean-200 font-heading";
+            }
+        }
+
+        function startQuizCountdown(durationSeconds) {
+            stopQuizCountdown();
+            remainingSeconds = durationSeconds;
+            const badge = document.getElementById('quiz-timer-badge');
+            const display = document.getElementById('quiz-timer-display');
+            if (badge && display) {
+                badge.classList.remove('hidden');
+                display.textContent = formatCountdownTime(remainingSeconds);
+                updateTimerBadgeStyle(remainingSeconds);
+            }
+
+            quizTimerInterval = setInterval(() => {
+                if (isQuizFinished) {
+                    stopQuizCountdown();
+                    return;
+                }
+                remainingSeconds -= 1;
+                if (display) {
+                    display.textContent = formatCountdownTime(remainingSeconds);
+                }
+                updateTimerBadgeStyle(remainingSeconds);
+
+                if (remainingSeconds <= 0) {
+                    stopQuizCountdown();
+                    finishQuiz(true);
+                }
+            }, 1000);
         }
 
         // ฟังก์ชันสลับอาร์เรย์แบบ Fisher-Yates Shuffle
@@ -3593,11 +3727,20 @@
         function startQuizFromModal() {
             const orderMode = document.querySelector('input[name="quizOrderMode"]:checked').value;
             currentQuizConfig.orderMode = orderMode;
+
+            if (currentQuizConfig.mode === 'midterm') {
+                const selectedTimer = document.querySelector('input[name="quizTimerMode"]:checked');
+                currentQuizConfig.timerMode = selectedTimer ? selectedTimer.value : '120m';
+            } else {
+                currentQuizConfig.timerMode = 'none';
+            }
+
             closeModeModal();
             initializeQuizSession();
         }
 
         function initializeQuizSession() {
+            stopQuizCountdown();
             const isRandom = currentQuizConfig.orderMode === 'random';
             let rawSelected = [];
 
@@ -3630,7 +3773,7 @@
             isQuizFinished = false;
             currentSessionDocId = null;
 
-            // บันทึกสถิติการเริ่มทำข้อสอบลงคลาวด์แบบเบื้องหลัง (ไม่รบกวนผู้ใช้)
+            // บันทึกสถิติการเริ่มทำข้อสอบลงคลาวด์แบบเบื้องหลัง
             if (window.recordQuizStartAnalytics) {
                 window.recordQuizStartAnalytics({
                     mode: currentQuizConfig.mode,
@@ -3650,7 +3793,18 @@
             document.getElementById('btn-home-header').classList.remove('hidden');
             document.getElementById('question-map-panel').classList.add('hidden');
 
-            document.getElementById('quiz-badge').textContent = currentQuizConfig.orderMode === 'random' ? 'โหมดสุ่มข้อ & สุ่มตัวเลือก' : 'โหมดเรียงตามลำดับ';
+            const orderLabel = currentQuizConfig.orderMode === 'random' ? 'โหมดสุ่มข้อ & สุ่มตัวเลือก' : 'โหมดเรียงตามลำดับ';
+            const timerBadge = document.getElementById('quiz-timer-badge');
+            if (currentQuizConfig.mode === 'midterm' && currentQuizConfig.timerMode === '120m') {
+                document.getElementById('quiz-badge').textContent = `${orderLabel} • จับเวลา 2 ชม.`;
+                startQuizCountdown(2 * 60 * 60);
+            } else {
+                if (timerBadge) timerBadge.classList.add('hidden');
+                document.getElementById('quiz-badge').textContent = currentQuizConfig.mode === 'midterm'
+                    ? `${orderLabel} • ไม่จับเวลา`
+                    : orderLabel;
+            }
+
             document.getElementById('quiz-header-title').textContent = currentQuizConfig.title;
             document.getElementById('q-total-num').textContent = activeQuestions.length;
 
@@ -3847,7 +4001,7 @@
                 btn.type = 'button';
                 btn.textContent = idx + 1;
 
-                let cls = "h-8 rounded-lg text-xs font-bold transition flex items-center justify-center ";
+                let cls = "h-8 rounded-lg text-xs font-bold transition flex items-center justify-center cursor-pointer ";
                 if (idx === currentIndex) {
                     cls += "ring-2 ring-ocean-600 ring-offset-1 ";
                 }
@@ -3867,8 +4021,10 @@
         }
 
         // ==================== หน้าสรุปผลคะแนน (RESULTS) ====================
-        function finishQuiz() {
+        function finishQuiz(isTimeExpired = false) {
+            if (isQuizFinished) return;
             isQuizFinished = true;
+            stopQuizCountdown();
             const total = activeQuestions.length;
             let correctCount = 0;
             const wrongItems = [];
@@ -3888,7 +4044,7 @@
             });
 
             const wrongCount = total - correctCount;
-            const percent = Math.round((correctCount / total) * 100);
+            const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
 
             // บันทึกผลการทำข้อสอบจบชุดลงคลาวด์แบบเบื้องหลัง
             if (window.recordQuizCompleteAnalytics) {
@@ -3903,7 +4059,12 @@
                 });
             }
 
-            document.getElementById('result-quiz-name').textContent = `${currentQuizConfig.title} (${currentQuizConfig.orderMode === 'random' ? 'โหมดสุ่มข้อ' : 'โหมดเรียงข้อ'})`;
+            const timerNote = currentQuizConfig.mode === 'midterm'
+                ? (currentQuizConfig.timerMode === '120m'
+                    ? (isTimeExpired ? ' • หมดเวลาสอบ 2 ชม.' : ' • จับเวลา 2 ชม.')
+                    : ' • ไม่จับเวลา')
+                : '';
+            document.getElementById('result-quiz-name').textContent = `${currentQuizConfig.title} (${currentQuizConfig.orderMode === 'random' ? 'โหมดสุ่มข้อ' : 'โหมดเรียงข้อ'}${timerNote})`;
             document.getElementById('res-score').textContent = correctCount;
             document.getElementById('res-total').textContent = total;
             document.getElementById('res-percent').textContent = `${percent}%`;
@@ -3911,14 +4072,15 @@
             document.getElementById('res-wrong').textContent = wrongCount;
 
             const banner = document.getElementById('res-feedback-banner');
+            const timeExpiredPrefix = isTimeExpired ? 'หมดเวลาทำข้อสอบ 2 ชั่วโมงแล้ว ระบบสรุปคะแนนให้อัตโนมัติ — ' : '';
             if (percent >= 80) {
-                banner.textContent = "ระดับดีเยี่ยม (A)! คุณมีความเข้าใจในหลักกฎหมายและวิศวกรรมความปลอดภัยอย่างแม่นยำ พร้อมสำหรับการสอบจริง";
+                banner.textContent = `${timeExpiredPrefix}ระดับดีเยี่ยม (A)! คุณมีความเข้าใจในหลักกฎหมายและวิศวกรรมความปลอดภัยอย่างแม่นยำ พร้อมสำหรับการสอบจริง`;
                 banner.className = "max-w-xl mx-auto p-4 rounded-xl bg-emerald-50 text-emerald-900 text-sm font-medium mb-8 border border-emerald-200";
             } else if (percent >= 60) {
-                banner.textContent = "ผ่านเกณฑ์มาตรฐาน! ทบทวนข้อที่ผิดด้านล่างเพิ่มเติมอีกเล็กน้อยจะช่วยยกระดับคะแนนให้สูงขึ้นได้อีกมาก";
+                banner.textContent = `${timeExpiredPrefix}ผ่านเกณฑ์มาตรฐาน! ทบทวนข้อที่ผิดด้านล่างเพิ่มเติมอีกเล็กน้อยจะช่วยยกระดับคะแนนให้สูงขึ้นได้อีกมาก`;
                 banner.className = "max-w-xl mx-auto p-4 rounded-xl bg-ocean-50 text-ocean-900 text-sm font-medium mb-8 border border-ocean-200";
             } else {
-                banner.textContent = "ควรทบทวนเนื้อหาเพิ่มเติม แนะนำให้อ่านคำอธิบายเจาะลึกในข้อที่ผิดด้านล่าง แล้วลองฝึกทำแยกตามหัวข้ออีกครั้ง";
+                banner.textContent = `${timeExpiredPrefix}ควรทบทวนเนื้อหาเพิ่มเติม แนะนำให้อ่านคำอธิบายเจาะลึกในข้อที่ผิดด้านล่าง แล้วลองฝึกทำแยกตามหัวข้ออีกครั้ง`;
                 banner.className = "max-w-xl mx-auto p-4 rounded-xl bg-amber-50 text-amber-900 text-sm font-medium mb-8 border border-amber-200";
             }
 
@@ -3982,11 +4144,13 @@
         }
 
         function executeReturnHome() {
+            stopQuizCountdown();
             closeCustomConfirm();
             returnToDashboard();
         }
 
         function returnToDashboard() {
+            stopQuizCountdown();
             document.getElementById('view-quiz').classList.add('hidden');
             document.getElementById('view-results').classList.add('hidden');
             document.getElementById('view-dashboard').classList.remove('hidden');
@@ -4014,7 +4178,6 @@
                     clearTimeout(logoClickTimer);
                     if (logoClickCount >= 5) {
                         logoClickCount = 0;
-                        // ปิด modal ยืนยันออก (ถ้าเปิดอยู่) แล้วเปิดหน้าล็อกอิน Admin
                         closeCustomConfirm();
                         openAdminLoginModal();
                     } else {
@@ -4128,6 +4291,12 @@
             }
             cancelResetStats();
         }
+
+        // เริ่มต้นเรนเดอร์การ์ดหัวข้อและทางเข้าลับเมื่อโหลดหน้าเสร็จ
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTopicsGrid();
+            setupSecretAdminTriggers();
+        });
     </script>
 
     <!-- ==================== FIREBASE REAL-TIME ANALYTICS & EXTERNAL CLOUD COUNTER ==================== -->
@@ -4438,7 +4607,7 @@
                 { key: 't2', label: 'หัวข้อที่ 2: อันตรายจากสภาพแวดล้อมในการทำงาน (30 ข้อ)', match: s => s.mode === 'topic' && s.topicId === 2 },
                 { key: 't3', label: 'หัวข้อที่ 3: การจัดการควบคุมความสูญเสีย (30 ข้อ)', match: s => s.mode === 'topic' && s.topicId === 3 },
                 { key: 't4', label: 'หัวข้อที่ 4: การป้องกันควบคุมอันตราย & PPE (30 ข้อ)', match: s => s.mode === 'topic' && s.topicId === 4 },
-                { key: 't5', label: 'หัวข้อที่ 5: การตรวจ สอบสวนอุบัติเหตุ & JSA/SSOP (30 ข้อ)', match: s => s.mode === 'topic' && s.topicId === 5 }
+                { key: 't5', label: 'หัวข้อที่ 5: การตรวจสอบสวนอุบัติเหตุ & JSA/SSOP (30 ข้อ)', match: s => s.mode === 'topic' && s.topicId === 5 }
             ];
 
             const catBody = document.getElementById('admin-category-stats-body');
