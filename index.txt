@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สรุปเข้มโค้งสุดท้าย: อาชีวอนามัยและความปลอดภัย (กลางภาค 80 ข้อ)</title>
+  <!-- Google Fonts: Anuphan สำหรับหัวข้อ และ Sarabun สำหรับเนื้อหาให้อ่านง่าย สบายตา -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Anuphan', 'IBM Plex Sans Thai', 'sans-serif'],
+            body: ['Sarabun', 'IBM Plex Sans Thai', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              850: '#0f172a',
+              900: '#0b1120',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Sarabun', 'IBM Plex Sans Thai', sans-serif;
+      line-height: 1.75;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Anuphan', 'IBM Plex Sans Thai', sans-serif;
+    }
+    /* โหมดซ่อนคำสำคัญเพื่อทบทวนความจำ (Flash Recall) */
+    body.recall-mode .key-term {
+      background-color: #cbd5e1 !important;
+      color: transparent !important;
+      border-radius: 0.375rem;
+      padding: 0 0.35rem;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s ease;
+      box-shadow: inset 0 0 0 1px #94a3b8;
+    }
+    .dark body.recall-mode .key-term {
+      background-color: #334155 !important;
+      box-shadow: inset 0 0 0 1px #475569;
+    }
+    body.recall-mode .key-term:hover,
+    body.recall-mode .key-term.revealed {
+      background-color: #fef08a !important;
+      color: #854d0e !important;
+      box-shadow: none;
+    }
+    .dark body.recall-mode .key-term:hover,
+    .dark body.recall-mode .key-term.revealed {
+      background-color: #854d0e !important;
+      color: #fef9c3 !important;
+    }
+    /* ปรับขนาดตัวอักษรแบบไดนามิก */
+    html.font-sm { font-size: 14.5px; }
+    html.font-md { font-size: 16px; }
+    html.font-lg { font-size: 18px; }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #334155; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-navy-900 dark:text-slate-200 transition-colors duration-200">
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-navy-850/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <!-- Reading Progress Bar -->
+    <div class="w-full h-1 bg-slate-200 dark:bg-slate-800">
+      <div id="readingProgress" class="h-full bg-gradient-to-r from-emerald-500 via-teal-500 to-blue-600 transition-all duration-150" style="width: 0%"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Left: Mobile Menu Button & Logo -->
+      <div class="flex items-center gap-3">
+        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none" aria-label="เปิดเมนู">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 flex items-center justify-center text-white font-heading font-bold shadow-sm">
+            OHS
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-tight">สรุปสอบอาชีวอนามัยฯ</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">แนวข้อสอบกลางภาค 5 หัวข้อ • 80 ข้อ 80 คะแนน</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: Search Input -->
+      <div class="flex-1 max-w-md hidden md:block">
+        <div class="relative">
+          <input type="text" id="searchInput" placeholder="ค้นหาคำสำคัญ เช่น Ramazzini, 2554, Heinrich, Silicosis, IFR..."
+            class="w-full pl-9 pr-4 py-1.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none transition-all" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <button id="clearSearchBtn" class="hidden absolute right-2.5 top-2 text-xs text-slate-400 hover:text-slate-600">✕</button>
+        </div>
+      </div>
+
+      <!-- Right: Controls (Recall Mode, Font Size, Dark Mode) -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Flash Recall Toggle -->
+        <button id="recallToggleBtn" title="ซ่อนคำสำคัญเพื่อทดสอบความจำ (คลิกที่แถบสีเทาเพื่อเฉลย)"
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-amber-900/30 text-slate-700 dark:text-slate-200 transition">
+          <span>🧠</span>
+          <span class="hidden sm:inline">โหมดทวนจำ</span>
+        </button>
+
+        <!-- Font Size Controls -->
+        <div class="hidden sm:flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-0.5 border border-slate-200 dark:border-slate-700">
+          <button onclick="setFontSize('font-sm')" class="font-btn px-2 py-1 text-xs rounded-lg font-medium hover:bg-white dark:hover:bg-slate-700" data-size="font-sm">ก-</button>
+          <button onclick="setFontSize('font-md')" class="font-btn px-2 py-1 text-xs rounded-lg font-medium bg-white dark:bg-slate-700 shadow-sm" data-size="font-md">ก</button>
+          <button onclick="setFontSize('font-lg')" class="font-btn px-2 py-1 text-xs rounded-lg font-medium hover:bg-white dark:hover:bg-slate-700" data-size="font-lg">ก+</button>
+        </div>
+
+        <!-- Dark Mode Toggle -->
+        <button id="themeToggleBtn" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-700 transition" aria-label="สลับธีมสี">
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search Bar -->
+    <div class="md:hidden px-4 pb-2.5">
+      <input type="text" id="mobileSearchInput" placeholder="ค้นหาคำสำคัญในสรุป..."
+        class="w-full px-3.5 py-1.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-emerald-500 focus:outline-none" />
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-8">
+
+    <!-- Sidebar Navigation (Desktop & Mobile Drawer) -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white dark:bg-navy-850 border-r border-slate-200 dark:border-slate-800 p-5 transform -translate-x-full lg:translate-x-0 lg:static lg:block lg:w-72 lg:shrink-0 lg:bg-transparent lg:dark:bg-transparent lg:border-none lg:p-0 transition-transform duration-200 overflow-y-auto">
+      <div class="lg:sticky lg:top-24 space-y-5">
+        <div class="flex items-center justify-between lg:hidden pb-3 border-b border-slate-200 dark:border-slate-700">
+          <span class="font-heading font-bold text-slate-900 dark:text-white">สารบัญเนื้อหาสอบ</span>
+          <button id="closeSidebarBtn" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+        </div>
+
+        <!-- Exam Blueprint Overview Card -->
+        <div class="bg-white dark:bg-navy-850 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">โครงสร้างข้อสอบ</span>
+            <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">80 ข้อ / 80 คะแนน</span>
+          </div>
+          <nav class="space-y-1.5 mt-3" id="tocNav">
+            <a href="#topic-1" class="toc-link group flex items-center justify-between p-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-slate-800 transition">
+              <span class="truncate pr-2">1. บทนำ ความหมาย ขอบเขต</span>
+              <span class="shrink-0 text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 group-hover:bg-emerald-200 dark:group-hover:bg-emerald-900 text-slate-600 dark:text-slate-300">15 ข้อ</span>
+            </a>
+            <a href="#topic-2" class="toc-link group flex items-center justify-between p-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-slate-800 transition">
+              <span class="truncate pr-2">2. สภาวะแวดล้อมและสิ่งคุกคาม</span>
+              <span class="shrink-0 text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 group-hover:bg-emerald-200 dark:group-hover:bg-emerald-900 text-slate-600 dark:text-slate-300">15 ข้อ</span>
+            </a>
+            <a href="#topic-3" class="toc-link group flex items-center justify-between p-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-slate-800 transition">
+              <span class="truncate pr-2">3. การควบคุมความสูญเสีย</span>
+              <span class="shrink-0 text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 group-hover:bg-emerald-200 dark:group-hover:bg-emerald-900 text-slate-600 dark:text-slate-300">15 ข้อ</span>
+            </a>
+            <a href="#topic-4" class="toc-link group flex items-center justify-between p-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-slate-800 transition">
+              <span class="truncate pr-2 font-semibold text-amber-700 dark:text-amber-400">4. การป้องกันควบคุมอันตราย ⭐</span>
+              <span class="shrink-0 text-xs px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 font-bold">20 ข้อ</span>
+            </a>
+            <a href="#topic-5" class="toc-link group flex items-center justify-between p-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-slate-800 transition">
+              <span class="truncate pr-2">5. การตรวจ สอบสวน วิเคราะห์</span>
+              <span class="shrink-0 text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 group-hover:bg-emerald-200 dark:group-hover:bg-emerald-900 text-slate-600 dark:text-slate-300">15 ข้อ</span>
+            </a>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+              <a href="#mini-quiz" class="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl text-sm font-heading font-semibold bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm hover:opacity-95 transition">
+                <span>🎯</span>
+                <span>ทดสอบแนวข้อสอบ (10 ข้อ)</span>
+              </a>
+            </div>
+          </nav>
+        </div>
+
+        <!-- Quick Study Tip Card -->
+        <div class="bg-amber-50/80 dark:bg-amber-950/30 rounded-2xl p-4 border border-amber-200/80 dark:border-amber-800/50 text-xs space-y-2">
+          <div class="font-heading font-bold text-amber-900 dark:text-amber-300 flex items-center gap-1.5">
+            <span>💡</span> เคล็ดลับอ่านทวนก่อน 2 ทุ่ม
+          </div>
+          <p class="text-amber-800 dark:text-amber-200/90 leading-relaxed">
+            กดปุ่ม <strong>"🧠 โหมดทวนจำ"</strong> ด้านบนเพื่อซ่อนคำสำคัญที่เป็นไฮไลต์ แล้วลองนึกคำตอบในใจ ก่อนคลิกที่แถบสีเทาเพื่อเปิดเฉลย!
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Backdrop for mobile sidebar -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden"></div>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 space-y-10 pb-20">
+
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-teal-900 text-white p-6 sm:p-8 shadow-lg">
+        <div class="relative z-10 max-w-3xl space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm text-emerald-300 text-xs font-medium border border-white/15">
+            <span>📚 คู่มือติวเข้มฉบับสมบูรณ์ 100%</span>
+            <span>•</span>
+            <span>Occupational Health & Safety</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
+            สรุปเนื้อหาเตรียมสอบกลางภาค<br class="hidden sm:inline" /> วิชาอาชีวอนามัยและความปลอดภัย
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            รวบรวมเนื้อหาเจาะลึกครบทั้ง 5 หัวข้อ (80 ข้อ 80 คะแนน) พร้อมตารางเปรียบเทียบกฎหมาย ทฤษฎีการเกิดอุบัติเหตุ แผนภาพอินโฟกราฟิก เครื่องคิดเลขคำนวณสถิติ IFR/ISR/FSI และแนวข้อสอบฝึกทำ
+          </p>
+        </div>
+        <!-- Decorative SVG Circles -->
+        <svg class="absolute right-0 bottom-0 h-full w-64 text-teal-500/10 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+          <circle cx="150" cy="150" r="120" />
+          <circle cx="180" cy="60" r="70" />
+        </svg>
+      </div>
+
+      <!-- Search Result Notice -->
+      <div id="searchStatus" class="hidden bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 rounded-2xl p-4 flex items-center justify-between">
+        <span class="text-sm text-blue-800 dark:text-blue-200" id="searchStatusText">กำลังแสดงผลการค้นหา...</span>
+        <button onclick="resetSearch()" class="text-xs font-bold text-blue-700 dark:text-blue-300 underline">ล้างการค้นหา</button>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- หัวข้อที่ 1: บทนำ ความหมาย ขอบเขต ของงานอาชีวอนามัยและความปลอดภัย (15 ข้อ) -->
+      <!-- ===================================================================== -->
+      <section id="topic-1" class="study-section scroll-mt-24 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-emerald-500 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">หัวข้อที่ 1 • 15 ข้อ (15 คะแนน)</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">บทนำ ความหมาย ขอบเขต ของงานอาชีวอนามัยและความปลอดภัย</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">พื้นฐาน & กฎหมาย</span>
+        </div>
+
+        <!-- 1.1 วิวัฒนาการ -->
+        <div class="searchable-card bg-white dark:bg-navy-850 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-sm">1.1</span>
+            วิวัฒนาการของการดำเนินงานอาชีวอนามัยและความปลอดภัย
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700 space-y-2">
+              <div class="font-heading font-bold text-emerald-700 dark:text-emerald-400 text-sm">🏛️ ยุคโบราณ (ก่อนคริสตกาล - ค.ศ. 200)</div>
+              <ul class="space-y-1.5 text-sm">
+                <li>• <strong class="key-term">ฮิปโปเครตีส (Hippocrates)</strong>: บิดาแห่งการแพทย์ ค้นพบอาการพิษของ<span class="key-term font-semibold">สารตะกั่ว (Lead poisoning)</span> ในคนงานเหมืองแร่ และแนะนำให้แพทย์สังเกตสภาพแวดล้อมการทำงานของผู้ป่วย</li>
+                <li>• <strong class="key-term">พลินี ผู้อาวุโส (Pliny the Elder)</strong>: แนะนำให้คนงานเหมืองใช้<span class="key-term font-semibold">กระเพาะปัสสาวะสัตว์</span>ทำเป็นหน้ากากป้องกันฝุ่นพิษและไอปรอท</li>
+                <li>• <strong class="key-term">เกเลน (Galen)</strong>: แพทย์ชาวกรีก อธิบายอันตรายของไอระเหยกรดในคนงานเหมืองทองแดงและโรคจากการประกอบอาชีพ</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700 space-y-2">
+              <div class="font-heading font-bold text-emerald-700 dark:text-emerald-400 text-sm">📜 ยุคฟื้นฟูศิลปวิทยา (ศตวรรษที่ 16–18)</div>
+              <ul class="space-y-1.5 text-sm">
+                <li>• <strong class="key-term">Georgius Agricola</strong>: เขียนตำรา <em>De Re Metallica</em> กล่าวถึงโรคปอดของคนงานเหมืองและการจัดระบบระบายอากาศในเหมือง</li>
+                <li>• <strong class="key-term">Paracelsus</strong>: บิดาแห่งพิษวิทยา (Toxicology) เจ้าของวาทะ <em>"สารทุกชนิดเป็นพิษ ไม่มีสิ่งใดที่ไม่เป็นพิษ ขนาด (Dose) เท่านั้นที่จำแนกความเป็นพิษ"</em></li>
+                <li>• <strong class="key-term">เบอร์นาร์ดิโน รามัซซินี (Bernardino Ramazzini)</strong>: ได้รับยกย่องเป็น <span class="key-term font-bold text-emerald-700 dark:text-emerald-300">"บิดาแห่งอาชีวเวชศาสตร์ (Father of Occupational Medicine)"</span> เขียนตำรา <em>De Morbis Artificum Diatriba</em> (โรคของผู้ประกอบอาชีพ) และเพิ่มคำถามสำคัญในการซักประวัติคือ <span class="key-term font-semibold">"คุณทำงานอะไร? (What is your occupation?)"</span></li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700 space-y-2">
+              <div class="font-heading font-bold text-emerald-700 dark:text-emerald-400 text-sm">⚙️ ยุคปฏิวัติอุตสาหกรรม (ศตวรรษที่ 18–19)</div>
+              <ul class="space-y-1.5 text-sm">
+                <li>• เปลี่ยนจากแรงงานคนและสัตว์มาเป็น<span class="key-term font-semibold">เครื่องจักรไอน้ำ</span> เกิดโรงงานอุตสาหกรรมขนาดใหญ่</li>
+                <li>• มีการใช้<span class="key-term font-semibold">แรงงานเด็กและสตรี</span>อย่างหนัก ชั่วโมงทำงานยาวนาน สภาพแวดล้อมแออัดและอันตราย</li>
+                <li>• นำไปสู่การออกกฎหมายคุ้มครองแรงงานฉบับแรกๆ ในประเทศอังกฤษ คือ <span class="key-term font-semibold">Factory Act ค.ศ. 1833</span> (ห้ามจ้างเด็กอายุต่ำกว่า 9 ปี และจัดตั้งผู้ตรวจการโรงงาน)</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700 space-y-2">
+              <div class="font-heading font-bold text-emerald-700 dark:text-emerald-400 text-sm">🇹🇭 วิวัฒนาการในประเทศไทย</div>
+              <ul class="space-y-1.5 text-sm">
+                <li>• <strong>พ.ศ. 2504</strong>: ประกาศใช้แผนพัฒนาเศรษฐกิจและสังคมแห่งชาติ ฉบับที่ 1 อุตสาหกรรมขยายตัวอย่างรวดเร็ว</li>
+                <li>• <strong>พ.ศ. 2515</strong>: ประกาศของคณะปฏิวัติ ฉบับที่ 103 (<span class="key-term font-semibold">ปว. 103</span>) วางรากฐานกฎหมายคุ้มครองแรงงานและความปลอดภัยในการทำงาน</li>
+                <li>• <strong>พ.ศ. 2528</strong>: เริ่มบังคับให้สถานประกอบกิจการแต่งตั้งเจ้าหน้าที่ความปลอดภัยในการทำงาน (จป.)</li>
+                <li>• <strong>พ.ศ. 2541</strong>: ประกาศใช้ <span class="key-term font-semibold">พ.ร.บ. คุ้มครองแรงงาน พ.ศ. 2541</span></li>
+                <li>• <strong>พ.ศ. 2554</strong>: แยกกฎหมายเฉพาะด้านออกมาเป็น <span class="key-term font-semibold">พ.ร.บ. ความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงาน พ.ศ. 2554</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.2 ความหมาย หลักการ และขอบเขต -->
+        <div class="searchable-card bg-white dark:bg-navy-850 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-sm">1.2</span>
+            ความหมาย หลักการดำเนินงาน และขอบเขตของงานอาชีวอนามัยและความปลอดภัย
+          </h3>
+
+          <!-- Definition Box -->
+          <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border-l-4 border-emerald-500">
+            <div class="font-heading font-bold text-emerald-900 dark:text-emerald-300 text-sm mb-1">
+              📌 ความหมายตามองค์การแรงงานระหว่างประเทศ (ILO) และองค์การอนามัยโลก (WHO)
+            </div>
+            <p class="text-sm text-slate-700 dark:text-slate-300">
+              "การส่งเสริมและธำรงไว้ซึ่ง<span class="key-term font-semibold">ความสมบูรณ์สูงสุดทางกาย จิตใจ และสังคม</span>ของผู้ประกอบอาชีพทุกสาขา ป้องกันไม่ให้ผู้ปฏิบัติงานเกิดความเสื่อมโทรมทางสุขภาพอันเนื่องมาจากสภาพการทำงาน ปกป้องผู้ปฏิบัติงานจากปัจจัยเสี่ยงต่อสุขภาพ และจัดวางคนให้ทำงานในสภาพแวดล้อมที่เหมาะสมกับสรีระและจิตใจ"
+            </p>
+            <p class="text-sm font-semibold text-emerald-800 dark:text-emerald-300 mt-2">
+              หัวใจสำคัญ: <span class="key-term">"ปรับงานให้เหมาะสมกับคน และปรับคนให้เหมาะสมกับงาน (Adapt the work to the man and each man to his job)"</span>
+            </p>
+          </div>
+
+          <!-- 3 Principles -->
+          <div>
+            <h4 class="font-heading font-bold text-slate-800 dark:text-slate-200 text-sm mb-3">หลักการดำเนินงานด้านอาชีวอนามัยและความปลอดภัย (3 ขั้นตอนหลัก)</h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="p-4 rounded-xl border border-blue-200 dark:border-blue-800/60 bg-blue-50/50 dark:bg-blue-950/20">
+                <div class="text-xs font-bold text-blue-600 dark:text-blue-400">ขั้นตอนที่ 1</div>
+                <div class="font-heading font-bold text-slate-900 dark:text-white mt-0.5"><span class="key-term">การตระหนักรู้และค้นหา</span> (Recognition)</div>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">สำรวจ ค้นหา และระบุว่ามีสิ่งคุกคามหรืออันตรายใดบ้างในกระบวนการผลิตและสภาพแวดล้อม</p>
+              </div>
+              <div class="p-4 rounded-xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/50 dark:bg-amber-950/20">
+                <div class="text-xs font-bold text-amber-600 dark:text-amber-400">ขั้นตอนที่ 2</div>
+                <div class="font-heading font-bold text-slate-900 dark:text-white mt-0.5"><span class="key-term">การประเมินผล</span> (Evaluation)</div>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">ตรวจวัดระดับความเข้มข้น/ความรุนแรง เปรียบเทียบกับค่ามาตรฐานกฎหมาย และประเมินระดับความเสี่ยง</p>
+              </div>
+              <div class="p-4 rounded-xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/50 dark:bg-emerald-950/20">
+                <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400">ขั้นตอนที่ 3</div>
+                <div class="font-heading font-bold text-slate-900 dark:text-white mt-0.5"><span class="key-term">การป้องกันและควบคุม</span> (Control)</div>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">กำหนดมาตรการควบคุมอันตรายให้อยู่ในระดับที่ปลอดภัยตามลำดับขั้นการควบคุมอันตราย</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Scopes -->
+          <div>
+            <h4 class="font-heading font-bold text-slate-800 dark:text-slate-200 text-sm mb-3">ขอบเขตของงานอาชีวอนามัยและความปลอดภัย (4 ด้านหลัก)</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                <div class="font-heading font-bold text-teal-700 dark:text-teal-400">1. อาชีวเวชศาสตร์</div>
+                <div class="text-xs text-slate-500 mb-1">(Occupational Medicine)</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300">เน้นที่ <strong>"ตัวคนงาน"</strong> การตรวจสุขภาพก่อนเข้างาน/ประจำปี การวินิจฉัย รักษา และฟื้นฟูโรคจากการทำงาน</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                <div class="font-heading font-bold text-teal-700 dark:text-teal-400">2. สุขศาสตร์อุตสาหกรรม</div>
+                <div class="text-xs text-slate-500 mb-1">(Industrial Hygiene)</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300">เน้นที่ <strong>"สิ่งแวดล้อมการทำงาน"</strong> การตรวจวัดและควบคุมแสง เสียง ความร้อน ฝุ่น สารเคมี และเชื้อโรค</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                <div class="font-heading font-bold text-teal-700 dark:text-teal-400">3. วิศวกรรมความปลอดภัย</div>
+                <div class="text-xs text-slate-500 mb-1">(Safety Engineering)</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300">เน้นที่ <strong>"เครื่องจักรและโครงสร้าง"</strong> การออกแบบการ์ดเครื่องจักร ระบบไฟฟ้า ระบบป้องกันอัคคีภัย</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                <div class="font-heading font-bold text-teal-700 dark:text-teal-400">4. การยศาสตร์และจิตวิทยา</div>
+                <div class="text-xs text-slate-500 mb-1">(Ergonomics & Psychology)</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300">เน้นที่ <strong>"ความสอดคล้องระหว่างคนกับงาน"</strong> การออกแบบสถานีงาน ลดความเมื่อยล้าและความเครียด</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.3 บุคลากรและองค์กรที่เกี่ยวข้อง -->
+        <div class="searchable-card bg-white dark:bg-navy-850 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-sm">1.3</span>
+            บุคลากรที่เกี่ยวข้อง และองค์กรสำคัญด้านอาชีวอนามัยและความปลอดภัย
+          </h3>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 text-sm">
+            <div class="space-y-2">
+              <h4 class="font-heading font-bold text-slate-800 dark:text-slate-200">👩‍⚕️ บุคลากรสหสาขาวิชาชีพที่เกี่ยวข้อง</h4>
+              <ul class="space-y-1.5 text-slate-700 dark:text-slate-300">
+                <li>• <strong>แพทย์อาชีวเวชศาสตร์:</strong> ตรวจวินิจฉัยโรคจากการประกอบอาชีพ ประเมินความพร้อมก่อนกลับเข้าทำงาน (Fit to work)</li>
+                <li>• <strong>พยาบาลอาชีวอนามัย:</strong> ปฐมพยาบาล เฝ้าระวังสุขภาพ ส่งเสริมสุขภาพและป้องกันโรคในสถานประกอบการ</li>
+                <li>• <strong>นักสุขศาสตร์อุตสาหกรรม:</strong> ตรวจวัดและประเมินสิ่งคุกคามทางกายภาพ เคมี ชีวภาพ และออกแบบระบบควบคุม</li>
+                <li>• <strong>เจ้าหน้าที่ความปลอดภัยในการทำงาน (จป.):</strong> บริหารจัดการความปลอดภัย ตรวจความปลอดภัย สอบสวนอุบัติเหตุ และให้คำแนะนำนายจ้าง</li>
+                <li>• <strong>วิศวกรความปลอดภัย / นักการยศาสตร์:</strong> ออกแบบระบบความปลอดภัยเครื่องจักรและปรับปรุงท่าทางการทำงาน</li>
+              </ul>
+            </div>
+
+            <div class="space-y-3">
+              <h4 class="font-heading font-bold text-slate-800 dark:text-slate-200">🏢 องค์กรสำคัญ (ในประเทศ vs ต่างประเทศ)</h4>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5">
+                <div class="font-bold text-emerald-700 dark:text-emerald-400 text-xs">🇹🇭 องค์กรในประเทศไทย</div>
+                <ul class="text-xs space-y-1">
+                  <li>• <strong class="key-term">กรมสวัสดิการและคุ้มครองแรงงาน (กสร.)</strong>: กระทรวงแรงงาน หน้าที่หลักคือ <em>"ออกกฎระเบียบและบังคับใช้กฎหมาย"</em> ตรวจแรงงาน</li>
+                  <li>• <strong class="key-term">สถาบันส่งเสริมความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงาน (สสปท. / T-OSH)</strong>: องค์การมหาชน หน้าที่หลักคือ <em>"ส่งเสริม ฝึกอบรม วิจัย และพัฒนาวิชาการ"</em> (ไม่ได้จับปรับ)</li>
+                  <li>• <strong class="key-term">สำนักงานกองทุนเงินทดแทน (สปส.)</strong>: จ่ายค่ารักษาพยาบาลและเงินทดแทนกรณีลูกจ้างประสบอันตรายหรือเจ็บป่วยจากการทำงาน</li>
+                  <li>• <strong class="key-term">กองโรคจากการประกอบอาชีพและสิ่งแวดล้อม</strong>: กรมควบคุมโรค กระทรวงสาธารณสุข เฝ้าระวังและควบคุมโรคจากการทำงาน</li>
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5">
+                <div class="font-bold text-blue-700 dark:text-blue-400 text-xs">🌍 องค์กรระหว่างประเทศ / สหรัฐอเมริกา</div>
+                <ul class="text-xs space-y-1">
+                  <li>• <strong class="key-term">ILO</strong> (องค์การแรงงานระหว่างประเทศ) & <strong class="key-term">WHO</strong> (องค์การอนามัยโลก): กำหนดอนุสัญญาและแนวทางมาตรฐานสากล</li>
+                  <li>• <strong class="key-term">OSHA</strong> (Occupational Safety and Health Administration): หน่วยงานบังคับใช้กฎหมายความปลอดภัยของสหรัฐฯ (ออกกฎหมายและตรวจจับ)</li>
+                  <li>• <strong class="key-term">NIOSH</strong> (National Institute for Occupational Safety and Health): สถาบันวิจัยของสหรัฐฯ (ศึกษาวิจัย รับรองมาตรฐานหน้ากาก N95 และแนะนำค่ามาตรฐาน REL)</li>
+                  <li>• <strong class="key-term">ACGIH</strong>: สมาคมนักสุขศาสตร์อุตสาหกรรมภาครัฐแห่งอเมริกา กำหนดค่าขีดจำกัดความเข้มข้นสารเคมีที่ยอมให้สัมผัสได้ (<span class="key-term font-semibold">TLV - Threshold Limit Values</span>)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.4 ตารางเปรียบเทียบกฎหมาย -->
+        <div class="searchable-card bg-white dark:bg-navy-850 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-sm">1.4</span>
+            เปรียบเทียบ พ.ร.บ. คุ้มครองแรงงาน 2541 vs พ.ร.บ. ความปลอดภัยฯ 2554
+          </h3>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-heading">
+                <tr>
+                  <th class="p-3.5 border-b border-slate-200 dark:border-slate-700 w-1/4">ประเด็นเปรียบเทียบ</th>
+                  <th class="p-3.5 border-b border-slate-200 dark:border-slate-700 w-[37.5%]">พ.ร.บ. คุ้มครองแรงงาน พ.ศ. 2541</th>
+                  <th class="p-3.5 border-b border-slate-200 dark:border-slate-700 w-[37.5%] bg-emerald-50/70 dark:bg-emerald-950/30">พ.ร.บ. ความปลอดภัย อาชีวอนามัยฯ พ.ศ. 2554</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="p-3.5 font-semibold">เจตนารมณ์หลัก</td>
+                  <td class="p-3.5">คุ้มครองสิทธิขั้นพื้นฐานของลูกจ้างด้านสัญญาจ้าง ค่าจ้าง เวลาทำงาน วันหยุด การใช้แรงงานหญิง/เด็ก และค่าชดเชย</td>
+                  <td class="p-3.5 bg-emerald-50/30 dark:bg-emerald-950/10">กำหนดมาตรฐานและมาตรการควบคุม ดูแล จัดการด้านความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงานโดยเฉพาะ</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-semibold">ขอบเขตการบังคับใช้</td>
+                  <td class="p-3.5">ไม่ใช้บังคับแก่ราชการส่วนกลาง ราชการส่วนภูมิภาค ราชการส่วนท้องถิ่น และรัฐวิสาหกิจตามกฎหมายว่าด้วยแรงงานรัฐวิสาหกิจสัมพันธ์</td>
+                  <td class="p-3.5 bg-emerald-50/30 dark:bg-emerald-950/10">ใช้บังคับแก่สถานประกอบกิจการทั่วไป และกำหนดให้<span class="key-term font-semibold">ราชการส่วนกลาง/ภูมิภาค/ท้องถิ่น</span> ต้องจัดให้มีมาตรฐานความปลอดภัยไม่ต่ำกว่า พ.ร.บ. นี้ด้วย</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-semibold">หน้าที่สำคัญของนายจ้าง</td>
+                  <td class="p-3.5">จ่ายค่าจ้าง/ค่าล่วงเวลา จัดเวลาพักไม่น้อยกว่า 1 ชม. เมื่อทำงานครบ 5 ชม. ห้ามจ้างเด็กต่ำกว่า 15 ปี ห้ามหญิงมีครรภ์ทำงานอันตราย</td>
+                  <td class="p-3.5 bg-emerald-50/30 dark:bg-emerald-950/10">จัดสภาพแวดล้อมให้ปลอดภัย (<span class="key-term">มาตรา 6</span>) จัดอบรมความปลอดภัย (<span class="key-term">มาตรา 16</span>) จัดหา PPE ให้ลูกจ้างสวมใส่โดยไม่คิดค่าใช้จ่าย (<span class="key-term">มาตรา 22</span>) แจ้งอุบัติเหตุร้ายแรง (<span class="key-term">มาตรา 34</span>)</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-semibold">หน้าที่สำคัญของลูกจ้าง</td>
+                  <td class="p-3.5">ปฏิบัติตามระเบียบข้อบังคับเกี่ยวกับการทำงานที่ชอบด้วยกฎหมาย</td>
+                  <td class="p-3.5 bg-emerald-50/30 dark:bg-emerald-950/10">ต้องให้ความร่วมมือ สวมใส่ PPE ที่นายจ้างจัดให้ และแจ้งต่อเจ้าหน้าที่/นายจ้างเมื่อพบสภาพไม่ปลอดภัย (<span class="key-term">มาตรา 6 และ มาตรา 7</span>)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Highlight Box: เกณฑ์การแต่งตั้ง จป. และ คปอ. -->
+          <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800/70 space-y-2">
+            <div class="font-heading font-bold text-amber-900 dark:text-amber-300 text-sm flex items-center gap-2">
+              <span>🔥</span> จุดออกสอบยอดฮิต! กฎกระทรวงการจัดให้มี จป. และ คปอ. (ตาม พ.ร.บ. ความปลอดภัย 2554)
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-amber-950 dark:text-amber-100">
+              <div class="bg-white/80 dark:bg-slate-900/60 p-3 rounded-lg">
+                <div class="font-bold text-amber-800 dark:text-amber-300 mb-1">1. เกณฑ์การแต่งตั้ง จป. (เจ้าหน้าที่ความปลอดภัยในการทำงาน)</div>
+                <ul class="space-y-1">
+                  <li>• <strong>จป. หัวหน้างาน & จป. บริหาร:</strong> ต้องแต่งตั้งในกิจการตามบัญชีที่กฎหมายกำหนด</li>
+                  <li>• <strong>จป. เทคนิค:</strong> สถานประกอบกิจการที่มีลูกจ้าง <span class="key-term font-bold">50 – 99 คน</span></li>
+                  <li>• <strong>จป. เทคนิคขั้นสูง:</strong> สถานประกอบกิจการที่มีลูกจ้าง <span class="key-term font-bold">100 – 199 คน</span></li>
+                  <li>• <strong>จป. วิชาชีพ:</strong> สถานประกอบกิจการที่มีลูกจ้าง <span class="key-term font-bold">ตั้งแต่ 200 คนขึ้นไป</span> (หรือกิจการเสี่ยงสูงบางประเภท เช่น ก่อสร้าง ปิโตรเคมี เหมืองแร่ ที่มีลูกจ้างตั้งแต่ 2 คนขึ้นไป)</li>
+                </ul>
+              </div>
+              <div class="bg-white/80 dark:bg-slate-900/60 p-3 rounded-lg">
+                <div class="font-bold text-amber-800 dark:text-amber-300 mb-1">2. เกณฑ์การจัดตั้ง คปอ. และหน่วยงานความปลอดภัย</div>
+                <ul class="space-y-1">
+                  <li>• <strong>คปอ. (คณะกรรมการความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงาน):</strong> สถานประกอบกิจการที่มีลูกจ้าง <span class="key-term font-bold">ตั้งแต่ 50 คนขึ้นไป</span> ต้องจัดตั้ง ประกอบด้วยตัวแทนฝ่ายนายจ้างและฝ่ายลูกจ้าง (ประชุมอย่างน้อยเดือนละ 1 ครั้ง)</li>
+                  <li>• <strong>หน่วยงานความปลอดภัยในการทำงาน:</strong> สถานประกอบกิจการที่มีลูกจ้าง <span class="key-term font-bold">ตั้งแต่ 200 คนขึ้นไป</span> ต้องจัดตั้งเป็นหน่วยงานขึ้นตรงต่อผู้บริหารสูงสุด</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- หัวข้อที่ 2: สภาวะแวดล้อมในการทำงานที่อาจก่อให้เกิดอันตรายต่อสุขภาพ (15 ข้อ) -->
+      <!-- ===================================================================== -->
+      <section id="topic-2" class="study-section scroll-mt-24 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-blue-500 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">หัวข้อที่ 2 • 15 ข้อ (15 คะแนน)</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">สภาวะแวดล้อมในการทำงานที่อาจก่อให้เกิดอันตรายต่อสุขภาพ</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300">สิ่งคุกคาม 6 ด้าน</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- 2.1 Physical -->
+          <div class="searchable-card bg-white dark:bg-navy-850 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-base sm:text-lg text-blue-700 dark:text-blue-400">1. ด้านกายภาพ (Physical Hazards)</h3>
+              <span class="text-xl">🔊</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">พลังงานทางกายภาพในสิ่งแวดล้อมการทำงานที่ส่งผลกระทบต่อร่างกาย</p>
+            <ul class="space-y-2 text-sm">
+              <li>• <strong>เสียงดัง (Noise):</strong> กฎหมายไทยกำหนดมาตรฐานไม่เกิน <span class="key-term font-bold">85 dB(A)</span> เฉลี่ย 8 ชม./วัน (ห้ามเกิน 140 dB(A) เสียงกระแทก) โรคสำคัญคือ <span class="key-term font-semibold">โรคประสาทหูเสื่อมจากการทำงาน (NIHL)</span> โดยจะเริ่มสูญเสียการได้ยินที่ความถี่ <span class="key-term font-bold">4,000 Hz</span> ก่อนเสมอ</li>
+              <li>• <strong>ความร้อน (Heat):</strong> วัดด้วยค่า <span class="key-term font-semibold">WBGT</span> (Wet Bulb Globe Temperature) ก่อให้เกิด ผดร้อน → ตะคริวแดด (Heat Cramps) → เพลียแดด (Heat Exhaustion) → <span class="key-term font-bold text-red-600 dark:text-red-400">โรคลมแดด (Heat Stroke)</span> (อันตรายถึงชีวิต ผิวแห้งร้อนจัด เหงื่อไม่ออก อุณหภูมิร่างกาย > 40°C)</li>
+              <li>• <strong>ความสั่นสะเทือน (Vibration):</strong> แบบทั้งตัว (Whole-body เช่น ขับรถบรรทุก ทำให้ปวดหลัง) และแบบเฉพาะมือ-แขน (Hand-arm เช่น สว่านเจาะถนน ทำให้เกิด <span class="key-term font-semibold">โรคนิ้วซีดขาว / Vibration White Finger / Raynaud's phenomenon</span>)</li>
+              <li>• <strong>รังสี (Radiation):</strong> แบ่งเป็น <span class="key-term">รังสีก่อไอออน (Ionizing)</span> เช่น X-ray, Alpha, Beta, Gamma (เสี่ยงมะเร็ง พันธุกรรม) และ <span class="key-term">รังสีไม่ก่อไอออน (Non-ionizing)</span> เช่น <span class="key-term font-semibold">UV</span> จากงานเชื่อมทำให้กระจกตาอักเสบ (Arc Eye), <span class="key-term font-semibold">IR</span> จากเตาหลอมทำให้เกิดต้อกระจก (Cataract)</li>
+              <li>• <strong>ความกดอากาศสูง/ต่ำ:</strong> นักประดาน้ำหรือคนงานขุดอุโมงค์ที่ขึ้นสู่ผิวน้ำเร็วเกินไป เกิดฟองก๊าซไนโตรเจนอุดตันหลอดเลือด เรียกว่า <span class="key-term font-semibold">โรคน้ำหนีบ (Decompression Sickness / Caisson Disease)</span></li>
+            </ul>
+          </div>
+
+          <!-- 2.2 Chemical -->
+          <div class="searchable-card bg-white dark:bg-navy-850 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-base sm:text-lg text-purple-700 dark:text-purple-400">2. ด้านเคมี (Chemical Hazards)</h3>
+              <span class="text-xl">🧪</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">ทางเข้าสู่ร่างกาย: <strong>1. การหายใจ (สำคัญและพบบ่อยสุด)</strong> 2. ผิวหนัง 3. การกิน</p>
+            <div class="text-xs bg-purple-50 dark:bg-purple-950/30 p-2.5 rounded-lg border border-purple-200 dark:border-purple-800/60">
+              <strong>รูปแบบสารเคมีในอากาศ:</strong> <span class="key-term">ฝุ่น (Dust)</span> เกิดจากการบด/เจียร, <span class="key-term">ฟูม (Fume)</span> ไอโลหะหลอมเหลวที่ควบแน่นเป็นอนุภาคเล็กมาก (เช่น ฟูมตะกั่ว งานเชื่อม), <span class="key-term">ละอองลอย (Mist)</span> การพ่นสี/ชุบโลหะ, <span class="key-term">ก๊าซ (Gas)</span>, และ <span class="key-term">ไอระเหย (Vapor)</span> จากของเหลวระเหยง่าย (ตัวทำละลาย)
+            </div>
+            <ul class="space-y-1.5 text-sm">
+              <li>• <strong>ฝุ่นซิลิกา (Silica):</strong> โรงโม่หิน แกะสลักหิน → <span class="key-term font-semibold">โรคปอดฝุ่นหิน (Silicosis)</span></li>
+              <li>• <strong>ฝุ่นใยหิน (Asbestos):</strong> ผ้าเบรก กระเบื้องมุงหลังคา → <span class="key-term font-semibold">โรคแอสเบสโทซิส (Asbestosis)</span> และมะเร็งเยื่อหุ้มปอด (Mesothelioma)</li>
+              <li>• <strong>ฝุ่นฝ้าย (Cotton dust):</strong> โรงงานทอผ้า → <span class="key-term font-semibold">โรคบิสสิโนซิส (Byssinosis)</span> หรือโรคไข้วันจันทร์ (Monday Fever)</li>
+              <li>• <strong>สารตะกั่ว (Lead):</strong> โรงงานแบตเตอรี่ → โลหิตจาง ปวดท้องรุนแรง เส้นประสาทอักเสบทำให้<span class="key-term font-semibold">ข้อมือตก (Wrist drop)</span> มีเส้นสีน้ำเงินที่เหงือก (Lead line)</li>
+              <li>• <strong>เบนซีน (Benzene):</strong> ตัวทำละลายในอุตสาหกรรมปิโตรเคมี/รองเท้า → ทำลายไขกระดูก ก่อให้เกิด<span class="key-term font-semibold">มะเร็งเม็ดเลือดขาว (Leukemia)</span></li>
+              <li>• <strong>ก๊าซคาร์บอนมอนอกไซด์ (CO):</strong> แย่งจับกับฮีโมโกลบินดีกว่าออกซิเจน ~200 เท่า ทำให้ขาดออกซิเจน / <strong>ก๊าซไฮโดรเจนซัลไฟด์ (H₂S):</strong> ก๊าซไข่เน่าในท่อระบายน้ำ/บ่อบำบัด กดศูนย์การหายใจ</li>
+            </ul>
+          </div>
+
+          <!-- 2.3 Biological -->
+          <div class="searchable-card bg-white dark:bg-navy-850 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-base sm:text-lg text-emerald-700 dark:text-emerald-400">3. ด้านชีวภาพ (Biological Hazards)</h3>
+              <span class="text-xl">🦠</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">สิ่งมีชีวิตขนาดเล็ก ได้แก่ แบคทีเรีย ไวรัส เชื้อรา ปรสิต และสารพิษจากสิ่งมีชีวิต</p>
+            <ul class="space-y-2 text-sm">
+              <li>• <strong>บุคลากรทางการแพทย์และห้องปฏิบัติการ:</strong> เสี่ยงติดเชื้อ <span class="key-term font-semibold">วัณโรค (Tuberculosis)</span> ทางอากาศ, <span class="key-term font-semibold">ไวรัสตับอักเสบบี/ซี (HBV/HCV)</span> และ <span class="key-term font-semibold">HIV</span> จากอุบัติเหตุเข็มทิ่มตำ (Needlestick injury)</li>
+              <li>• <strong>งานเกษตรกรรม ปศุสัตว์ โรงฆ่าสัตว์ ฟอกหนัง:</strong> เสี่ยง <span class="key-term font-semibold">โรคฉี่หนู (Leptospirosis)</span> จากการลุยน้ำขังที่มีเชื้อปนเปื้อน, <span class="key-term font-semibold">โรคแอนแทรกซ์ (Anthrax)</span> จากขนสัตว์/หนังสัตว์</li>
+              <li>• <strong>อาคารสำนักงานและระบบปรับอากาศ:</strong> เชื้อราในท่อแอร์อับชื้นก่อให้เกิดกลุ่มอาการตึกเป็นพิษ (<span class="key-term font-semibold">Sick Building Syndrome</span>) หรือเชื้อแบคทีเรีย <em>Legionella</em> ในหอหล่อเย็นก่อให้เกิด<span class="key-term font-semibold">โรคลีเจียนแนร์ (Legionnaires' disease)</span></li>
+            </ul>
+          </div>
+
+          <!-- 2.4 Ergonomics -->
+          <div class="searchable-card bg-white dark:bg-navy-850 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-base sm:text-lg text-amber-700 dark:text-amber-400">4. ด้านการยศาสตร์ (Ergonomic Hazards)</h3>
+              <span class="text-xl">🪑</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">ความไม่สอดคล้องกันระหว่างลักษณะงาน สถานีงาน เครื่องมือ กับสรีระของมนุษย์</p>
+            <ul class="space-y-2 text-sm">
+              <li>• <strong>ปัจจัยเสี่ยงหลัก:</strong> การทำงานซ้ำซาก (Repetitive motion), ท่าทางทำงานฝืนธรรมชาติ (Awkward posture เช่น ก้ม เอี้ยวตัว ยกแขนเหนือไหล่), การออกแรงมากเกินไป (Forceful exertion) และการยกของหนักผิดวิธี</li>
+              <li>• <strong>โรคระบบกระดูกและกล้ามเนื้อ (WMSDs):</strong>
+                <br/>- <span class="key-term font-semibold">อาการปวดหลังส่วนล่าง (Low Back Pain)</span> และหมอนรองกระดูกทับเส้นประสาท
+                <br/>- <span class="key-term font-semibold">โรคการกดทับเส้นประสาทบริเวณข้อมือ (Carpal Tunnel Syndrome - CTS)</span>: เกิดจากเส้นประสาทมีเดียน (Median nerve) ถูกกดทับ พบมากในคนพิมพ์คีย์บอร์ด ใช้เมาส์ หรือใช้เครื่องมือสั่นสะเทือน
+                <br/>- เอ็นกล้ามเนื้ออักเสบ (Tendinitis), โรคนิ้วล็อก (Trigger Finger)</li>
+            </ul>
+          </div>
+
+          <!-- 2.5 Safety Hazards -->
+          <div class="searchable-card bg-white dark:bg-navy-850 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-base sm:text-lg text-red-700 dark:text-red-400">5. ด้านความปลอดภัย (Safety Hazards)</h3>
+              <span class="text-xl">⚡</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">สภาพการณ์ที่ไม่ปลอดภัยซึ่งก่อให้เกิด <span class="key-term font-semibold">"การบาดเจ็บเฉียบพลันทันที"</span> (ต่างจากสิ่งคุกคามสุขภาพที่มักสะสมเรื้อรัง)</p>
+            <ul class="space-y-2 text-sm">
+              <li>• <strong>อันตรายจากเครื่องจักรกล:</strong> เครื่องจักรไม่มีการ์ดครอบป้องกัน (Unguarded machinery) จุดหนีบ จุดหมุน จุดตัด จุดกระแทก</li>
+              <li>• <strong>อันตรายจากไฟฟ้า:</strong> สายไฟชำรุด ไม่ต่อสายดิน ไฟฟ้าลัดวงจร ทำให้ถูกไฟฟ้าดูด/ช็อต</li>
+              <li>• <strong>การตกจากที่สูงและพื้นลื่น:</strong> การทำงานบนที่สูงไม่มีราวกันตกหรือเข็มขัดนิรภัย พื้นเปียกน้ำมัน สิ่งของตกหล่นใส่ศีรษะ</li>
+              <li>• <strong>อัคคีภัยและการระเบิด:</strong> การจัดเก็บสารไวไฟไม่ถูกต้อง ประกายไฟจากงานเชื่อม</li>
+            </ul>
+          </div>
+
+          <!-- 2.6 Psychosocial Hazards -->
+          <div class="searchable-card bg-white dark:bg-navy-850 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-base sm:text-lg text-pink-700 dark:text-pink-400">6. ด้านจิตวิทยาสังคม (Psychosocial Hazards)</h3>
+              <span class="text-xl">🧠</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">ปัจจัยด้านการบริหารจัดการงานและความสัมพันธ์ในที่ทำงานที่ส่งผลต่อสุขภาพจิตและกาย</p>
+            <ul class="space-y-2 text-sm">
+              <li>• <strong>สาเหตุสำคัญ:</strong> ปริมาณงานมากเกินไปหรือเร่งรีบ, <span class="key-term font-semibold">การทำงานเป็นกะ (Shift work)</span> ที่รบกวนนาฬิกาชีวิต (Circadian rhythm), บทบาทหน้าที่ไม่ชัดเจน, ความขัดแย้งกับหัวหน้า/เพื่อนร่วมงาน, ความไม่มั่นคงในอาชีพ</li>
+              <li>• <strong>ผลกระทบ:</strong> <span class="key-term font-semibold">ความเครียดจากการทำงาน (Occupational Stress)</span>, <span class="key-term font-semibold">ภาวะหมดไฟในการทำงาน (Burnout Syndrome)</span>, นอนไม่หลับ โรคกระเพาะอาหาร ความดันโลหิตสูง และขาดสมาธิจนนำไปสู่การเกิดอุบัติเหตุ</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- หัวข้อที่ 3: การจัดการควบคุมความสูญเสียจากการทำงาน Loss Control Management (15 ข้อ) -->
+      <!-- ===================================================================== -->
+      <section id="topic-3" class="study-section scroll-mt-24 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-indigo-500 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">หัวข้อที่ 3 • 15 ข้อ (15 คะแนน)</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">การจัดการควบคุมความสูญเสียจากการทำงาน (Loss Control Management)</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">ทฤษฎี & โมเดล</span>
+        </div>
+
+        <!-- 3.1 Incident vs Accident vs Near Miss -->
+        <div class="searchable-card bg-white dark:bg-navy-850 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">3.1 ความแตกต่างระหว่าง Incident, Accident และ Near Miss</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800">
+              <div class="font-heading font-bold text-indigo-800 dark:text-indigo-300 text-base">1. อุบัติการณ์ (Incident)</div>
+              <div class="text-xs text-indigo-600 dark:text-indigo-400 font-semibold mb-2">ความหมายกว้างที่สุด (ครอบคลุมทั้งหมด)</div>
+              <p>เหตุการณ์ไม่พึงประสงค์ทั้งหมดที่เกิดขึ้นจากการทำงาน ซึ่ง<strong>อาจก่อให้เกิด หรือเกือบก่อให้เกิด</strong>การบาดเจ็บ ความเจ็บป่วย หรือความเสียหายต่อทรัพย์สิน (Incident = Accident + Near Miss)</p>
+            </div>
+            <div class="p-4 rounded-xl bg-red-50/70 dark:bg-red-950/30 border border-red-200 dark:border-red-800">
+              <div class="font-heading font-bold text-red-800 dark:text-red-300 text-base">2. อุบัติเหตุ (Accident)</div>
+              <div class="text-xs text-red-600 dark:text-red-400 font-semibold mb-2">เกิดความสูญเสียขึ้นจริง</div>
+              <p>เหตุการณ์ไม่พึงประสงค์ที่ไม่ได้วางแผนไว้ล่วงหน้า เกิดขึ้นโดยไม่คาดคิด และ<span class="key-term font-semibold">ส่งผลให้เกิดการบาดเจ็บ เจ็บป่วย เสียชีวิต หรือทรัพย์สินเสียหายเกิดขึ้นจริง</span></p>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
+              <div class="font-heading font-bold text-amber-800 dark:text-amber-300 text-base">3. เหตุการณ์เกือบเกิดอุบัติเหตุ (Near Miss)</div>
+              <div class="text-xs text-amber-600 dark:text-amber-400 font-semibold mb-2">รอดหวุดหวิด (Close Call)</div>
+              <p>เหตุการณ์ไม่พึงประสงค์ที่เกิดขึ้นโดยไม่คาดคิด ซึ่ง<span class="key-term font-semibold">"เกือบ" จะทำให้เกิดการบาดเจ็บหรือความเสียหาย</span> แต่รอดพ้นมาได้หวุดหวิด ไม่มีผู้บาดเจ็บหรือทรัพย์สินเสียหาย (เป็นสัญญาณเตือนภัยฟรี!)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.2 & 3.3 Safety Pyramid & Iceberg Theory (Visual SVG Infographic) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Safety Triangle -->
+          <div class="searchable-card bg-white dark:bg-navy-850 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">3.2 สัดส่วนการเกิดอุบัติเหตุ (Safety Triangle)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">เปรียบเทียบอัตราส่วนการเกิดอุบัติเหตุของ H.W. Heinrich และ Frank E. Bird Jr.</p>
+
+            <!-- SVG Pyramid Comparison -->
+            <div class="grid grid-cols-2 gap-3 pt-2">
+              <!-- Heinrich Pyramid -->
+              <div class="bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-center">
+                <div class="font-heading font-bold text-sm text-slate-900 dark:text-white mb-2">H.W. Heinrich (1931)</div>
+                <svg viewBox="0 0 200 170" class="w-full max-w-[180px] mx-auto">
+                  <!-- Top: 1 -->
+                  <polygon points="100,10 72,58 128,58" fill="#ef4444" />
+                  <text x="100" y="46" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">1</text>
+                  <!-- Middle: 29 -->
+                  <polygon points="70,62 42,110 158,110 130,62" fill="#f59e0b" />
+                  <text x="100" y="92" text-anchor="middle" fill="#fff" font-size="15" font-weight="bold">29</text>
+                  <!-- Bottom: 300 -->
+                  <polygon points="40,114 12,162 188,162 160,114" fill="#3b82f6" />
+                  <text x="100" y="144" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">300</text>
+                </svg>
+                <div class="text-xs text-left mt-2 space-y-1">
+                  <div><span class="inline-block w-2.5 h-2.5 rounded-full bg-red-500 mr-1"></span><strong>1</strong> บาดเจ็บหนัก / ตาย</div>
+                  <div><span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-500 mr-1"></span><strong>29</strong> บาดเจ็บเล็กน้อย</div>
+                  <div><span class="inline-block w-2.5 h-2.5 rounded-full bg-blue-500 mr-1"></span><strong>300</strong> ไม่บาดเจ็บ (No-injury)</div>
+                </div>
+              </div>
+
+              <!-- Frank Bird Pyramid -->
+              <div class="bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-center">
+                <div class="font-heading font-bold text-sm text-slate-900 dark:text-white mb-2">Frank E. Bird Jr. (1969)</div>
+                <svg viewBox="0 0 200 170" class="w-full max-w-[180px] mx-auto">
+                  <!-- 1 -->
+                  <polygon points="100,8 78,44 122,44" fill="#ef4444" />
+                  <text x="100" y="35" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">1</text>
+                  <!-- 10 -->
+                  <polygon points="76,47 55,83 145,83 124,47" fill="#f97316" />
+                  <text x="100" y="70" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">10</text>
+                  <!-- 30 -->
+                  <polygon points="53,86 32,122 168,122 147,86" fill="#eab308" />
+                  <text x="100" y="109" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">30</text>
+                  <!-- 600 -->
+                  <polygon points="30,125 9,162 191,162 170,125" fill="#10b981" />
+                  <text x="100" y="149" text-anchor="middle" fill="#fff" font-size="15" font-weight="bold">600</text>
+                </svg>
+                <div class="text-xs text-left mt-2 space-y-1">
+                  <div><span class="inline-block w-2.5 h-2.5 rounded-full bg-red-500 mr-1"></span><strong>1</strong> บาดเจ็บหนัก / ตาย</div>
+                  <div><span class="inline-block w-2.5 h-2.5 rounded-full bg-orange-500 mr-1"></span><strong>10</strong> บาดเจ็บเล็กน้อย</div>
+                  <div><span class="inline-block w-2.5 h-2.5 rounded-full bg-yellow-500 mr-1"></span><strong>30</strong> ทรัพย์สินเสียหาย</div>
+                  <div><span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 mr-1"></span><strong>600</strong> Near Miss</div>
+                </div>
+              </div>
+            </div>
+            <div class="text-xs bg-indigo-50 dark:bg-indigo-950/30 p-3 rounded-xl text-indigo-900 dark:text-indigo-200">
+              <strong>ข้อสรุปออกสอบ:</strong> การป้องกันอุบัติเหตุที่มีประสิทธิภาพคือการควบคุมและแก้ไขฐานพีระมิด (<span class="key-term font-semibold">300 ครั้งของ Heinrich</span> หรือ <span class="key-term font-semibold">Near Miss 600 ครั้งของ Bird</span>) เพื่อตัดโอกาสไม่ให้เกิดยอดพีระมิด
+            </div>
+          </div>
+
+          <!-- Iceberg Theory -->
+          <div class="searchable-card bg-white dark:bg-navy-850 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">3.3 ทฤษฎีภูเขาน้ำแข็ง (Accident Cost Iceberg Theory)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">ค่าใช้จ่ายจากอุบัติเหตุเปรียบเหมือนภูเขาน้ำแข็ง ส่วนที่จมใต้น้ำมีมูลค่าสูงกว่าส่วนพ้นน้ำมหาศาล</p>
+
+            <div class="rounded-xl overflow-hidden border border-sky-200 dark:border-sky-800">
+              <!-- Above Water -->
+              <div class="bg-sky-100 dark:bg-sky-900/40 p-3.5 border-b-2 border-dashed border-sky-500">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-heading font-bold text-sky-900 dark:text-sky-200 text-sm">🏔️ ส่วนพ้นน้ำ: ต้นทุนทางตรง (Direct Costs)</span>
+                  <span class="px-2 py-0.5 text-xs font-bold rounded bg-sky-600 text-white">สัดส่วน 1</span>
+                </div>
+                <p class="text-xs text-sky-800 dark:text-sky-200">มองเห็นชัดเจนและวัดเป็นตัวเงินได้ทันที ได้แก่ <span class="key-term font-semibold">ค่ารักษาพยาบาล, ค่าทดแทนการขาดรายได้, เงินชดเชยความพิการ/เสียชีวิต, ค่าเบี้ยประกันภัย</span></p>
+              </div>
+              <!-- Underwater -->
+              <div class="bg-blue-900 text-white p-4 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-heading font-bold text-cyan-300 text-sm">🌊 ส่วนจมใต้น้ำ: ต้นทุนทางอ้อม (Indirect / Hidden Costs)</span>
+                  <span class="px-2 py-0.5 text-xs font-bold rounded bg-amber-500 text-slate-900">5 ถึง 50 เท่า!</span>
+                </div>
+                <p class="text-xs text-blue-100 leading-relaxed">
+                  ต้นทุนแฝงที่มักมองข้ามแต่สูงกว่ามาก ได้แก่:
+                  <br/>• <span class="key-term font-semibold">เวลาที่เสียไป</span> ของผู้บาดเจ็บ เพื่อนร่วมงานที่หยุดมุงดู และหัวหน้างานที่มาสอบสวน
+                  <br/>• <span class="key-term font-semibold">ค่าซ่อมแซมเครื่องจักร/อาคาร</span> และ<span class="key-term font-semibold">วัตถุดิบ/สินค้าที่เสียหาย</span>
+                  <br/>• <span class="key-term font-semibold">ค่าล่วงเวลา (OT)</span> เพื่อชดเชยยอดการผลิตที่หยุดชะงัก และค่าปรับส่งมอบงานล่าช้า
+                  <br/>• <span class="key-term font-semibold">ค่าสรรหาและฝึกอบรมพนักงานใหม่</span> (ประสิทธิภาพต่ำในช่วงแรก)
+                  <br/>• ความสูญเสียชื่อเสียง ภาพลักษณ์องค์กร และขวัญกำลังใจพนักงานตกต่ำ
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.4 4 ทฤษฎีการเกิดอุบัติเหตุ -->
+        <div class="searchable-card bg-white dark:bg-navy-850 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">3.4 ทฤษฎีและโมเดลการเกิดอุบัติเหตุ 4 ทฤษฎีหลัก (ออกสอบแน่นอน!)</h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <!-- Domino Theory -->
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="font-heading font-bold text-indigo-700 dark:text-indigo-400">1. Domino Theory (ทฤษฎีโดมิโน — H.W. Heinrich)</div>
+              <p class="text-xs text-slate-600 dark:text-slate-300">เปรียบเทียบการเกิดอุบัติเหตุเหมือนตัวโดมิโน 5 ตัวเรียงต่อกัน เมื่อตัวแรกล้มจะล้มกระทบต่อกันเป็นทอดๆ:</p>
+              <div class="flex flex-wrap items-center gap-1 text-xs font-semibold">
+                <span class="px-2 py-1 rounded bg-slate-200 dark:bg-slate-700">1. พันธุกรรม/สังคม</span> →
+                <span class="px-2 py-1 rounded bg-slate-200 dark:bg-slate-700">2. ความบกพร่องส่วนบุคคล</span> →
+                <span class="px-2 py-1 rounded bg-amber-200 text-amber-900">3. Unsafe Act & Condition</span> →
+                <span class="px-2 py-1 rounded bg-orange-200 text-orange-900">4. อุบัติเหตุ</span> →
+                <span class="px-2 py-1 rounded bg-red-200 text-red-900">5. การบาดเจ็บ</span>
+              </div>
+              <p class="text-xs text-slate-700 dark:text-slate-300 pt-1">
+                <strong>สัดส่วนสาเหตุของ Heinrich:</strong> เกิดจาก <span class="key-term font-bold">การกระทำที่ไม่ปลอดภัย (Unsafe Act) 88%</span>, <span class="key-term font-bold">สภาพการณ์ที่ไม่ปลอดภัย (Unsafe Condition) 10%</span> และเหตุสุดวิสัย (Act of God) 2% • <strong>วิธีป้องกัน:</strong> ดึงตัวโดมิโนตัวที่ 3 ออก!
+              </p>
+            </div>
+
+            <!-- Multiple Causation Theory -->
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="font-heading font-bold text-indigo-700 dark:text-indigo-400">2. Multiple Causation Theory (ทฤษฎีสาเหตุพหุคูณ — Dan Petersen)</div>
+              <p class="text-xs text-slate-600 dark:text-slate-300">
+                โต้แย้งทฤษฎีโดมิโนที่มองเป็นเส้นตรง โดยเสนอว่าอุบัติเหตุไม่ได้เกิดจากสาเหตุเดียวโดดๆ แต่เกิดจาก <span class="key-term font-semibold">"ปัจจัยย่อยหลายอย่างร่วมกัน"</span> (ทั้งด้านคน เครื่องจักร วัสดุ สิ่งแวดล้อม และระบบการบริหารจัดการ) ที่มาบรรจบกันในเวลาเดียวกัน
+              </p>
+              <p class="text-xs text-slate-700 dark:text-slate-300 pt-1">
+                <strong>วิธีป้องกัน:</strong> การสอบสวนอุบัติเหตุต้องขุดคุ้ยหา <span class="key-term font-semibold">สาเหตุรากเหง้า (Root Causes)</span> หลายๆ ด้านพร้อมกัน ไม่ใช่หยุดอยู่แค่การโทษคนงานคนเดียว
+              </p>
+            </div>
+
+            <!-- Loss Causation Model -->
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="font-heading font-bold text-indigo-700 dark:text-indigo-400">3. Loss Causation Model (โมเดลสาเหตุความสูญเสีย — Frank Bird & Germain)</div>
+              <p class="text-xs text-slate-600 dark:text-slate-300">พัฒนาต่อยอดจากโดมิโน โดยชี้ว่าต้นตอที่แท้จริงเริ่มต้นจาก <strong>"ความบกพร่องของการบริหารจัดการ"</strong> 5 ขั้นตอน:</p>
+              <div class="flex flex-wrap items-center gap-1 text-xs font-semibold">
+                <span class="px-2 py-1 rounded bg-purple-200 text-purple-900">1. ขาดการควบคุม (Lack of Control)</span> →
+                <span class="px-2 py-1 rounded bg-blue-200 text-blue-900">2. สาเหตุพื้นฐาน (Basic Causes)</span> →
+                <span class="px-2 py-1 rounded bg-amber-200 text-amber-900">3. สาเหตุโดยตรง (Immediate Causes)</span> →
+                <span class="px-2 py-1 rounded bg-orange-200 text-orange-900">4. อุบัติการณ์ (Incident)</span> →
+                <span class="px-2 py-1 rounded bg-red-200 text-red-900">5. ความสูญเสีย (Loss)</span>
+              </div>
+              <p class="text-xs text-slate-700 dark:text-slate-300 pt-1">
+                • <strong>Basic Causes:</strong> ปัจจัยส่วนบุคคล (Personal Factors) + ปัจจัยด้านงาน (Job Factors)
+                <br/>• <strong>Immediate Causes:</strong> Substandard Acts + Substandard Conditions
+              </p>
+            </div>
+
+            <!-- Swiss Cheese Model -->
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="font-heading font-bold text-indigo-700 dark:text-indigo-400">4. Swiss Cheese Model (โมเดลเนยแข็งสวิส — James Reason)</div>
+              <p class="text-xs text-slate-600 dark:text-slate-300">
+                ระบบป้องกันอันตรายขององค์กรเปรียบเหมือนแผ่นเนยแข็งสวิสที่วางซ้อนกันหลายชั้น (นโยบายองค์กร → การกำกับดูแล → สภาพแวดล้อม → การปฏิบัติงาน) แต่ละชั้นมี <strong>"รูโหว่"</strong> ที่เคลื่อนที่ตลอดเวลา:
+              </p>
+              <ul class="text-xs text-slate-700 dark:text-slate-300 space-y-1">
+                <li>• <strong class="key-term">Active Failures (ความผิดพลาดเฉียบพลัน):</strong> ความผิดพลาดของผู้ปฏิบัติงานหน้างานโดยตรง (เช่น ลืมกดปุ่มหยุด)</li>
+                <li>• <strong class="key-term">Latent Conditions (เงื่อนไขแฝงในระบบ):</strong> จุดอ่อนที่ซ่อนอยู่ในการออกแบบ ระบบบริหาร งบประมาณ หรือการฝึกอบรม</li>
+                <li>• <strong>การเกิดเหตุ:</strong> เมื่อรูโหว่ของทุกชั้นเลื่อนมาตรงกันเป็นแนวทะลุผ่านได้ (Trajectory of Accident Opportunity)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.5 คุณลักษณะผู้บริหารมืออาชีพ & TSM vs MSM -->
+        <div class="searchable-card bg-white dark:bg-navy-850 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">3.5 คุณลักษณะผู้บริหารมืออาชีพ และ TSM vs MSM</h3>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm">
+            <strong class="text-slate-900 dark:text-white">คุณลักษณะของผู้บริหารมืออาชีพด้านความปลอดภัย:</strong> มีความมุ่งมั่นและเป็นแบบอย่างที่ดี (Visible Leadership & Commitment), กำหนดนโยบายและเป้าหมายชัดเจน, สนับสนุนงบประมาณและทรัพยากรอย่างเพียงพอ, ใช้การวัดผลเชิงรุก (Leading Indicators), เปิดโอกาสให้พนักงานมีส่วนร่วม และกำหนดความรับผิดชอบที่ตรวจสอบได้ (Accountability)
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead class="bg-slate-100 dark:bg-slate-800 font-heading">
+                <tr>
+                  <th class="p-3 border-b border-slate-200 dark:border-slate-700 w-1/4">ประเด็นเปรียบเทียบ</th>
+                  <th class="p-3 border-b border-slate-200 dark:border-slate-700 w-[37.5%] text-red-700 dark:text-red-400">Traditional Safety Management (TSM - แบบดั้งเดิม)</th>
+                  <th class="p-3 border-b border-slate-200 dark:border-slate-700 w-[37.5%] text-emerald-700 dark:text-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/20">Modern Safety Management (MSM - แบบสมัยใหม่)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="p-3 font-semibold">แนวทางการทำงาน</td>
+                  <td class="p-3"><span class="key-term font-semibold">เชิงรับ (Reactive)</span> — รอให้เกิดอุบัติเหตุก่อนแล้วค่อยตามแก้ไข</td>
+                  <td class="p-3 bg-emerald-50/30 dark:bg-emerald-950/10"><span class="key-term font-semibold">เชิงรุก (Proactive)</span> — ค้นหาและประเมินความเสี่ยงเพื่อป้องกันก่อนเกิดเหตุ</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold">มุมมองต่อสาเหตุ</td>
+                  <td class="p-3"><span class="key-term">มุ่งโทษตัวบุคคล (Blame the worker)</span> มองว่าคนงานประมาท</td>
+                  <td class="p-3 bg-emerald-50/30 dark:bg-emerald-950/10"><span class="key-term">มุ่งแก้ไขที่ระบบ (Fix the system)</span> ปรับปรุงกระบวนการและสภาพแวดล้อม</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold">ผู้รับผิดชอบหลัก</td>
+                  <td class="p-3">โยนหน้าที่ให้แผนกความปลอดภัย (จป.) รับผิดชอบฝ่ายเดียว</td>
+                  <td class="p-3 bg-emerald-50/30 dark:bg-emerald-950/10">เป็นความรับผิดชอบของทุกคนทุกระดับ (Line Management & Employees)</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold">การวัดผลสำเร็จ</td>
+                  <td class="p-3">วัดจากสถิติความสูญเสียหลังเกิดเหตุ (<span class="key-term">Lagging Indicators</span> เช่น อัตราการบาดเจ็บ)</td>
+                  <td class="p-3 bg-emerald-50/30 dark:bg-emerald-950/10">วัดจากกิจกรรมป้องกันเชิงรุก (<span class="key-term">Leading Indicators</span> เช่น จำนวนการตรวจ, การแก้ไข Near Miss)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- หัวข้อที่ 4: การป้องกันและการควบคุมอันตรายจากการทำงาน (20 ข้อ - คะแนนเยอะสุด!) -->
+      <!-- ===================================================================== -->
+      <section id="topic-4" class="study-section scroll-mt-24 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-amber-500 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">หัวข้อที่ 4 • 20 ข้อ (20 คะแนน — สัดส่วนสูงสุด!)</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">การป้องกันและการควบคุมอันตรายจากการทำงาน (Principle of Hazard Control)</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">Hierarchy of Controls & 3E</span>
+        </div>
+
+        <!-- 4.1 Hierarchy of Controls (Inverted Pyramid Visual + Detailed Cards) -->
+        <div class="searchable-card bg-white dark:bg-navy-850 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">4.1 ลำดับขั้นการควบคุมอันตราย (Hierarchy of Controls) 5 ระดับ</h3>
+            <span class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">เรียงจากประสิทธิภาพสูงสุด (บน) → ต่ำสุด (ล่าง)</span>
+          </div>
+
+          <!-- Visual Inverted Pyramid Stack -->
+          <div class="space-y-2.5 max-w-4xl mx-auto">
+            <!-- Level 1 -->
+            <div class="rounded-xl bg-emerald-600 text-white p-4 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-heading font-bold text-base">1. การขจัดหรือกำจัดอันตราย (Elimination)</span>
+                <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-white text-emerald-800">ประสิทธิภาพสูงสุด 100%</span>
+              </div>
+              <p class="text-xs sm:text-sm text-emerald-50 mt-1">
+                <strong>หลักการ:</strong> กำจัดแหล่งกำเนิดอันตรายให้หมดไปอย่างถาวร ไม่ให้มีอันตรายหลงเหลืออยู่ในกระบวนการทำงานอีก
+                <br/><strong>ตัวอย่าง:</strong> <span class="key-term font-semibold">ยกเลิกการใช้สารเคมีอันตราย</span>ในสายการผลิต, ออกแบบชิ้นงานใหม่ให้ไม่ต้องเจียรหรือเชื่อม, ใช้หุ่นยนต์อัตโนมัติทำงานแทนคนในที่อับอากาศ
+              </p>
+            </div>
+
+            <!-- Level 2 -->
+            <div class="sm:mx-4 rounded-xl bg-teal-600 text-white p-4 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-heading font-bold text-base">2. การทดแทน (Substitution)</span>
+                <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-white/20 text-white">ลดความรุนแรงที่ต้นตอ</span>
+              </div>
+              <p class="text-xs sm:text-sm text-teal-50 mt-1">
+                <strong>หลักการ:</strong> เปลี่ยนมาใช้วัสดุ สารเคมี เครื่องจักร หรือวิธีการที่มีความเป็นอันตรายน้อยกว่าแทนของเดิม
+                <br/><strong>ตัวอย่าง:</strong> <span class="key-term font-semibold">เปลี่ยนสีสูตรน้ำมัน (ตัวทำละลายอินทรีย์) เป็นสีสูตรน้ำ</span>, เปลี่ยนจากใยหิน (Asbestos) เป็นใยแก้ว, เปลี่ยนจากการพ่นสีเป็นการใช้ลูกกลิ้งทาสี (ลดละอองฟุ้งกระจาย)
+              </p>
+            </div>
+
+            <!-- Level 3 -->
+            <div class="sm:mx-8 rounded-xl bg-blue-600 text-white p-4 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-heading font-bold text-base">3. การควบคุมทางด้านวิศวกรรม (Engineering Controls)</span>
+                <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-white/20 text-white">แยกคนออกจากอันตราย</span>
+              </div>
+              <p class="text-xs sm:text-sm text-blue-50 mt-1">
+                <strong>หลักการ:</strong> ปรับปรุงแก้ไขเครื่องจักร โครงสร้าง หรือสภาพแวดล้อมทางกายภาพ เพื่อกั้นหรือแยกคนออกจากอันตราย (ไม่ต้องพึ่งพาพฤติกรรมคน)
+                <br/><strong>ตัวอย่าง:</strong> <span class="key-term font-semibold">ติดตั้งการ์ดป้องกันเครื่องจักร (Machine Guarding)</span>, <span class="key-term font-semibold">ระบบระบายอากาศเฉพาะที่ (Local Exhaust Ventilation - LEV)</span>, สร้างห้องเก็บเสียงครอบเครื่องจักร (Enclosure), ติดตั้งระบบตัดไฟอัตโนมัติ (ELCB) และราวกันตก
+              </p>
+            </div>
+
+            <!-- Level 4 -->
+            <div class="sm:mx-12 rounded-xl bg-amber-500 text-slate-950 p-4 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-heading font-bold text-base">4. การควบคุมทางด้านการบริหารจัดการ (Administrative Controls)</span>
+                <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-slate-900/15 text-slate-950">เปลี่ยนวิธีทำงานของคน</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-900 mt-1">
+                <strong>หลักการ:</strong> ปรับเปลี่ยนวิธีการทำงาน กฎระเบียบ เวลาทำงาน หรือการให้ความรู้ เพื่อลดระยะเวลาและความถี่ในการสัมผัสอันตราย
+                <br/><strong>ตัวอย่าง:</strong> <span class="key-term font-semibold">การหมุนเวียนงาน (Job Rotation)</span> ลดเวลาสัมผัสเสียงดัง/ความร้อน, จัดทำมาตรฐานขั้นตอนการทำงานที่ปลอดภัย (<span class="key-term font-semibold">SOP / JSA</span>), ระบบขออนุญาตทำงาน (<span class="key-term font-semibold">Work Permit</span>), ติดป้ายเตือน, การฝึกอบรม และการตรวจสุขภาพประจำปี
+              </p>
+            </div>
+
+            <!-- Level 5 -->
+            <div class="sm:mx-16 rounded-xl bg-rose-600 text-white p-4 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-heading font-bold text-base">5. อุปกรณ์ป้องกันอันตรายส่วนบุคคล (PPE)</span>
+                <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-white text-rose-700">ด่านสุดท้าย (ประสิทธิภาพต่ำสุด)</span>
+              </div>
+              <p class="text-xs sm:text-sm text-rose-50 mt-1">
+                <strong>หลักการ:</strong> อุปกรณ์ที่สวมใส่บนร่างกายเพื่อลดความรุนแรงเมื่อเกิดการสัมผัสอันตราย (ไม่ได้กำจัดอันตรายออกไป หากไม่ใส่หรือใส่ผิดวิธีจะป้องกันไม่ได้เลย)
+                <br/><strong>ตัวอย่าง:</strong> หมวกนิรภัย, แว่นตานิรภัย, ที่อุดหู/ครอบหู, หน้ากากกรองสารเคมี/ฝุ่น, ถุงมือกันสารเคมี, รองเท้านิรภัยหัวเหล็ก
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4.2 เจาะลึก PPE และการจูงใจให้ใช้ PPE -->
+        <div class="searchable-card bg-white dark:bg-navy-850 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">4.2 เจาะลึกเรื่อง PPE และกลยุทธ์การจูงใจให้ผู้ปฏิบัติงานใช้ PPE</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-800/60 space-y-2">
+              <div class="font-heading font-bold text-rose-800 dark:text-rose-300">⚠️ ข้อจำกัดของ PPE & หลักการเลือกใช้ที่ถูกต้อง</div>
+              <ul class="space-y-1.5 text-xs sm:text-sm">
+                <li>• <strong>ทำไม PPE จึงเป็นทางเลือกสุดท้าย:</strong> (1) ไม่ได้กำจัดแหล่งกำเนิดอันตราย (2) หากชำรุด เสื่อมสภาพ หรือสวมใส่ไม่ถูกวิธีจะป้องกันไม่ได้เลย (3) ผู้สวมใส่มักรู้สึกอึดอัด ร้อน ทำงานไม่คล่องตัว (4) ป้องกันได้เฉพาะผู้ที่สวมใส่เท่านั้น</li>
+                <li>• <strong>หลักการเลือกใช้ PPE:</strong> ต้องเหมาะสมกับชนิดของอันตราย (เช่น หน้ากากกรองฝุ่น N95 ใช้กันไอระเหยสารเคมีไม่ได้), ได้รับมาตรฐานรับรอง (มอก., ANSI, NIOSH, EN), มีขนาดพอดีกับสรีระ และมีการบำรุงรักษาทำความสะอาดสม่ำเสมอ</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800/60 space-y-2">
+              <div class="font-heading font-bold text-emerald-800 dark:text-emerald-300">🌟 แนวทางการจูงใจให้ผู้ปฏิบัติงานสวมใส่ PPE (ออกสอบบ่อย!)</div>
+              <ul class="space-y-1.5 text-xs sm:text-sm">
+                <li>1. <strong>การมีส่วนร่วม (Participation):</strong> ให้พนักงานร่วมคัดเลือกและทดลองใช้ PPE เพื่อเลือกรุ่นที่สวมใส่สบาย คล่องตัว และสวยงาม</li>
+                <li>2. <strong>การเป็นแบบอย่างที่ดี (Role Model):</strong> ผู้บริหาร หัวหน้างาน และ จป. ต้องสวมใส่ PPE อย่างเคร่งครัดทุกครั้งที่เข้าพื้นที่ปฏิบัติงาน</li>
+                <li>3. <strong>การให้ความรู้และฝึกอบรม:</strong> ชี้ให้เห็นอันตรายและผลกระทบต่อสุขภาพอย่างชัดเจน พร้อมสอนวิธีสวมใส่และตรวจสอบสภาพที่ถูกต้อง</li>
+                <li>4. <strong>ความสะดวกและการดูแลรักษา:</strong> จัดเตรียม PPE ให้เพียงพอ เบิกเปลี่ยนง่ายเมื่อชำรุด และมีที่จัดเก็บที่สะอาด</li>
+                <li>5. <strong>การเสริมแรงทางบวกและวินัย:</strong> ชมเชย มอบรางวัลแก่ผู้ปฏิบัติตาม ควบคู่กับการบังคับใช้กฎระเบียบอย่างเสมอภาคและยุติธรรม</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4.3 หลักการ 3E -->
+        <div class="searchable-card bg-white dark:bg-navy-850 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">4.3 หลักการ 3E ในการป้องกันและควบคุมอันตราย (3E's of Safety)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800">
+              <div class="text-xs font-bold text-blue-600 dark:text-blue-400">E ที่ 1</div>
+              <div class="font-heading font-bold text-base text-slate-900 dark:text-white"><span class="key-term">Engineering</span> (ด้านวิศวกรรม)</div>
+              <p class="text-xs sm:text-sm mt-1.5 text-slate-700 dark:text-slate-300">การใช้หลักวิชาการทางวิศวกรรมออกแบบเครื่องจักร อุปกรณ์ สถานที่ทำงาน และระบบป้องกันอันตรายให้ปลอดภัยตั้งแต่ต้น (แก้ที่เครื่องจักรและสภาพแวดล้อม)</p>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+              <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400">E ที่ 2</div>
+              <div class="font-heading font-bold text-base text-slate-900 dark:text-white"><span class="key-term">Education</span> (ด้านการศึกษา/ฝึกอบรม)</div>
+              <p class="text-xs sm:text-sm mt-1.5 text-slate-700 dark:text-slate-300">การให้ความรู้ ฝึกอบรม สอนงาน ประชาสัมพันธ์ เพื่อสร้างทักษะ จิตสำนึก และทัศนคติที่ถูกต้องในการทำงานอย่างปลอดภัย (แก้ที่ความรู้และพฤติกรรมคน)</p>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
+              <div class="text-xs font-bold text-amber-600 dark:text-amber-400">E ที่ 3</div>
+              <div class="font-heading font-bold text-base text-slate-900 dark:text-white"><span class="key-term">Enforcement</span> (ด้านการบังคับใช้กฎระเบียบ)</div>
+              <p class="text-xs sm:text-sm mt-1.5 text-slate-700 dark:text-slate-300">การกำหนดกฎระเบียบ มาตรฐานความปลอดภัย การตรวจติดตาม และมีมาตรการลงโทษทางวินัยอย่างจริงจังและยุติธรรมเมื่อมีการฝ่าฝืน (แก้ที่วินัย)</p>
+            </div>
+          </div>
+          <div class="text-xs text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 p-3 rounded-xl">
+            💡 <strong>ส่วนขยายเพิ่มเติมในบางตำรา:</strong> <strong>4E</strong> = เพิ่ม <span class="key-term font-semibold">Enthusiasm</span> (การสร้างความกระตือรือร้น/แรงจูงใจ) หรือ Encouragement • <strong>5E</strong> = เพิ่ม <span class="key-term font-semibold">Evaluation</span> (การประเมินผล) หรือ Example
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- หัวข้อที่ 5: การตรวจความปลอดภัย การสอบสวน การรายงาน และการวิเคราะห์อุบัติเหตุ (15 ข้อ) -->
+      <!-- ===================================================================== -->
+      <section id="topic-5" class="study-section scroll-mt-24 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-teal-500 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">หัวข้อที่ 5 • 15 ข้อ (15 คะแนน)</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">การตรวจความปลอดภัย การสอบสวน การรายงาน และการวิเคราะห์อุบัติเหตุ</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-300">ตรวจ สอบสวน & คำนวณสถิติ</span>
+        </div>
+
+        <!-- 5.1 Safety Inspection & Safety Audit -->
+        <div class="searchable-card bg-white dark:bg-navy-850 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">5.1 การตรวจความปลอดภัย (Safety Inspection) และ Safety Audit</h3>
+          <div class="space-y-3 text-sm">
+            <p>
+              <strong>ความหมายและวัตถุประสงค์ของการตรวจความปลอดภัย:</strong> การเดินสำรวจตรวจสอบสถานที่ทำงาน เครื่องจักร อุปกรณ์ และพฤติกรรมการทำงานอย่างเป็นระบบ เพื่อค้นหา <span class="key-term font-semibold">"สภาพการณ์ที่ไม่ปลอดภัย (Unsafe Conditions)"</span> และ <span class="key-term font-semibold">"การกระทำที่ไม่ปลอดภัย (Unsafe Acts)"</span> แล้วดำเนินการแก้ไขปรับปรุงก่อนที่จะเกิดอุบัติเหตุ
+            </p>
+            <p>
+              <strong>หลักการและลักษณะของการตรวจความปลอดภัยที่ดี:</strong> ต้องทำอย่างสม่ำเสมอ มีการวางแผนล่วงหน้า ใช้แบบรายการตรวจ (<span class="key-term font-semibold">Checklist</span>) เพื่อให้ครอบคลุม เน้นการป้องกันเชิงรุก ไม่ใช่การจับผิดตัวบุคคล บันทึกหลักฐานชัดเจน และติดตามผลการแก้ไขจนเสร็จสิ้น
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <div class="font-heading font-bold text-teal-700 dark:text-teal-400 mb-1.5">ประเภทของการตรวจความปลอดภัย (4 ประเภท)</div>
+                <ul class="space-y-1 text-xs sm:text-sm">
+                  <li>1. <strong>การตรวจทั่วไปตามกำหนดเวลา (Periodic / Planned):</strong> กำหนดรอบชัดเจน เช่น รายสัปดาห์ รายเดือน โดย คปอ. หรือ จป.</li>
+                  <li>2. <strong>การตรวจเป็นครั้งคราว / ไม่แจ้งล่วงหน้า (Intermittent / Unannounced):</strong> สุ่มตรวจโดยไม่บอกล่วงหน้า เพื่อดูสภาพการทำงานจริงตามปกติ</li>
+                  <li>3. <strong>การตรวจต่อเนื่องประจำวัน (Continuous):</strong> ตรวจทุกวันก่อนเริ่มงานโดยหัวหน้างานและผู้ปฏิบัติงาน</li>
+                  <li>4. <strong>การตรวจพิเศษเฉพาะเรื่อง (Special):</strong> ตรวจเครื่องจักรอันตรายสูง (ปั้นจั่น หม้อไอน้ำ) ตรวจหลังติดตั้งเครื่องจักรใหม่ หรือหลังเกิดอุบัติเหตุ</li>
+                </ul>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+                <div class="font-heading font-bold text-teal-700 dark:text-teal-400">ขั้นตอนการตรวจความปลอดภัย (4 ขั้นตอน)</div>
+                <div class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">
+                  1) เตรียมการตรวจ (ศึกษาข้อมูล ทำ Checklist) → 2) ดำเนินการตรวจ (เดินสำรวจ สังเกต สอบถาม จดบันทึก) → 3) จัดทำรายงานและเสนอแนะแก้ไข → 4) ติดตามผลการแก้ไข (Follow-up)
+                </div>
+                <div class="pt-2 border-t border-slate-200 dark:border-slate-700">
+                  <div class="font-heading font-bold text-indigo-700 dark:text-indigo-400 text-xs">📌 Safety Inspection vs Safety Audit ต่างกันอย่างไร?</div>
+                  <p class="text-xs mt-1">
+                    • <strong>Safety Inspection:</strong> เน้นตรวจดูสภาพทางกายภาพ เครื่องจักร และพฤติกรรมหน้างาน ทำบ่อย (รายวัน/รายเดือน)
+                    <br/>• <strong>Safety Audit (การตรวจสอบระบบความปลอดภัย):</strong> เป็นการประเมินเชิงลึกทั้งระบบการบริหารจัดการความปลอดภัย นโยบาย เอกสาร และประสิทธิภาพของแผนงานทั้งหมด (มักทำปีละ 1–2 ครั้ง)
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.2 การสอบสวนและการรายงานอุบัติเหตุ -->
+        <div class="searchable-card bg-white dark:bg-navy-850 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">5.2 การสอบสวน การรายงาน และการวิเคราะห์อุบัติเหตุ</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 space-y-1.5">
+              <div class="font-heading font-bold text-amber-900 dark:text-amber-300">🔍 หลักการสอบสวนอุบัติเหตุที่สำคัญที่สุด</div>
+              <ul class="space-y-1 text-xs sm:text-sm">
+                <li>• <strong>วัตถุประสงค์:</strong> เพื่อค้นหา <span class="key-term font-bold">"ข้อเท็จจริงและสาเหตุที่แท้จริง (Fact-finding)"</span> เพื่อกำหนดมาตรการป้องกันไม่ให้เกิดซ้ำ — <span class="key-term font-bold text-red-600 dark:text-red-400">ไม่ใช่การจับผิดหรือหาคนลงโทษ (Not Fault-finding)</span></li>
+                <li>• <strong>เวลาที่เหมาะสม:</strong> ต้องทำการสอบสวน <span class="key-term font-semibold">"ทันทีหลังเกิดเหตุ (As soon as possible)"</span> (หลังจากปฐมพยาบาลผู้บาดเจ็บและระงับเหตุแล้ว) เพราะพยานหลักฐานยังไม่ถูกเคลื่อนย้ายและความทรงจำของพยานยังชัดเจน</li>
+                <li>• <strong>ประเภทอุบัติเหตุที่ต้องสอบสวน:</strong> ควรสอบสวนทุกกรณี ทั้งเสียชีวิต บาดเจ็บสาหัส บาดเจ็บเล็กน้อย ทรัพย์สินเสียหาย และ Near Miss</li>
+                <li>• <strong>ผู้ทำหน้าที่สอบสวน:</strong> <span class="key-term font-semibold">หัวหน้างานโดยตรง (Direct Supervisor)</span> ร่วมกับ จป., คปอ. และผู้เชี่ยวชาญเฉพาะด้าน</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5">
+              <div class="font-heading font-bold text-slate-900 dark:text-white">🛠️ เทคนิคและหัวข้อที่ใช้ในการวิเคราะห์อุบัติเหตุ</div>
+              <ul class="space-y-1 text-xs sm:text-sm">
+                <li>• <strong>หลักคำถาม 5W1H:</strong> Who (ใคร), What (เกิดอะไร), When (เมื่อไหร่), Where (ที่ไหน), Why (ทำไมถึงเกิด), How (เกิดขึ้นได้อย่างไร)</li>
+                <li>• <strong>เทคนิคถาม "ทำไม 5 ครั้ง" (5 Whys):</strong> ถามเจาะลึกลงไปเรื่อยๆ จนเจอสาเหตุรากเหง้า (Root Cause)</li>
+                <li>• <strong>แผนภูมิก้างปลา (Fishbone / Ishikawa Diagram):</strong> แยกวิเคราะห์สาเหตุตามหมวดหมู่ <span class="key-term font-bold">4M</span> ได้แก่ <strong>Man</strong> (คน), <strong>Machine</strong> (เครื่องจักร), <strong>Material</strong> (วัสดุ), <strong>Management / Method</strong> (การจัดการและวิธีการทำงาน)</li>
+                <li>• <strong>Fault Tree Analysis (FTA):</strong> แผนภูมิต้นไม้ความล้มเหลว วิเคราะห์แบบบนลงล่าง (Top-down)</li>
+                <li>• <strong>หัวข้อสำคัญในการวิเคราะห์ (ตามมาตรฐาน ANSI):</strong> ลักษณะการบาดเจ็บ, อวัยวะที่บาดเจ็บ, ตัวการที่ทำให้เกิดอุบัติเหตุ, ชนิดของอุบัติเหตุ, สภาพการณ์ที่ไม่ปลอดภัย และ การกระทำที่ไม่ปลอดภัย</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.3 สถิติการบาดเจ็บ & เครื่องคิดเลขจำลอง (Interactive Calculator!) -->
+        <div class="searchable-card bg-white dark:bg-navy-850 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">5.3 สถิติที่เกี่ยวข้องกับการวิเคราะห์อุบัติเหตุ (สูตรคำนวณออกสอบ!)</h3>
+
+          <!-- 3 Formulas -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800">
+              <div class="font-heading font-bold text-blue-800 dark:text-blue-300 text-sm">1. อัตราความถี่ของการบาดเจ็บ (IFR)</div>
+              <div class="text-xs text-blue-600 dark:text-blue-400 mb-2">Injury Frequency Rate</div>
+              <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900 font-mono text-xs sm:text-sm font-bold text-center border border-blue-100 dark:border-slate-700">
+                IFR = (จำนวนครั้งบาดเจ็บถึงขั้นหยุดงาน × 1,000,000) ÷ ชั่วโมงทำงานทั้งหมด
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-2">วัดความบ่อยของการเกิดอุบัติเหตุจนต้องหยุดงานต่อ 1 ล้านชั่วโมงการทำงาน</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800">
+              <div class="font-heading font-bold text-rose-800 dark:text-rose-300 text-sm">2. อัตราความรุนแรงของการบาดเจ็บ (ISR)</div>
+              <div class="text-xs text-rose-600 dark:text-rose-400 mb-2">Injury Severity Rate</div>
+              <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900 font-mono text-xs sm:text-sm font-bold text-center border border-rose-100 dark:border-slate-700">
+                ISR = (จำนวนวันที่สูญเสียทั้งหมด × 1,000,000) ÷ ชั่วโมงทำงานทั้งหมด
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-2">วัดความรุนแรง (กรณีเสียชีวิตหรือพิการถาวรสิ้นเชิง คิดวันสูญเสียมาตรฐาน <span class="key-term font-bold">6,000 วัน</span>)</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+              <div class="font-heading font-bold text-emerald-800 dark:text-emerald-300 text-sm">3. ดัชนีความถี่และความรุนแรง (FSI)</div>
+              <div class="text-xs text-emerald-600 dark:text-emerald-400 mb-2">Frequency Severity Index</div>
+              <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900 font-mono text-xs sm:text-sm font-bold text-center border border-emerald-100 dark:border-slate-700">
+                FSI = √[ (IFR × ISR) ÷ 1,000 ]
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-2">ค่าดัชนีรวมที่นำทั้งความถี่และความรุนแรงมาพิจารณาควบคู่กัน</p>
+            </div>
+          </div>
+
+          <!-- Interactive Safety Statistics Calculator -->
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="font-heading font-bold text-slate-900 dark:text-white text-sm sm:text-base flex items-center gap-2">
+                <span>🧮</span> ทดลองคำนวณสูตร IFR, ISR และ FSI (ซ้อมมือคำนวณก่อนสอบ)
+              </h4>
+              <button onclick="fillSampleCalc()" class="text-xs px-2.5 py-1 rounded-lg bg-teal-100 dark:bg-teal-900/50 text-teal-800 dark:text-teal-300 font-semibold hover:opacity-80">
+                ใส่โจทย์ตัวอย่าง
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">จำนวนครั้งที่บาดเจ็บถึงขั้นหยุดงาน (ครั้ง)</label>
+                <input type="number" id="calcInjuries" value="4" min="0" oninput="calculateSafetyStats()" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:border-teal-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">จำนวนวันที่สูญเสียทั้งหมด (วัน)</label>
+                <input type="number" id="calcLostDays" value="40" min="0" oninput="calculateSafetyStats()" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:border-teal-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">จำนวนชั่วโมงการทำงานทั้งหมด (ชม.)</label>
+                <input type="number" id="calcHours" value="500000" min="1" oninput="calculateSafetyStats()" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:border-teal-500 focus:outline-none" />
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-3 pt-1">
+              <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center">
+                <div class="text-xs text-slate-500">ค่า IFR</div>
+                <div id="resIFR" class="text-lg sm:text-xl font-heading font-bold text-blue-600 dark:text-blue-400">8.00</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center">
+                <div class="text-xs text-slate-500">ค่า ISR</div>
+                <div id="resISR" class="text-lg sm:text-xl font-heading font-bold text-rose-600 dark:text-rose-400">80.00</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center">
+                <div class="text-xs text-slate-500">ค่า FSI</div>
+                <div id="resFSI" class="text-lg sm:text-xl font-heading font-bold text-emerald-600 dark:text-emerald-400">0.80</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Benefits of Injury Statistics -->
+          <div class="text-sm bg-teal-50/60 dark:bg-teal-950/20 p-4 rounded-xl border border-teal-200 dark:border-teal-800/60">
+            <strong class="text-teal-900 dark:text-teal-300">ประโยชน์ของการประเมินค่าทางสถิติของการบาดเจ็บ:</strong>
+            (1) ใช้วัดและประเมินผลการดำเนินงานด้านความปลอดภัยขององค์กร (2) ใช้เปรียบเทียบสมรรถนะความปลอดภัยระหว่างแผนก ช่วงเวลา หรือเปรียบเทียบกับค่าเฉลี่ยของอุตสาหกรรมเดียวกัน (3) ใช้ชี้เป้าจุดเสี่ยงหรือแผนกที่มีปัญหาเพื่อจัดสรรงบประมาณและมาตรการป้องกันได้อย่างตรงจุด (4) ใช้กระตุ้นและสร้างความตระหนักให้ผู้บริหารและพนักงานเห็นความสำคัญของความปลอดภัย
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- MINI QUIZ: แบบทดสอบทบทวนความเข้าใจ 10 ข้อก่อนเข้าห้องสอบ -->
+      <!-- ===================================================================== -->
+      <section id="mini-quiz" class="scroll-mt-24 bg-white dark:bg-navy-850 rounded-3xl p-6 sm:p-8 border-2 border-emerald-500/60 shadow-md space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">เช็กความพร้อมก่อน 2 ทุ่ม</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">🎯 แนวข้อสอบจำลอง 10 ข้อ (ครอบคลุมทั้ง 5 หัวข้อ)</h2>
+          </div>
+          <div id="quizScoreBadge" class="px-4 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 font-heading font-bold text-sm text-slate-700 dark:text-slate-200">
+            คะแนน: <span id="quizScore">0</span> / 10
+          </div>
+        </div>
+
+        <div id="quizContainer" class="space-y-6">
+          <!-- Quiz items will be injected by JS -->
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition">
+            🔄 ทำแบบทดสอบใหม่อีกครั้ง
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    // 1. Dark Mode Toggle
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const htmlEl = document.documentElement;
+
+    if (localStorage.getItem('ohs-theme') === 'dark' || (!localStorage.getItem('ohs-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      htmlEl.classList.add('dark');
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('ohs-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // 2. Font Size Switcher
+    function setFontSize(sizeClass) {
+      htmlEl.classList.remove('font-sm', 'font-md', 'font-lg');
+      htmlEl.classList.add(sizeClass);
+      document.querySelectorAll('.font-btn').forEach(btn => {
+        if (btn.dataset.size === sizeClass) {
+          btn.classList.add('bg-white', 'dark:bg-slate-700', 'shadow-sm');
+        } else {
+          btn.classList.remove('bg-white', 'dark:bg-slate-700', 'shadow-sm');
+        }
+      });
+    }
+    setFontSize('font-md');
+
+    // 3. Flash Recall Mode (Hide Key Terms)
+    const recallToggleBtn = document.getElementById('recallToggleBtn');
+    recallToggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('recall-mode');
+      const isRecall = document.body.classList.contains('recall-mode');
+      recallToggleBtn.classList.toggle('bg-amber-100', isRecall);
+      recallToggleBtn.classList.toggle('border-amber-400', isRecall);
+      recallToggleBtn.classList.toggle('text-amber-900', isRecall);
+      // Reset any individually revealed terms when toggling
+      document.querySelectorAll('.key-term.revealed').forEach(el => el.classList.remove('revealed'));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (document.body.classList.contains('recall-mode') && e.target.classList.contains('key-term')) {
+        e.target.classList.toggle('revealed');
+      }
+    });
+
+    // 4. Mobile Sidebar Toggle
+    const sidebar = document.getElementById('sidebar');
+    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const closeSidebarBtn = document.getElementById('closeSidebarBtn');
+
+    function toggleSidebar(open) {
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        sidebarBackdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        sidebarBackdrop.classList.add('hidden');
+      }
+    }
+
+    mobileMenuBtn.addEventListener('click', () => toggleSidebar(true));
+    closeSidebarBtn.addEventListener('click', () => toggleSidebar(false));
+    sidebarBackdrop.addEventListener('click', () => toggleSidebar(false));
+    document.querySelectorAll('#tocNav a').forEach(link => {
+      link.addEventListener('click', () => toggleSidebar(false));
+    });
+
+    // 5. Reading Progress Bar
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('readingProgress').style.width = `${Math.min(100, Math.max(0, progress))}%`;
+    });
+
+    // 6. Search / Filter Content
+    const searchInput = document.getElementById('searchInput');
+    const mobileSearchInput = document.getElementById('mobileSearchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const searchStatus = document.getElementById('searchStatus');
+    const searchStatusText = document.getElementById('searchStatusText');
+
+    function handleSearch(query) {
+      const q = query.trim().toLowerCase();
+      const cards = document.querySelectorAll('.searchable-card');
+      let matchCount = 0;
+
+      if (!q) {
+        cards.forEach(c => c.classList.remove('hidden'));
+        searchStatus.classList.add('hidden');
+        clearSearchBtn.classList.add('hidden');
+        return;
+      }
+
+      clearSearchBtn.classList.remove('hidden');
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        if (text.includes(q)) {
+          card.classList.remove('hidden');
+          matchCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      searchStatus.classList.remove('hidden');
+      searchStatusText.textContent = `พบหัวข้อย่อยที่ตรงกับคำค้นหา "${query}" จำนวน ${matchCount} ส่วน`;
+    }
+
+    function resetSearch() {
+      searchInput.value = '';
+      mobileSearchInput.value = '';
+      handleSearch('');
+    }
+
+    searchInput.addEventListener('input', (e) => {
+      mobileSearchInput.value = e.target.value;
+      handleSearch(e.target.value);
+    });
+    mobileSearchInput.addEventListener('input', (e) => {
+      searchInput.value = e.target.value;
+      handleSearch(e.target.value);
+    });
+    clearSearchBtn.addEventListener('click', resetSearch);
+
+    // 7. Interactive Safety Calculator (IFR, ISR, FSI)
+    function calculateSafetyStats() {
+      const injuries = parseFloat(document.getElementById('calcInjuries').value) || 0;
+      const lostDays = parseFloat(document.getElementById('calcLostDays').value) || 0;
+      const hours = parseFloat(document.getElementById('calcHours').value) || 1;
+
+      const ifr = (injuries * 1000000) / hours;
+      const isr = (lostDays * 1000000) / hours;
+      const fsi = Math.sqrt((ifr * isr) / 1000);
+
+      document.getElementById('resIFR').textContent = ifr.toFixed(2);
+      document.getElementById('resISR').textContent = isr.toFixed(2);
+      document.getElementById('resFSI').textContent = fsi.toFixed(2);
+    }
+
+    function fillSampleCalc() {
+      document.getElementById('calcInjuries').value = 5;
+      document.getElementById('calcLostDays').value = 125;
+      document.getElementById('calcHours').value = 1000000;
+      calculateSafetyStats();
+    }
+    calculateSafetyStats();
+
+    // 8. Mini Quiz Data & Logic
+    const quizData = [
+      {
+        q: "1. บุคคลใดได้รับการยกย่องว่าเป็น 'บิดาแห่งอาชีวเวชศาสตร์' และเป็นผู้เพิ่มคำถามสำคัญในการซักประวัติผู้ป่วยว่า 'คุณทำงานอะไร?'",
+        options: ["Hippocrates", "Bernardino Ramazzini", "Georgius Agricola", "H.W. Heinrich"],
+        answer: 1,
+        explain: "Bernardino Ramazzini เขียนตำรา De Morbis Artificum Diatriba และย้ำให้แพทย์ถามอาชีพของผู้ป่วยเสมอ"
+      },
+      {
+        q: "2. ตาม พ.ร.บ. ความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงาน พ.ศ. 2554 สถานประกอบกิจการทั่วไปที่มีลูกจ้างตั้งแต่กี่คนขึ้นไป ต้องจัดตั้ง 'คณะกรรมการความปลอดภัยฯ (คปอ.)'?",
+        options: ["20 คนขึ้นไป", "50 คนขึ้นไป", "100 คนขึ้นไป", "200 คนขึ้นไป"],
+        answer: 1,
+        explain: "สถานประกอบกิจการที่มีลูกจ้างตั้งแต่ 50 คนขึ้นไป ต้องจัดตั้ง คปอ. และแต่งตั้ง จป. เทคนิค (50-99 คน)"
+      },
+      {
+        q: "3. ผู้ปฏิบัติงานในโรงงานที่มีเสียงดังเกิน 85 dB(A) ติดต่อกันเป็นเวลานาน จะเริ่มสูญเสียการได้ยิน (ประสาทหูเสื่อม NIHL) ที่ความถี่ใดก่อนเป็นอันดับแรก?",
+        options: ["500 Hz", "1,000 Hz", "2,000 Hz", "4,000 Hz"],
+        answer: 3,
+        explain: "ลักษณะจำเพาะของโรคประสาทหูเสื่อมจากเสียงดัง (NIHL) คือกราฟการได้ยินจะตกลงที่ความถี่ 4,000 Hz (4k Notch) ก่อน"
+      },
+      {
+        q: "4. สารเคมีชนิดใดที่เป็นตัวทำละลายในอุตสาหกรรมปิโตรเคมีและรองเท้า หากสูดดมสะสมจะทำลายไขกระดูกและก่อให้เกิดโรคมะเร็งเม็ดเลือดขาว (Leukemia)?",
+        options: ["เบนซีน (Benzene)", "ซิลิกา (Silica)", "ก๊าซไข่เน่า (H₂S)", "ฝุ่นฝ้าย (Cotton dust)"],
+        answer: 0,
+        explain: "เบนซีน (Benzene) เป็นสารก่อมะเร็งกลุ่ม 1 ที่ทำลายระบบสร้างเม็ดเลือดในไขกระดูก ก่อให้เกิดมะเร็งเม็ดเลือดขาว"
+      },
+      {
+        q: "5. ตามทฤษฎีสัดส่วนการเกิดอุบัติเหตุของ Frank E. Bird Jr. อัตราส่วนระหว่าง Near Miss : ทรัพย์สินเสียหาย : บาดเจ็บเล็กน้อย : บาดเจ็บหนัก/เสียชีวิต คือข้อใด?",
+        options: ["300 : 29 : 1", "600 : 30 : 10 : 1", "500 : 50 : 10 : 1", "100 : 20 : 5 : 1"],
+        answer: 1,
+        explain: "Frank E. Bird Jr. ศึกษาจากอุบัติเหตุ 1.75 ล้านครั้ง พบอัตราส่วน 600 : 30 : 10 : 1"
+      },
+      {
+        q: "6. ทฤษฎี 'Swiss Cheese Model' (โมเดลเนยแข็งสวิส) ของ James Reason อธิบายว่าจุดอ่อนที่ซ่อนแฝงอยู่ในระบบบริหารจัดการหรือการออกแบบองค์กร เรียกว่าอะไร?",
+        options: ["Active Failures", "Latent Conditions", "Immediate Causes", "Domino Effects"],
+        answer: 1,
+        explain: "Latent Conditions คือจุดอ่อนแฝงในระบบองค์กร ส่วน Active Failures คือความผิดพลาดของผู้ปฏิบัติงานหน้างานโดยตรง"
+      },
+      {
+        q: "7. การเปลี่ยนจากการใช้สีสูตรน้ำมัน (ที่มีตัวทำละลายอินทรีย์ระเหยง่าย) มาใช้สีสูตรน้ำแทน จัดเป็นการควบคุมอันตรายในระดับใด?",
+        options: ["Elimination (การกำจัด)", "Substitution (การทดแทน)", "Engineering Control (การควบคุมทางวิศวกรรม)", "Administrative Control (การบริหารจัดการ)"],
+        answer: 1,
+        explain: "การเปลี่ยนวัสดุหรือสารเคมีที่มีอันตรายสูงมาเป็นชนิดที่มีอันตรายน้อยกว่า คือ การทดแทน (Substitution)"
+      },
+      {
+        q: "8. การติดตั้งระบบระบายอากาศเฉพาะที่ (LEV) และการติดตั้งการ์ดครอบจุดหมุนของเครื่องจักร จัดเป็นการควบคุมอันตรายในระดับใด?",
+        options: ["Elimination", "Substitution", "Engineering Control", "Administrative Control"],
+        answer: 2,
+        explain: "การปรับปรุงแก้ไขเครื่องจักรหรือสภาพแวดล้อมทางกายภาพเพื่อแยกคนออกจากอันตราย คือ Engineering Control"
+      },
+      {
+        q: "9. หลักการสำคัญที่สุดของการสอบสวนอุบัติเหตุ (Accident Investigation) คือข้อใด?",
+        options: ["ค้นหาผู้กระทำผิดเพื่อลงโทษทางวินัยให้เป็นเยี่ยงอย่าง", "รอให้ฝ่ายบุคคลสรุปยอดความเสียหายก่อนจึงเริ่มสอบสวน", "ค้นหาข้อเท็จจริงและสาเหตุที่แท้จริง (Fact-finding) ทันทีหลังเกิดเหตุ", "มอบหมายให้ฝ่ายบัญชีเป็นผู้สอบสวนหลัก"],
+        answer: 2,
+        explain: "การสอบสวนอุบัติเหตุต้องทำทันทีหลังเกิดเหตุ เพื่อค้นหาข้อเท็จจริง (Fact-finding) ไม่ใช่การจับผิด (Not Fault-finding)"
+      },
+      {
+        q: "10. สถานประกอบกิจการแห่งหนึ่งมีชั่วโมงการทำงานรวม 500,000 ชั่วโมง เกิดอุบัติเหตุบาดเจ็บถึงขั้นหยุดงาน 3 ครั้ง ค่าอัตราความถี่ของการบาดเจ็บ (IFR) เท่ากับเท่าใด?",
+        options: ["1.50", "3.00", "6.00", "15.00"],
+        answer: 2,
+        explain: "สูตร IFR = (จำนวนครั้งบาดเจ็บหยุดงาน × 1,000,000) / ชั่วโมงทำงาน = (3 × 1,000,000) / 500,000 = 6.00"
+      }
+    ];
+
+    let userAnswers = new Array(quizData.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map((item, qIdx) => {
+        const answered = userAnswers[qIdx] !== null;
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+            <div class="font-heading font-bold text-slate-900 dark:text-white text-sm sm:text-base">${item.q}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${item.options.map((opt, oIdx) => {
+                let btnClass = "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-emerald-400";
+                if (answered) {
+                  if (oIdx === item.answer) {
+                    btnClass = "bg-emerald-100 dark:bg-emerald-900/60 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-semibold";
+                  } else if (oIdx === userAnswers[qIdx]) {
+                    btnClass = "bg-red-100 dark:bg-red-900/60 border-red-500 text-red-900 dark:text-red-200";
+                  } else {
+                    btnClass = "bg-white/50 dark:bg-slate-900/50 border-slate-200 dark:border-slate-800 opacity-60";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer(${qIdx}, ${oIdx})" ${answered ? 'disabled' : ''}
+                    class="text-left p-3 rounded-xl border text-xs sm:text-sm transition ${btnClass}">
+                    <span class="font-bold mr-1.5">${['ก.', 'ข.', 'ค.', 'ง.'][oIdx]}</span> ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${answered ? `
+              <div class="text-xs p-3 rounded-xl ${userAnswers[qIdx] === item.answer ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300' : 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300'}">
+                <strong>${userAnswers[qIdx] === item.answer ? '✅ ถูกต้อง!' : '❌ ยังไม่ถูกครับ:'}</strong> ${item.explain}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const score = userAnswers.reduce((acc, ans, idx) => acc + (ans === quizData[idx].answer ? 1 : 0), 0);
+      document.getElementById('quizScore').textContent = score;
+    }
+
+    function selectAnswer(qIdx, oIdx) {
+      if (userAnswers[qIdx] !== null) return;
+      userAnswers[qIdx] = oIdx;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      userAnswers = new Array(quizData.length).fill(null);
+      renderQuiz();
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
