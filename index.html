@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OHS & Safety Engineering — เนื้อหาครบ 5 บท & คลังข้อสอบ</title>
+    <title>OHS & Safety Engineering — เนื้อหาครบ 5 บท & คลังข้อสอบ 150 ข้อ</title>
     <!-- โหลด Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- โหลด Google Fonts: Prompt และ Sarabun สำหรับภาษาไทยที่อ่านง่ายและทันสมัย -->
@@ -54,34 +54,67 @@
             font-family: 'Prompt', sans-serif;
         }
         .fade-in {
-            animation: fadeIn 0.28s ease-in-out;
+            animation: fadeIn 0.25s ease-in-out;
         }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        /* โหมดทวนจำ (Active Recall Cloze Mask) */
-        .recall-mask {
-            display: inline-block;
-            background-color: #e2e8f0;
-            color: transparent;
-            border-radius: 0.375rem;
-            padding: 0 0.45rem;
-            border-bottom: 2px dashed #0284c7;
+
+        /* ==================== โหมดทวนความจำ (EXPANDED BLUR / RECALL MODE) ==================== */
+        .recall-item {
+            position: relative;
+            border-radius: 0.45rem;
+            padding: 0.08rem 0.42rem;
             cursor: pointer;
             user-select: none;
-            transition: all 0.2s ease;
+            transition: filter 0.22s ease, background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
         }
-        .recall-mask:hover {
-            background-color: #bae6fd;
+        .recall-block {
+            display: block;
+            padding: 0.55rem 0.75rem;
+            margin-top: 0.25rem;
         }
-        .recall-mask.revealed {
-            background-color: #dcfce7;
-            color: #065f46;
-            border-bottom-style: solid;
-            border-bottom-color: #10b981;
-            font-weight: 700;
+        /* สถานะเมื่อเปิดโหมดทวนความจำและยังไม่เปิดดู (เบลอ/ซ่อน) */
+        .recall-active .recall-item:not(.revealed) {
+            filter: blur(6.5px);
+            background-color: rgba(14, 165, 233, 0.16);
+            color: #0f172a;
+            box-shadow: inset 0 0 0 1px rgba(2, 132, 199, 0.28);
         }
+        .recall-active .recall-item:not(.revealed):hover {
+            filter: blur(4px);
+            background-color: rgba(14, 165, 233, 0.24);
+        }
+        /* สถานะเมื่อคลิกเปิดเผยคำตอบแล้ว (สามารถคลิกซ้ำเพื่อเบลอซ่อนใหม่ได้) */
+        .recall-item.revealed {
+            filter: none;
+            background-color: rgba(16, 185, 129, 0.14);
+            color: #064e3b;
+            box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.35);
+        }
+        /* เมื่อปิดโหมดทวนความจำทั้งหมด ให้แสดงชัดเจนปกติ */
+        body:not(.recall-active) .recall-item {
+            filter: none;
+            background-color: transparent;
+            box-shadow: none;
+            cursor: default;
+            padding: 0 0.15rem;
+        }
+
+        /* การพับแถบด้านข้างบนจอใหญ่ (Desktop Sidebar Collapse) */
+        aside#main-sidebar.desktop-collapsed {
+            width: 0 !important;
+            min-width: 0 !important;
+            padding: 0 !important;
+            border-right-width: 0 !important;
+            overflow: hidden !important;
+            opacity: 0;
+        }
+        aside#main-sidebar {
+            transition: width 0.24s ease, opacity 0.2s ease, transform 0.24s ease;
+        }
+
         /* ปรับแต่ง Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
@@ -104,10 +137,16 @@
     <!-- แถบนำทางด้านบน (Header) -->
     <header class="bg-gradient-to-r from-ocean-900 via-ocean-800 to-safety-800 text-white shadow-md sticky top-0 z-40">
         <div class="w-full px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-                <!-- ปุ่มเปิด/ปิดแถบเลือกข้างๆ บนมือถือและแท็บเล็ต -->
+            <div class="flex items-center gap-2">
+                <!-- ปุ่มเปิด/ปิดแถบเลือกข้างๆ บนมือถือ -->
                 <button id="btn-toggle-sidebar-mobile" onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-lg bg-white/15 hover:bg-white/25 text-white transition cursor-pointer" title="เปิดแถบเลือกหน้า">
                     <i class="fa-solid fa-bars text-base"></i>
+                </button>
+
+                <!-- ปุ่มพับ/ขยายแถบเลือกข้างๆ บนจอคอมพิวเตอร์ -->
+                <button id="btn-toggle-sidebar-desktop" onclick="toggleDesktopSidebar()" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition cursor-pointer" title="พับหรือขยายแถบเลือกข้างๆ">
+                    <i id="desktop-sidebar-icon" class="fa-solid fa-angles-left"></i>
+                    <span id="desktop-sidebar-label">พับแถบ</span>
                 </button>
 
                 <div class="flex items-center space-x-2.5 cursor-pointer select-none" id="brand-header-trigger">
@@ -122,17 +161,17 @@
             </div>
 
             <div class="flex items-center gap-2">
-                <!-- ตัวสลับหน้าด่วนบน Header สำหรับจอเล็กถึงกลาง -->
+                <!-- ตัวสลับหน้าด่วนบน Header -->
                 <div class="inline-flex bg-black/25 p-1 rounded-xl border border-white/15">
                     <button id="header-tab-notes" onclick="switchMainPage('notes')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-ocean-900 shadow-sm transition flex items-center gap-1.5 cursor-pointer">
-                        <i class="fa-solid fa-book-open"></i> <span>อ่านเนื้อหา</span>
+                        <i class="fa-solid fa-book-open"></i> <span>หน้า 1: อ่านเนื้อหา</span>
                     </button>
                     <button id="header-tab-quiz" onclick="switchMainPage('quiz')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-ocean-100 hover:text-white transition flex items-center gap-1.5 cursor-pointer">
-                        <i class="fa-solid fa-pen-to-square"></i> <span>ข้อสอบ</span>
+                        <i class="fa-solid fa-pen-to-square"></i> <span>หน้า 2: ข้อสอบ</span>
                     </button>
                 </div>
 
-                <button id="btn-home-header" onclick="confirmReturnHome()" class="px-2.5 py-1.5 bg-white/15 hover:bg-white/25 text-white rounded-lg text-xs font-semibold shadow-sm transition flex items-center gap-1.5 border border-white/25 cursor-pointer" title="กลับไปยังหน้าแรกของโหมดปัจจุบัน">
+                <button id="btn-home-header" onclick="confirmReturnHome()" class="px-2.5 py-1.5 bg-white/15 hover:bg-white/25 text-white rounded-lg text-xs font-semibold shadow-sm transition flex items-center gap-1.5 border border-white/25 cursor-pointer" title="กลับไปยังหน้าแรก">
                     <i class="fa-solid fa-house text-emerald-300"></i> <span class="hidden sm:inline">หน้าหลัก</span>
                 </button>
             </div>
@@ -142,21 +181,25 @@
     <!-- ม่านบังพื้นหลังเมื่อเปิด Sidebar บนมือถือ -->
     <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden lg:hidden"></div>
 
-    <!-- โครงสร้างหลัก: แถบเลือกข้างๆ (Sidebar) + พื้นที่เนื้อหา (Main Content) -->
+    <!-- โครงสร้างหลัก: แถบเลือกข้างๆ (Collapsible Sidebar) + พื้นที่เนื้อหาหลัก -->
     <div class="flex-grow flex w-full relative">
 
-        <!-- ==================== แถบเลือกข้างๆ (LEFT SIDEBAR SWITCHER) ==================== -->
-        <aside id="main-sidebar" class="fixed lg:sticky top-[57px] left-0 z-40 h-[calc(100vh-57px)] w-72 shrink-0 bg-white border-r border-slate-200 shadow-xl lg:shadow-none transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col justify-between overflow-y-auto">
-            <div class="p-4 space-y-5">
-                <!-- ปุ่มพับ/ขยายแถบด้านข้างบน Desktop -->
+        <!-- ==================== แถบเลือกข้างๆ (COLLAPSIBLE LEFT SIDEBAR) ==================== -->
+        <aside id="main-sidebar" class="fixed lg:sticky top-[57px] left-0 z-40 h-[calc(100vh-57px)] w-72 shrink-0 bg-white border-r border-slate-200 shadow-xl lg:shadow-none transform -translate-x-full lg:translate-x-0 flex flex-col justify-between overflow-y-auto">
+            <div class="p-4 space-y-5 w-72">
                 <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">แถบเลือกโหมดการใช้งาน</span>
-                    <button onclick="toggleMobileSidebar(false)" class="lg:hidden text-slate-400 hover:text-slate-700 p-1 rounded cursor-pointer">
-                        <i class="fa-solid fa-xmark text-base"></i>
-                    </button>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">แถบเลือกหน้าและสารบัญ</span>
+                    <div class="flex items-center gap-1">
+                        <button onclick="toggleDesktopSidebar()" class="hidden lg:inline-flex text-slate-400 hover:text-slate-700 p-1 rounded cursor-pointer" title="พับแถบด้านข้าง">
+                            <i class="fa-solid fa-chevron-left text-xs"></i>
+                        </button>
+                        <button onclick="toggleMobileSidebar(false)" class="lg:hidden text-slate-400 hover:text-slate-700 p-1 rounded cursor-pointer">
+                            <i class="fa-solid fa-xmark text-base"></i>
+                        </button>
+                    </div>
                 </div>
 
-                <!-- ปุ่มเลือกหน้าหลัก 2 หน้า: หน้า 1 อ่านเนื้อหา / หน้า 2 ข้อสอบ -->
+                <!-- ปุ่มสลับหลัก 2 หน้า -->
                 <div class="space-y-2">
                     <button id="sidebar-btn-notes" onclick="switchMainPage('notes')" class="w-full text-left p-3.5 rounded-xl border-2 border-ocean-600 bg-ocean-50 text-ocean-950 transition flex items-center gap-3 shadow-xs cursor-pointer">
                         <div class="w-10 h-10 rounded-lg bg-ocean-600 text-white flex items-center justify-center text-base shrink-0 shadow-xs">
@@ -164,7 +207,7 @@
                         </div>
                         <div class="min-w-0 flex-1">
                             <div class="font-heading font-bold text-sm leading-tight">หน้า 1: อ่านเนื้อหา</div>
-                            <div class="text-[11px] text-ocean-700 mt-0.5 truncate">สรุปเข้ม 5 บท + เครื่องคิดเลข IFR/ISR</div>
+                            <div class="text-[11px] text-ocean-700 mt-0.5 truncate">สรุปเข้ม 5 บท + ทวนความจำ + IFR/ISR</div>
                         </div>
                     </button>
 
@@ -183,7 +226,7 @@
                 <div id="sidebar-notes-nav" class="pt-3 border-t border-slate-100 space-y-2">
                     <div class="text-xs font-bold text-slate-700 flex items-center justify-between px-1">
                         <span>สารบัญเนื้อหา (5 บท)</span>
-                        <span class="text-[10px] font-normal text-slate-400">สัดส่วนสอบ 80</span>
+                        <span class="text-[10px] font-normal text-slate-400">สัดส่วน 80</span>
                     </div>
                     <nav class="space-y-1">
                         <button onclick="jumpToStudyTopic('topic-1')" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-ocean-50 hover:text-ocean-800 transition flex items-center justify-between cursor-pointer">
@@ -238,13 +281,18 @@
             </div>
 
             <!-- กล่องแนะนำด้านล่าง Sidebar -->
-            <div class="p-4 m-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1.5">
+            <div class="p-3.5 m-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1.5 w-[calc(100%-1.5rem)]">
                 <div class="font-bold text-slate-800 flex items-center gap-1.5">
-                    <i class="fa-solid fa-graduation-cap text-ocean-600"></i> แนะนำการทบทวน
+                    <i class="fa-solid fa-graduation-cap text-ocean-600"></i> เทคนิคทวนความจำ
                 </div>
-                <p class="leading-relaxed">อ่านสรุปใน <strong class="text-ocean-700">หน้า 1</strong> พร้อมเปิด <strong class="text-safety-700">โหมดทวนจำ</strong> แล้วสลับไปซ้อมทำโจทย์ใน <strong class="text-ocean-700">หน้า 2</strong></p>
+                <p class="leading-relaxed">เปิด <strong class="text-ocean-700">โหมดทวนความจำ</strong> เพื่อเบลอจุดออกสอบสำคัญ แล้วคลิกเปิดดูทีละจุดหรือกด "เปิดดูทั้งหมด" เพื่อเช็กความแม่นยำ</p>
             </div>
         </aside>
+
+        <!-- ปุ่มลอยสำหรับเรียกคืนแถบด้านข้างเมื่อถูกพับบนจอคอมพิวเตอร์ -->
+        <button id="floating-expand-sidebar-btn" onclick="toggleDesktopSidebar()" class="hidden fixed left-3 top-[70px] z-30 px-3 py-2 rounded-xl bg-white/95 hover:bg-ocean-50 text-ocean-800 border border-ocean-200 shadow-md text-xs font-bold items-center gap-1.5 cursor-pointer transition" title="ขยายแถบเลือกหน้าและสารบัญ">
+            <i class="fa-solid fa-angles-right"></i> <span>เปิดแถบเมนู</span>
+        </button>
 
         <!-- ==================== พื้นที่เนื้อหาหลัก (MAIN WORKSPACE) ==================== -->
         <main class="flex-grow min-w-0 max-w-5xl w-full mx-auto px-4 py-5 sm:py-6">
@@ -254,7 +302,7 @@
             <!-- ========================================================================= -->
             <section id="page-notes" class="fade-in space-y-6">
 
-                <!-- ส่วนหัวหน้าเนื้อหาและเครื่องมือช่วยอ่าน -->
+                <!-- ส่วนหัวหน้าเนื้อหาและแถบเครื่องมือทวนความจำ -->
                 <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
@@ -262,10 +310,10 @@
                                 <i class="fa-solid fa-bookmark"></i> หน้า 1: อ่านเนื้อหาสรุปเข้ม (ครบ 5 หัวข้อ ตามสัดส่วนข้อสอบ 80 คะแนน)
                             </div>
                             <h2 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
-                                สรุปเนื้อหาอาชีวอนามัยและความปลอดภัย <span class="text-transparent bg-clip-text bg-gradient-to-r from-ocean-700 to-safety-600">(ฉบับเต็มพร้อมทวนจำ)</span>
+                                สรุปเนื้อหาอาชีวอนามัยและความปลอดภัย <span class="text-transparent bg-clip-text bg-gradient-to-r from-ocean-700 to-safety-600">(ฉบับเต็ม & โหมดทวนความจำ)</span>
                             </h2>
                             <p class="text-xs sm:text-sm text-slate-600 mt-1">
-                                สรุปจุดออกสอบสำคัญครบทั้ง 5 บท พร้อมตารางเปรียบเทียบ เครื่องคิดเลขคำนวณสถิติ IFR / ISR / FSI และโหมดทวนจำคำสำคัญ
+                                ครอบคลุมทุกหัวข้อสำคัญตามโครงสร้างข้อสอบ 5 บท พร้อมเบลอจุดออกสอบสำคัญในโหมดทวนความจำและเครื่องคิดเลขคำนวณ IFR / ISR / FSI
                             </p>
                         </div>
 
@@ -274,7 +322,7 @@
                         </button>
                     </div>
 
-                    <!-- แถบเครื่องมือ: ค้นหาคำสำคัญ / โหมดทวนจำ / ขนาดตัวอักษร -->
+                    <!-- แถบเครื่องมือ: ค้นหา / โหมดทวนความจำ (เบลอทั้งหมด-เปิดทั้งหมด) / ขนาดตัวอักษร -->
                     <div class="pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                         <div class="relative flex-grow min-w-[210px] max-w-md">
                             <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -286,10 +334,20 @@
                         </div>
 
                         <div class="flex flex-wrap items-center gap-2">
-                            <!-- ปุ่มเปิด/ปิดโหมดทวนจำ -->
+                            <!-- ปุ่มเปิด/ปิดโหมดทวนความจำ -->
                             <button id="btn-recall-mode" onclick="toggleRecallMode()" class="px-3.5 py-2 rounded-xl border border-ocean-200 bg-ocean-50 hover:bg-ocean-100 text-ocean-800 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
-                                <i class="fa-solid fa-eye-slash"></i> <span>โหมดทวนจำ: ปิดอยู่</span>
+                                <i class="fa-solid fa-eye-slash"></i> <span>โหมดทวนความจำ: ปิดอยู่</span>
                             </button>
+
+                            <!-- ปุ่มด่วนเบลอซ่อนทั้งหมด / เปิดดูทั้งหมด เมื่ออยู่ในโหมดทวนความจำ -->
+                            <div id="recall-bulk-actions" class="hidden items-center gap-1.5">
+                                <button onclick="setAllRecallRevealed(false)" class="px-2.5 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold transition flex items-center gap-1 cursor-pointer" title="เบลอปิดบังจุดสำคัญทั้งหมด">
+                                    <i class="fa-solid fa-lock"></i> <span>เบลอทั้งหมด</span>
+                                </button>
+                                <button onclick="setAllRecallRevealed(true)" class="px-2.5 py-2 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-xs font-semibold transition flex items-center gap-1 cursor-pointer" title="เปิดเผยคำตอบทั้งหมด">
+                                    <i class="fa-solid fa-lock-open"></i> <span>เปิดดูทั้งหมด</span>
+                                </button>
+                            </div>
 
                             <!-- ปุ่มปรับขนาดตัวอักษร -->
                             <div class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-0.5">
@@ -298,9 +356,17 @@
                             </div>
                         </div>
                     </div>
-                    <p id="recall-helper-note" class="hidden text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-xl">
-                        <i class="fa-solid fa-circle-info mr-1"></i> <strong>โหมดทวนจำเปิดอยู่:</strong> คำสำคัญถูกปิดบังไว้ — ลองนึกคำตอบในใจแล้วคลิกที่แถบสีเทาเพื่อเฉลย (หรือกดที่ข้อความเดิมซ้ำเพื่อซ่อนอีกครั้ง)
-                    </p>
+
+                    <!-- แถบสถานะโหมดทวนความจำ -->
+                    <div id="recall-helper-note" class="hidden text-xs text-sky-900 bg-sky-50 border border-sky-200 px-3.5 py-2.5 rounded-xl flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <i class="fa-solid fa-circle-info text-sky-600 mr-1"></i>
+                            <strong>โหมดทวนความจำเปิดอยู่:</strong> จุดออกสอบสำคัญ นิยาม เกณฑ์กฎหมาย โรคที่สัมพันธ์ ทฤษฎี และสูตรถูกเบลอไว้ — <strong>คลิกที่จุดที่เบลอเพื่อเปิดดู/ซ่อนทีละจุด</strong> หรือใช้ปุ่ม <strong>เบลอทั้งหมด / เปิดดูทั้งหมด</strong>
+                        </div>
+                        <span id="recall-progress-badge" class="font-bold text-sky-800 bg-white px-2.5 py-0.5 rounded-full border border-sky-200">
+                            เปิดดูแล้ว 0 / 0 จุด
+                        </span>
+                    </div>
                 </div>
 
                 <!-- คอนเทนเนอร์เนื้อหาทั้ง 5 บท -->
@@ -311,7 +377,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
                             <div>
                                 <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-ocean-100 text-ocean-800 mb-1">
-                                    หัวข้อที่ 1 • สัดส่วนข้อสอบ 15 ข้อ
+                                    หัวข้อที่ 1 • สัดส่วนข้อสอบกลางภาค 15 ข้อ
                                 </span>
                                 <h3 class="text-lg sm:text-xl font-bold text-slate-900">
                                     บทนำ วิวัฒนาการ กฎหมาย และหน่วยงานด้านอาชีวอนามัยและความปลอดภัย
@@ -327,69 +393,97 @@
                             <h4 class="font-bold text-base text-ocean-800 flex items-center gap-2">
                                 <i class="fa-solid fa-timeline"></i> 1.1 วิวัฒนาการของอาชีวอนามัยและความปลอดภัย (Evolution of OHS)
                             </h4>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
-                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                                    <div class="font-bold text-slate-900">ยุคโบราณและยุคฟื้นฟูศิลปวิทยา</div>
-                                    <ul class="list-disc pl-5 space-y-1 text-slate-700">
-                                        <li><strong>ฮิปโปเครตีส (Hippocrates):</strong> บันทึกพิษตะกั่วในคนงานเหมืองแร่ และกล่าวถึงอาการปวดท้อง/ท้องผูกในคนงานโลหะ</li>
-                                        <li><strong>พลินีผู้พี่ (Pliny the Elder):</strong> บันทึกอันตรายจากฝุ่นแร่ใยหิน ตะกั่ว และกำมะถัน แนะนำให้ใช้กระเพาะปัสสาวะสัตว์คลุมหน้ากันฝุ่น</li>
-                                        <li><strong>กาเลน (Galen):</strong> ศึกษาอันตรายจากไอระเหยของกรดและสารประกอบทองแดง</li>
-                                        <li><strong>จอร์จ บาวเออร์ / อะกริโคลา (Georgius Agricola):</strong> เขียน <em>De Re Metallica</em> อธิบายโรคในคนงานเหมืองและเสนอให้ติดพัดลมระบายอากาศในอุโมงค์เหมือง</li>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                                    <div class="font-bold text-slate-900">ยุคโบราณ ยุคฟื้นฟูศิลปวิทยา และปฏิวัติอุตสาหกรรม</div>
+                                    <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                                        <li>
+                                            <strong>ฮิปโปเครตีส (Hippocrates):</strong>
+                                            <span class="recall-item" onclick="toggleRecallItem(this)">บันทึกพิษตะกั่วในคนงานเหมืองแร่ และกล่าวถึงอาการปวดท้องรุนแรง/ท้องผูกในคนงานโลหะ</span>
+                                        </li>
+                                        <li>
+                                            <strong>พลินีผู้พี่ (Pliny the Elder):</strong>
+                                            <span class="recall-item" onclick="toggleRecallItem(this)">บันทึกอันตรายจากฝุ่นแร่ใยหิน ตะกั่ว และกำมะถัน และแนะนำให้ใช้กระเพาะปัสสาวะสัตว์ทำหน้ากากกันฝุ่น</span>
+                                        </li>
+                                        <li>
+                                            <strong>กาเลน (Galen):</strong>
+                                            <span class="recall-item" onclick="toggleRecallItem(this)">ศึกษาผลกระทบจากไอระเหยของกรดและสารประกอบทองแดง</span>
+                                        </li>
+                                        <li>
+                                            <strong>จอร์จ บาวเออร์ / อะกริโคลา (Georgius Agricola):</strong>
+                                            <span class="recall-item" onclick="toggleRecallItem(this)">เขียนตำรา <em>De Re Metallica</em> อธิบายโรคในคนงานเหมืองและเสนอให้ติดตั้งพัดลมระบายอากาศในอุโมงค์เหมือง</span>
+                                        </li>
+                                        <li>
+                                            <strong>การปฏิวัติอุตสาหกรรม & Factory Act 1833:</strong>
+                                            <span class="recall-item" onclick="toggleRecallItem(this)">เกิดเครื่องจักรกลและโรงงานขนาดใหญ่ แรงงานเด็กและสตรีทำงานหนักชั่วโมงยาวนาน นำไปสู่กฎหมายคุ้มครองแรงงานสมัยใหม่ เช่น Factory Act ค.ศ. 1833 ของอังกฤษ (จำกัดชั่วโมงทำงานเด็กและจัดตั้งผู้ตรวจโรงงาน)</span>
+                                        </li>
                                     </ul>
                                 </div>
-                                <div class="p-3.5 rounded-xl bg-ocean-50/50 border border-ocean-100 space-y-1.5">
-                                    <div class="font-bold text-ocean-950">บิดาแห่งอาชีวเวชศาสตร์ & ปฏิวัติอุตสาหกรรม</div>
-                                    <ul class="list-disc pl-5 space-y-1 text-slate-700">
-                                        <li><strong>เบอร์นาร์ดิโน รามาซซินี (Bernardino Ramazzini):</strong> ได้รับการยกย่องเป็น <span class="recall-mask" onclick="toggleMask(this)">บิดาแห่งอาชีวเวชศาสตร์ (Father of Occupational Medicine)</span> ผู้แต่งตำรา <em>De Morbis Artificum Diatriba</em> และเพิ่มคำถามสำคัญในการซักประวัติคนไข้ว่า <em>"คุณทำงานอะไร?"</em></li>
-                                        <li><strong>การปฏิวัติอุตสาหกรรม (Industrial Revolution):</strong> เกิดเครื่องจักรกล โรงงานขนาดใหญ่ แรงงานเด็กและสตรีทำงานหนัก ชั่วโมงยาวนาน เกิดอุบัติเหตุและโรคจากการทำงานจำนวนมาก ทำให้เกิดกฎหมายคุ้มครองแรงงานในเวลาต่อมา</li>
-                                        <li><strong>วิวัฒนาการในประเทศไทย:</strong> เริ่มจากประกาศคณะปฏิวัติ ฉบับที่ 103 (พ.ศ. 2515) -> พ.ร.บ. คุ้มครองแรงงาน พ.ศ. 2541 -> พ.ร.บ. ความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงาน พ.ศ. 2554 (บังคับใช้ 16 ก.ค. 2554)</li>
+
+                                <div class="p-4 rounded-xl bg-ocean-50/50 border border-ocean-100 space-y-2">
+                                    <div class="font-bold text-ocean-950">บิดาแห่งอาชีวเวชศาสตร์ & วิวัฒนาการในประเทศไทย</div>
+                                    <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                                        <li>
+                                            <strong>เบอร์นาร์ดิโน รามาซซินี (Bernardino Ramazzini):</strong>
+                                            ได้รับการยกย่องเป็น <span class="recall-item font-bold" onclick="toggleRecallItem(this)">บิดาแห่งอาชีวเวชศาสตร์ (Father of Occupational Medicine)</span> ผู้แต่งตำรา <em>De Morbis Artificum Diatriba</em> และเพิ่มคำถามสำคัญในการซักประวัติผู้ป่วยว่า <span class="recall-item" onclick="toggleRecallItem(this)">"คุณทำงานอะไร?" (What is your occupation?)</span>
+                                        </li>
+                                        <li>
+                                            <strong>วิวัฒนาการกฎหมายความปลอดภัยในไทย:</strong>
+                                            <span class="recall-item recall-block" onclick="toggleRecallItem(this)">1) ประกาศคณะปฏิวัติ ฉบับที่ 103 (พ.ศ. 2515) เริ่มวางรากฐานคุ้มครองแรงงานและความปลอดภัย → 2) พ.ร.บ. คุ้มครองแรงงาน พ.ศ. 2541 กำหนดมาตรฐานความปลอดภัยในหมวด 8 → 3) พ.ร.บ. ความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงาน พ.ศ. 2554 แยกออกมาเป็นกฎหมายเฉพาะ (มีผลบังคับใช้หลังประกาศ 180 วัน)</span>
+                                        </li>
                                     </ul>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- 1.2 นิยาม 3 ขั้นตอนหลัก และ 4 ขอบเขต -->
+                        <!-- 1.2 นิยาม 3 ขั้นตอนหลัก 4 ขอบเขต และบุคลากร -->
                         <div class="space-y-2.5">
                             <h4 class="font-bold text-base text-ocean-800 flex items-center gap-2">
-                                <i class="fa-solid fa-compass-drafting"></i> 1.2 นิยาม (ILO/WHO), 3 ขั้นตอนหลัก และ 4 ขอบเขตงาน
+                                <i class="fa-solid fa-compass-drafting"></i> 1.2 นิยาม (ILO/WHO), หลักการ 3 ขั้นตอน, 4 ขอบเขต และบุคลากร
                             </h4>
-                            <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200 text-xs sm:text-sm space-y-2">
+                            <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200 text-xs sm:text-sm space-y-2.5">
                                 <p class="text-slate-800">
-                                    <strong>เป้าหมายสำคัญของ OHS:</strong> ส่งเสริมและธำรงไว้ซึ่งระดับสูงสุดของสภาวะสมบูรณ์ทางกาย จิตใจ และสังคมของผู้ปฏิบัติงานทุกอาชีพ ป้องกันผลกระทบต่อสุขภาพจากสภาพการทำงาน และยึดหลัก <span class="recall-mask" onclick="toggleMask(this)">ปรับงานให้เหมาะกับคน (Adapt work to man)</span> ควบคู่กับการคัดเลือก/ฝึกอบรมคนให้เหมาะกับงาน
+                                    <strong>นิยามและหัวใจของ OHS (ตามแนวทาง ILO/WHO):</strong> มุ่งส่งเสริมและธำรงไว้ซึ่งระดับสูงสุดของสภาวะสมบูรณ์ทางกาย จิตใจ และสังคมของผู้ปฏิบัติงานทุกอาชีพ ป้องกันโรคและอุบัติเหตุจากการทำงาน โดยยึดหลักการสำคัญคือ
+                                    <span class="recall-item font-bold" onclick="toggleRecallItem(this)">"ปรับงานให้เหมาะสมกับคน (Adapt work to man) และปรับคนให้เหมาะสมกับงาน (Fit the man to the job)"</span>
                                 </p>
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
                                     <div class="bg-white p-3 rounded-lg border border-emerald-200">
                                         <div class="font-bold text-emerald-800">1. การบ่งชี้ (Recognition)</div>
-                                        <div class="text-xs text-slate-600 mt-0.5">ค้นหาและระบุปัจจัย/แหล่งอันตรายในสถานที่ทำงานและกระบวนการผลิต</div>
+                                        <div class="recall-item recall-block text-xs text-slate-700" onclick="toggleRecallItem(this)">ค้นหาและระบุปัจจัย/แหล่งอันตรายในสถานที่ทำงาน กระบวนการผลิต วัตถุดิบ และลักษณะงาน</div>
                                     </div>
                                     <div class="bg-white p-3 rounded-lg border border-emerald-200">
                                         <div class="font-bold text-emerald-800">2. การประเมิน (Evaluation)</div>
-                                        <div class="text-xs text-slate-600 mt-0.5">ตรวจวัดระดับอันตรายและประเมินความเสี่ยงเปรียบเทียบกับค่ามาตรฐาน</div>
+                                        <div class="recall-item recall-block text-xs text-slate-700" onclick="toggleRecallItem(this)">ตรวจวัดระดับปัจจัยคุกคามหรืออันตราย และประเมินระดับความเสี่ยงเปรียบเทียบกับค่ามาตรฐาน</div>
                                     </div>
                                     <div class="bg-white p-3 rounded-lg border border-emerald-200">
                                         <div class="font-bold text-emerald-800">3. การควบคุม (Control)</div>
-                                        <div class="text-xs text-slate-600 mt-0.5">ลดหรือขจัดความเสี่ยงให้อยู่ในระดับที่ยอมรับได้อย่างยั่งยืน</div>
+                                        <div class="recall-item recall-block text-xs text-slate-700" onclick="toggleRecallItem(this)">กำหนดและดำเนินมาตรการขจัดหรือลดความเสี่ยงให้อยู่ในระดับที่ปลอดภัยและยอมรับได้</div>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
-                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                                     <div class="font-bold text-slate-900 mb-1">1. อาชีวเวชศาสตร์<br><span class="text-[11px] text-ocean-700 font-normal">(Occupational Medicine)</span></div>
-                                    <p class="text-slate-600">ตรวจสุขภาพก่อนเข้างาน/ตามปัจจัยเสี่ยง วินิจฉัย บำบัด และฟื้นฟูโรคจากการทำงาน</p>
+                                    <p class="recall-item recall-block text-slate-700" onclick="toggleRecallItem(this)">ตรวจสุขภาพตามปัจจัยเสี่ยง วินิจฉัย บำบัด ฟื้นฟูสมรรถภาพ และเฝ้าระวังโรคจากการทำงาน</p>
                                 </div>
-                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                                     <div class="font-bold text-slate-900 mb-1">2. อาชีวสุขศาสตร์<br><span class="text-[11px] text-ocean-700 font-normal">(Industrial Hygiene)</span></div>
-                                    <p class="text-slate-600">บ่งชี้ ประเมิน และควบคุมปัจจัยคุกคามทางกายภาพ เคมี ชีวภาพ และสิ่งแวดล้อม</p>
+                                    <p class="recall-item recall-block text-slate-700" onclick="toggleRecallItem(this)">บ่งชี้ ประเมิน และควบคุมปัจจัยคุกคามทางกายภาพ เคมี ชีวภาพ และสิ่งแวดล้อมการทำงาน</p>
                                 </div>
-                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                                     <div class="font-bold text-slate-900 mb-1">3. วิศวกรรมความปลอดภัย<br><span class="text-[11px] text-ocean-700 font-normal">(Safety Engineering)</span></div>
-                                    <p class="text-slate-600">ออกแบบเครื่องจักร การ์ดป้องกัน ไฟฟ้า อัคคีภัย ที่อับอากาศ และระบบ LOTO</p>
+                                    <p class="recall-item recall-block text-slate-700" onclick="toggleRecallItem(this)">ออกแบบเครื่องจักร การ์ดป้องกัน ระบบไฟฟ้า อัคคีภัย ที่อับอากาศ และระบบ LOTO</p>
                                 </div>
-                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                                     <div class="font-bold text-slate-900 mb-1">4. การยศาสตร์และจิตวิทยา<br><span class="text-[11px] text-ocean-700 font-normal">(Ergonomics & Psychology)</span></div>
-                                    <p class="text-slate-600">ออกแบบสถานีงาน เครื่องมือ และสภาพจิตสังคมให้สอดคล้องกับสรีระและสมรรถภาพคน</p>
+                                    <p class="recall-item recall-block text-slate-700" onclick="toggleRecallItem(this)">ออกแบบท่าทาง สถานีงาน เครื่องมือ และปัจจัยจิตสังคมให้เหมาะกับสรีระและสมรรถภาพคน</p>
                                 </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+                                <strong>บุคลากรที่เกี่ยวข้องด้าน OHS:</strong>
+                                <span class="recall-item" onclick="toggleRecallItem(this)">นายจ้าง ผู้บริหาร หัวหน้างาน ลูกจ้าง เจ้าหน้าที่ความปลอดภัยในการทำงาน (จป. 5 ระดับ) คณะกรรมการความปลอดภัยฯ (คปอ.) แพทย์อาชีวเวชศาสตร์ พยาบาลอาชีวอนามัย นักอาชีวสุขศาสตร์/วิศวกรความปลอดภัย และพนักงานตรวจความปลอดภัย</span>
                             </div>
                         </div>
 
@@ -398,23 +492,23 @@
                             <h4 class="font-bold text-base text-ocean-800 flex items-center gap-2">
                                 <i class="fa-solid fa-building-columns"></i> 1.3 หน่วยงานที่เกี่ยวข้องทั้งในประเทศและต่างประเทศ
                             </h4>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
-                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
                                     <div class="font-bold text-slate-900">หน่วยงานในประเทศไทย</div>
-                                    <ul class="list-disc pl-5 space-y-1 text-slate-700">
-                                        <li><strong>กสร. (กรมสวัสดิการและคุ้มครองแรงงาน):</strong> กำกับดูแลการบังคับใช้ พ.ร.บ. ความปลอดภัยฯ พ.ศ. 2554 และกฎกระทรวงต่างๆ</li>
-                                        <li><strong>สสปท. (สถาบันส่งเสริมความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงาน / T-OSH):</strong> ส่งเสริม วิจัย ฝึกอบรม และสร้างเครือข่ายความปลอดภัย</li>
-                                        <li><strong>สปส. (สำนักงานประกันสังคม):</strong> ดูแลกองทุนเงินทดแทน (กรณีประสบอันตราย/เจ็บป่วยเนื่องจากการทำงาน) และกองทุนประกันสังคม</li>
-                                        <li><strong>กรมควบคุมโรค (กระทรวงสาธารณสุข):</strong> เฝ้าระวัง ป้องกัน และควบคุมโรคจากการทำงานและโรคจากสิ่งแวดล้อม</li>
+                                    <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                                        <li><strong>กสร. (กรมสวัสดิการและคุ้มครองแรงงาน):</strong> <span class="recall-item" onclick="toggleRecallItem(this)">กำกับดูแลการบังคับใช้ พ.ร.บ. ความปลอดภัยฯ พ.ศ. 2554 กฎกระทรวง และตรวจความปลอดภัย</span></li>
+                                        <li><strong>สสปท. (สถาบันส่งเสริมความปลอดภัยฯ / T-OSH):</strong> <span class="recall-item" onclick="toggleRecallItem(this)">ส่งเสริม วิจัย ฝึกอบรม เผยแพร่วิชาการ และสร้างเครือข่ายความปลอดภัย</span></li>
+                                        <li><strong>สปส. (สำนักงานประกันสังคม):</strong> <span class="recall-item" onclick="toggleRecallItem(this)">บริหารกองทุนเงินทดแทน (กรณีประสบอันตราย/เจ็บป่วยเนื่องจากการทำงาน) และกองทุนประกันสังคม</span></li>
+                                        <li><strong>กรมควบคุมโรค (สธ.):</strong> <span class="recall-item" onclick="toggleRecallItem(this)">เฝ้าระวัง ป้องกัน และควบคุมโรคจากการทำงานและโรคจากสิ่งแวดล้อมตาม พ.ร.บ. ควบคุมโรคจากการทำงานฯ</span></li>
                                     </ul>
                                 </div>
-                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
                                     <div class="font-bold text-slate-900">หน่วยงานและองค์กรมาตรฐานสากล</div>
-                                    <ul class="list-disc pl-5 space-y-1 text-slate-700">
-                                        <li><strong>ILO (องค์การแรงงานระหว่างประเทศ):</strong> กำหนดอนุสัญญาและข้อแนะด้านแรงงานและความปลอดภัยระดับโลก</li>
-                                        <li><strong>WHO (องค์การอนามัยโลก):</strong> กำหนดกรอบแนวคิดด้านอาชีวอนามัยและสุขภาพของผู้ปฏิบัติงาน</li>
-                                        <li><strong>OSHA (สหรัฐอเมริกา):</strong> หน่วยงานกำกับบังคับใช้กฎหมายความปลอดภัยในการทำงานของสหรัฐฯ</li>
-                                        <li><strong>NIOSH & ACGIH:</strong> NIOSH เน้นวิจัยและรับรองมาตรฐานอุปกรณ์/หน้ากาก ส่วน ACGIH กำหนดค่าขีดจำกัดการสัมผัสสารเคมี/กายภาพ (TLV / BEI)</li>
+                                    <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                                        <li><strong>ILO (องค์การแรงงานระหว่างประเทศ):</strong> <span class="recall-item" onclick="toggleRecallItem(this)">กำหนดอนุสัญญาและข้อแนะด้านแรงงานและความปลอดภัยระดับโลก</span></li>
+                                        <li><strong>WHO (องค์การอนามัยโลก):</strong> <span class="recall-item" onclick="toggleRecallItem(this)">กำหนดนิยามและแนวทางด้านอาชีวอนามัยและสุขภาพของผู้ปฏิบัติงาน</span></li>
+                                        <li><strong>OSHA (สหรัฐอเมริกา):</strong> <span class="recall-item" onclick="toggleRecallItem(this)">หน่วยงานกำกับบังคับใช้มาตรฐานความปลอดภัยและอาชีวอนามัยของสหรัฐอเมริกา</span></li>
+                                        <li><strong>NIOSH & ACGIH:</strong> <span class="recall-item" onclick="toggleRecallItem(this)">NIOSH เน้นวิจัยและรับรองมาตรฐานอุปกรณ์/หน้ากาก ส่วน ACGIH กำหนดค่าขีดจำกัดการสัมผัสสารเคมี/กายภาพ (TLV / BEI)</span></li>
                                     </ul>
                                 </div>
                             </div>
@@ -423,7 +517,7 @@
                         <!-- 1.4 เปรียบเทียบกฎหมาย จป. และ คปอ. -->
                         <div class="space-y-2.5">
                             <h4 class="font-bold text-base text-ocean-800 flex items-center gap-2">
-                                <i class="fa-solid fa-scale-balanced"></i> 1.4 กฎหมาย จป. และ คปอ. (จุดออกสอบสำคัญ)
+                                <i class="fa-solid fa-scale-balanced"></i> 1.4 เปรียบเทียบกฎหมายคุ้มครองแรงงาน 2541 vs ความปลอดภัย 2554, จป. และ คปอ.
                             </h4>
                             <div class="overflow-x-auto rounded-xl border border-slate-200">
                                 <table class="w-full text-left border-collapse text-xs sm:text-sm">
@@ -437,33 +531,33 @@
                                     <tbody class="divide-y divide-slate-200 bg-white">
                                         <tr>
                                             <td class="py-2.5 px-3.5 font-semibold text-slate-900">ขอบเขตและจุดเน้น</td>
-                                            <td class="py-2.5 px-3.5 text-slate-700">คุ้มครองแรงงานทั่วไป (ค่าจ้าง เวลาทำงาน วันหยุด สวัสดิการ) และมีหมวดความปลอดภัยเป็นพื้นฐาน</td>
-                                            <td class="py-2.5 px-3.5 text-slate-700">แยกออกมาเป็นกฎหมายเฉพาะด้านความปลอดภัยฯ มีผลบังคับใช้หลังประกาศ <strong>180 วัน</strong> (ยกเว้นราชการส่วนกลาง/ภูมิภาค/ท้องถิ่นตาม ม.4)</td>
+                                            <td class="py-2.5 px-3.5"><span class="recall-item recall-block text-slate-700" onclick="toggleRecallItem(this)">คุ้มครองแรงงานทั่วไป (ค่าจ้าง เวลาทำงาน วันหยุด สวัสดิการ) และมีบทบัญญัติความปลอดภัยเป็นพื้นฐาน</span></td>
+                                            <td class="py-2.5 px-3.5"><span class="recall-item recall-block text-slate-700" onclick="toggleRecallItem(this)">กฎหมายเฉพาะด้านความปลอดภัยฯ มีผลหลังประกาศ 180 วัน (ยกเว้นราชการส่วนกลาง/ภูมิภาค/ท้องถิ่นตาม ม.4)</span></td>
                                         </tr>
                                         <tr>
-                                            <td class="py-2.5 px-3.5 font-semibold text-slate-900">หน้าที่หลัก & ค่าใช้จ่าย</td>
-                                            <td class="py-2.5 px-3.5 text-slate-700">นายจ้างต้องจัดสภาพการทำงานให้ปลอดภัยและถูกสุขลักษณะ</td>
-                                            <td class="py-2.5 px-3.5 text-slate-700">นายจ้างรับผิดชอบหลัก (ม.6) ออกค่าใช้จ่ายทั้งหมด (ม.9) ห้ามลูกจ้างไม่ใส่ PPE แล้วสั่งหยุดงานได้ (ม.22) คุ้มครองลูกจ้างร้องเรียน (ม.42)</td>
+                                            <td class="py-2.5 px-3.5 font-semibold text-slate-900">หน้าที่ & ความคุ้มครอง</td>
+                                            <td class="py-2.5 px-3.5"><span class="recall-item recall-block text-slate-700" onclick="toggleRecallItem(this)">นายจ้างต้องจัดสภาพการทำงานให้ปลอดภัยและถูกสุขลักษณะ</span></td>
+                                            <td class="py-2.5 px-3.5"><span class="recall-item recall-block text-slate-700" onclick="toggleRecallItem(this)">นายจ้างรับผิดชอบหลัก (ม.6) ออกค่าใช้จ่ายทั้งหมด (ม.9) สั่งหยุดงานได้หากไม่ใส่ PPE (ม.22) คุ้มครองลูกจ้างร้องเรียน (ม.42)</span></td>
                                         </tr>
                                     </tbody>
                                 </table>
                             </div>
 
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm pt-1">
-                                <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200 space-y-1">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm pt-1">
+                                <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200 space-y-1.5">
                                     <div class="font-bold text-amber-950">เจ้าหน้าที่ความปลอดภัยในการทำงาน (จป.)</div>
-                                    <ul class="list-disc pl-5 space-y-1 text-slate-700">
-                                        <li>มี 5 ระดับ: <strong>เทคนิค, เทคนิคขั้นสูง, วิชาชีพ, หัวหน้างาน, บริหาร</strong></li>
-                                        <li>กิจการบัญชี 1 (เสี่ยงสูง): มี <strong>จป. วิชาชีพ</strong> ตั้งแต่ลูกจ้าง <span class="recall-mask" onclick="toggleMask(this)">2 คนขึ้นไป</span></li>
-                                        <li>กิจการบัญชี 2 (โรงงานทั่วไป): มี <strong>จป. วิชาชีพ</strong> ตั้งแต่ลูกจ้าง <span class="recall-mask" onclick="toggleMask(this)">100 คนขึ้นไป</span> (บัญชี 3 ที่ 200 คนขึ้นไป)</li>
+                                    <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                                        <li>มี 5 ระดับ: <span class="recall-item font-semibold" onclick="toggleRecallItem(this)">เทคนิค, เทคนิคขั้นสูง, วิชาชีพ, หัวหน้างาน, บริหาร</span></li>
+                                        <li>กิจการบัญชี 1 (เสี่ยงสูง): มี <strong>จป. วิชาชีพ</strong> ตั้งแต่ลูกจ้าง <span class="recall-item font-bold" onclick="toggleRecallItem(this)">2 คนขึ้นไป</span></li>
+                                        <li>กิจการบัญชี 2 (โรงงานทั่วไป): มี <strong>จป. วิชาชีพ</strong> ตั้งแต่ลูกจ้าง <span class="recall-item font-bold" onclick="toggleRecallItem(this)">100 คนขึ้นไป</span> (บัญชี 3 ที่ 200 คนขึ้นไป)</li>
                                     </ul>
                                 </div>
-                                <div class="p-3.5 rounded-xl bg-sky-50/60 border border-sky-200 space-y-1">
+                                <div class="p-4 rounded-xl bg-sky-50/60 border border-sky-200 space-y-1.5">
                                     <div class="font-bold text-sky-950">คณะกรรมการความปลอดภัยฯ (คปอ.)</div>
-                                    <ul class="list-disc pl-5 space-y-1 text-slate-700">
-                                        <li>จัดตั้งเมื่อมีลูกจ้างตั้งแต่ <span class="recall-mask" onclick="toggleMask(this)">50 คนขึ้นไป</span> ประชุมอย่างน้อยเดือนละ 1 ครั้ง</li>
-                                        <li>ลูกจ้าง 50–99 คน: <strong>5 คน</strong> | 100–499 คน: <strong>7 คน</strong> | 500 คนขึ้นไป: <strong>11 คน</strong></li>
-                                        <li>แจ้งอุบัติเหตุร้ายแรง/เสียชีวิต: แจ้งทันทีและทำหนังสือภายใน <strong>7 วัน</strong> (ม.34)</li>
+                                    <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                                        <li>จัดตั้งเมื่อมีลูกจ้างตั้งแต่ <span class="recall-item font-bold" onclick="toggleRecallItem(this)">50 คนขึ้นไป</span> ประชุมอย่างน้อย <span class="recall-item font-bold" onclick="toggleRecallItem(this)">เดือนละ 1 ครั้ง</span></li>
+                                        <li>จำนวนกรรมการ: <span class="recall-item" onclick="toggleRecallItem(this)">50–99 คน = 5 คน | 100–499 คน = 7 คน | 500 คนขึ้นไป = 11 คน</span></li>
+                                        <li>แจ้งอุบัติเหตุเสียชีวิต: <span class="recall-item" onclick="toggleRecallItem(this)">แจ้งทันทีและทำหนังสือภายใน 7 วัน (ม.34)</span></li>
                                     </ul>
                                 </div>
                             </div>
@@ -475,7 +569,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
                             <div>
                                 <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-800 mb-1">
-                                    หัวข้อที่ 2 • สัดส่วนข้อสอบ 15 ข้อ
+                                    หัวข้อที่ 2 • สัดส่วนข้อสอบกลางภาค 15 ข้อ
                                 </span>
                                 <h3 class="text-lg sm:text-xl font-bold text-slate-900">
                                     อันตรายจากสภาพแวดล้อมในการทำงาน (6 Health Hazards) และโรคจากการทำงาน
@@ -487,7 +581,8 @@
                         </div>
 
                         <p class="text-xs sm:text-sm text-slate-700">
-                            ปัจจัยคุกคามในสถานที่ทำงานแบ่งออกเป็น <strong>6 ด้าน</strong> โดยช่องทางการเข้าสู่ร่างกายที่สำคัญสำหรับสารเคมีและชีวภาพคือ <strong>การหายใจ (Inhalation)</strong> รองลงมาคือ <strong>การสัมผัสผิวหนัง/ดูดซึม (Dermal Absorption)</strong>, <strong>การกลืนกิน (Ingestion)</strong> และ <strong>การฉีดเข้าสู่ร่างกาย (Injection)</strong>
+                            ปัจจัยคุกคามแบ่งเป็น <strong>6 ด้าน</strong> โดยช่องทางเข้าสู่ร่างกายของสารเคมี/ชีวภาพหลักคือ
+                            <span class="recall-item font-semibold" onclick="toggleRecallItem(this)">การหายใจ (Inhalation) รองลงมาคือการสัมผัสผิวหนัง/ดูดซึม (Dermal Absorption), การกลืนกิน (Ingestion) และการฉีดเข้าสู่ร่างกาย (Injection)</span>
                         </p>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
@@ -496,11 +591,11 @@
                                 <div class="font-bold text-amber-900 flex items-center gap-1.5">
                                     <i class="fa-solid fa-volume-high"></i> 1. อันตรายทางกายภาพ (Physical Hazards)
                                 </div>
-                                <ul class="list-disc pl-5 space-y-1 text-slate-700">
-                                    <li><strong>เสียงดัง:</strong> มาตรฐาน TWA 8 ชม. ไม่เกิน <span class="recall-mask" onclick="toggleMask(this)">85 dB(A)</span> (เพดานสูงสุด 115 dB(A)) จัดทำโครงการอนุรักษ์การได้ยินที่ ≥85 dB(A) โรค NIHL จะเริ่มเสื่อมที่ความถี่ <span class="recall-mask" onclick="toggleMask(this)">4,000 Hz (4 kHz Notch)</span></li>
-                                    <li><strong>ความร้อน:</strong> วัดด้วยดัชนี <strong>WBGT</strong> (งานหนัก ≤25.0°C, ปานกลาง ≤28.0°C, เบา ≤30.0°C) ภาวะอันตรายสูงสุดคือ <strong>Heat Stroke</strong> (ตัวร้อนจัด >40°C ผิวแห้งแดง/หยุดขับเหงื่อ สับสน/หมดสติ)</li>
-                                    <li><strong>แสงสว่าง:</strong> หน่วยเป็น <strong>Lux</strong> งานละเอียดสูงมาก 1,000–2,000 Lux ระวัง Direct Glare และ Reflected Glare</li>
-                                    <li><strong>รังสี & ความสั่นสะเทือน & ความกดอากาศ:</strong> แสงเชื่อม UV ทำให้เกิด <strong>Arc Eye / Welder's Flash</strong>; สั่นสะเทือนที่มือทำให้เกิด <strong>Vibration White Finger</strong>; ลดความดันเร็วเกินไปทำให้เกิด <strong>Decompression Sickness</strong></li>
+                                <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                                    <li><strong>เสียงดัง:</strong> TWA 8 ชม. ไม่เกิน <span class="recall-item font-bold" onclick="toggleRecallItem(this)">85 dB(A)</span> (เพดานสูงสุด 115 dB(A)) จัดทำโครงการอนุรักษ์การได้ยินที่ ≥85 dB(A) โรค NIHL เสื่อมที่ความถี่ <span class="recall-item font-bold" onclick="toggleRecallItem(this)">4,000 Hz (4 kHz Notch)</span></li>
+                                    <li><strong>ความร้อน:</strong> ดัชนี <strong>WBGT</strong> <span class="recall-item" onclick="toggleRecallItem(this)">(งานหนัก ≤25.0°C, ปานกลาง ≤28.0°C, เบา ≤30.0°C)</span> อันตรายสูงสุดคือ <span class="recall-item font-bold" onclick="toggleRecallItem(this)">Heat Stroke (ตัวร้อนจัด >40°C ผิวแห้งแดง สับสน/ชัก/หมดสติ)</span></li>
+                                    <li><strong>แสงสว่าง:</strong> หน่วย <strong>Lux</strong> <span class="recall-item" onclick="toggleRecallItem(this)">(งานละเอียดสูงมาก 1,000–2,000 Lux; ระวัง Direct Glare และ Reflected Glare)</span></li>
+                                    <li><strong>รังสี สั่นสะเทือน และความกดอากาศ:</strong> <span class="recall-item" onclick="toggleRecallItem(this)">รังสี UV/IR ไม่ก่อไอออน (UV เชื่อมทำให้เกิด Arc Eye/Welder's Flash ต่างจาก X-ray/Gamma ที่ก่อไอออน); สั่นสะเทือนมือทำให้เกิด Vibration White Finger; ลดความดันเร็วทำให้เกิด Decompression Sickness</span></li>
                                 </ul>
                             </div>
 
@@ -509,11 +604,11 @@
                                 <div class="font-bold text-rose-900 flex items-center gap-1.5">
                                     <i class="fa-solid fa-flask-vial"></i> 2. อันตรายทางเคมี (Chemical Hazards)
                                 </div>
-                                <ul class="list-disc pl-5 space-y-1 text-slate-700">
-                                    <li><strong>ฝุ่นก่อพังผืดในปอด (Fibrogenic Dust):</strong> ฝุ่นซิลิกา (<strong>Silicosis</strong>), แร่ใยหิน (<strong>Asbestosis / มะเร็งเยื่อหุ้มปอด</strong>), ฝุ่นฝ้าย (<strong>Byssinosis</strong>)</li>
-                                    <li><strong>โลหะหนักและตัวทำละลาย:</strong> <strong>ตะกั่ว (Lead)</strong> ตรวจเลือด (BLL) กดการสร้างเม็ดเลือด/ระบบประสาท; <strong>ปรอท (Mercury)</strong>; <strong>เบนซีน (Benzene)</strong> กดไขกระดูก ก่อ <strong>Leukemia</strong></li>
-                                    <li><strong>ก๊าซพิษสำคัญ:</strong> <strong>CO</strong> จับฮีโมโกลบินแทน O₂ (200–250 เท่า) ทำให้ขาดออกซิเจน; <strong>H₂S</strong> กลิ่นไข่เน่า แต่ความเข้มข้นสูงทำให้ประสาทรับกลิ่นเป็นอัมพาตทันที</li>
-                                    <li><strong>ค่ามาตรฐาน & เอกสาร:</strong> <strong>TLV-TWA</strong> (เฉลี่ย 8 ชม./วัน, 40 ชม./สัปดาห์), <strong>TLV-STEL</strong> (15 นาที), <strong>TLV-C</strong> (ห้ามเกิน), <strong>SDS</strong> มี <strong>16 หัวข้อ</strong> ตามระบบ GHS</li>
+                                <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                                    <li><strong>รูปแบบและฝุ่นก่อพังผืด:</strong> <span class="recall-item" onclick="toggleRecallItem(this)">Dust, Fume, Mist, Gas, Vapor — ฝุ่นซิลิกา (Silicosis), แร่ใยหิน (Asbestosis / มะเร็งเยื่อหุ้มปอด), ฝุ่นฝ้าย (Byssinosis)</span></li>
+                                    <li><strong>โลหะหนักและตัวทำละลาย:</strong> <span class="recall-item" onclick="toggleRecallItem(this)">ตะกั่ว (ตรวจ BLL กดเม็ดเลือด/ประสาท), ปรอท, เบนซีน (กดไขกระดูก ก่อ Leukemia)</span></li>
+                                    <li><strong>ก๊าซพิษสำคัญ:</strong> <span class="recall-item" onclick="toggleRecallItem(this)">CO จับฮีโมโกลบินแทน O₂ (200–250 เท่า); H₂S กลิ่นไข่เน่า แต่ความเข้มข้นสูงทำให้ประสาทรับกลิ่นเป็นอัมพาตทันที</span></li>
+                                    <li><strong>ค่ามาตรฐาน & เอกสาร:</strong> <span class="recall-item" onclick="toggleRecallItem(this)">TLV-TWA (8 ชม./40 ชม.), TLV-STEL (15 นาที), TLV-C (ห้ามเกิน), SDS มี 16 หัวข้อตาม GHS</span></li>
                                 </ul>
                             </div>
 
@@ -522,27 +617,27 @@
                                 <div class="font-bold text-emerald-900 flex items-center gap-1.5">
                                     <i class="fa-solid fa-virus"></i> 3. อันตรายทางชีวภาพ (Biological Hazards)
                                 </div>
-                                <p class="text-slate-700">
-                                    เชื้อโรคและสารชีวภาพในโรงพยาบาล ห้องแล็บ เกษตรกรรม และระบบบำบัดน้ำเสีย เช่น <strong>วัณโรค (TB)</strong>, <strong>ไวรัสตับอักเสบบี/ซี</strong>, <strong>HIV</strong>, <strong>แอนแทรกซ์ (Anthrax)</strong>, <strong>เลปโตสไปโรซิส (Leptospirosis / ไข้ฉี่หนู)</strong> และ <strong>ลิจิโอเนลลา (Legionella)</strong> ในระบบน้ำหล่อเย็น/แอร์
+                                <p class="recall-item recall-block text-slate-700" onclick="toggleRecallItem(this)">
+                                    เชื้อโรคและสารชีวภาพในสถานพยาบาล ห้องแล็บ เกษตรกรรม และระบบน้ำเสีย เช่น วัณโรค (TB), ไวรัสตับอักเสบบี/ซี (HBV/HCV), HIV, แอนแทรกซ์ (Anthrax), เลปโตสไปโรซิส (ไข้ฉี่หนู) และเชื้อรา/ลิจิโอเนลลา (Legionnaires' disease)
                                 </p>
                             </div>
 
-                            <!-- 4. การยศาสตร์ (Ergonomics) -->
+                            <!-- 4. การยศาสตร์ -->
                             <div class="p-4 rounded-xl bg-sky-50/40 border border-sky-200/80 space-y-1.5">
                                 <div class="font-bold text-sky-900 flex items-center gap-1.5">
                                     <i class="fa-solid fa-person-walking-luggage"></i> 4. อันตรายทางการยศาสตร์ (Ergonomic Hazards)
                                 </div>
-                                <p class="text-slate-700">
-                                    เกิดจากท่าทางทำงานไม่เหมาะสม ใช้แรงมาก เคลื่อนไหวซ้ำๆ หรืออยู่ในท่าเดิมนานๆ ก่อให้เกิด <strong>WMSDs</strong> เช่น ปวดหลังส่วนล่าง (Low Back Pain) จากการก้มยกของผิดท่า และ <strong>Carpal Tunnel Syndrome (CTS)</strong> จากการกดทับเส้นประสาทข้อมือ วิธีแก้ไขคือย่อเข่า หลังตรง ชิดลำตัว
+                                <p class="recall-item recall-block text-slate-700" onclick="toggleRecallItem(this)">
+                                    ท่าทางไม่เหมาะสม ใช้แรงมาก เคลื่อนไหวซ้ำๆ หรืออยู่ท่าเดิมนาน ก่อให้เกิด WMSDs เช่น ปวดหลังส่วนล่าง (Low Back Pain) จากการก้มยกของ และ Carpal Tunnel Syndrome (CTS) จากการกดทับเส้นประสาทข้อมือ — ท่ายกของที่ถูกคือย่อเข่า หลังตรง ของชิดลำตัว
                                 </p>
                             </div>
 
-                            <!-- 5. ความปลอดภัย (Safety) -->
+                            <!-- 5. ความปลอดภัย -->
                             <div class="p-4 rounded-xl bg-indigo-50/40 border border-indigo-200/80 space-y-1.5">
                                 <div class="font-bold text-indigo-900 flex items-center gap-1.5">
                                     <i class="fa-solid fa-bolt-lightning"></i> 5. อันตรายด้านความปลอดภัย (Safety Hazards)
                                 </div>
-                                <p class="text-slate-700">
+                                <p class="recall-item recall-block text-slate-700" onclick="toggleRecallItem(this)">
                                     อันตรายเฉียบพลันจากเครื่องจักร (จุดหนีบ ตัดเฉือน เจาะ ดัด) ไฟฟ้าดูด/ลัดวงจร การตกจากที่สูง การลื่นหกล้ม ของตกใส่ อัคคีภัย และการระเบิด
                                 </p>
                             </div>
@@ -552,8 +647,8 @@
                                 <div class="font-bold text-purple-900 flex items-center gap-1.5">
                                     <i class="fa-solid fa-brain"></i> 6. อันตรายด้านจิตสังคม (Psychosocial Hazards)
                                 </div>
-                                <p class="text-slate-700">
-                                    ความเครียดจากการทำงาน (Work Stress) ภาวะหมดไฟ (Burnout) การทำงานเป็นกะ (Shift Work) ความกดดันด้านเวลา/เป้าหมาย หรือความขัดแย้งในองค์กร ซึ่งส่งผลทั้งต่อสุขภาพกายและใจ
+                                <p class="recall-item recall-block text-slate-700" onclick="toggleRecallItem(this)">
+                                    ความเครียดจากการทำงาน (Work Stress) ภาวะหมดไฟ (Burnout) การทำงานเป็นกะ (Shift Work) ความกดดันด้านเวลา/เป้าหมาย หรือความขัดแย้งในองค์กร
                                 </p>
                             </div>
                         </div>
@@ -564,7 +659,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
                             <div>
                                 <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-100 text-indigo-800 mb-1">
-                                    หัวข้อที่ 3 • สัดส่วนข้อสอบ 15 ข้อ
+                                    หัวข้อที่ 3 • สัดส่วนข้อสอบกลางภาค 15 ข้อ
                                 </span>
                                 <h3 class="text-lg sm:text-xl font-bold text-slate-900">
                                     การจัดการควบคุมความสูญเสีย (Loss Control) และทฤษฎีการเกิดอุบัติเหตุ
@@ -575,28 +670,28 @@
                             </button>
                         </div>
 
-                        <!-- 3.1 คำศัพท์สำคัญและปิรามิดความปลอดภัย -->
+                        <!-- 3.1 คำศัพท์สำคัญ ปิรามิด และภูเขาน้ำแข็ง -->
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
                             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
                                 <div class="font-bold text-slate-900">Incident vs Accident vs Near Miss</div>
-                                <ul class="list-disc pl-5 space-y-1 text-slate-700">
-                                    <li><strong>Incident (เหตุการณ์ไม่พึงประสงค์):</strong> เหตุการณ์ที่เกิดขึ้นโดยไม่ได้คาดหมายหรือไม่ได้ตั้งใจ ก่อให้เกิดหรือมีศักยภาพก่อให้เกิดความสูญเสีย (ครอบคลุมทั้ง Accident และ Near Miss)</li>
-                                    <li><strong>Accident (อุบัติเหตุ):</strong> เหตุการณ์ที่ไม่คาดคิดซึ่งส่งผลให้เกิดการบาดเจ็บ โรค ความเสียหายต่อทรัพย์สิน หรือสิ่งแวดล้อม</li>
-                                    <li><strong>Near Miss (เกือบเกิดอุบัติเหตุ):</strong> เหตุการณ์ที่ไม่เกิดการบาดเจ็บหรือความเสียหาย แต่มีโอกาสสูงที่จะเกิดได้หากเงื่อนไขต่างออกไปเพียงเล็กน้อย เป็นสัญญาณเตือนล่วงหน้าสำคัญ</li>
+                                <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                                    <li><strong>Incident:</strong> <span class="recall-item" onclick="toggleRecallItem(this)">เหตุการณ์ไม่พึงประสงค์ที่ไม่คาดหมาย ก่อให้เกิดหรือมีศักยภาพก่อให้เกิดความสูญเสีย (รวมทั้ง Accident และ Near Miss)</span></li>
+                                    <li><strong>Accident:</strong> <span class="recall-item" onclick="toggleRecallItem(this)">เหตุการณ์ที่ไม่คาดคิดซึ่งส่งผลให้เกิดการบาดเจ็บ โรค ความเสียหายต่อทรัพย์สิน หรือสิ่งแวดล้อม</span></li>
+                                    <li><strong>Near Miss:</strong> <span class="recall-item" onclick="toggleRecallItem(this)">เหตุการณ์ที่ยังไม่เกิดการบาดเจ็บหรือความเสียหาย แต่มีโอกาสสูงที่จะเกิดได้ — เป็นสัญญาณเตือนล่วงหน้าสำคัญ</span></li>
                                 </ul>
                             </div>
 
                             <div class="p-4 rounded-xl bg-indigo-50/50 border border-indigo-200 space-y-1.5">
-                                <div class="font-bold text-indigo-950">อัตราส่วนปิรามิดอุบัติเหตุ (Safety Pyramid)</div>
-                                <ul class="list-disc pl-5 space-y-1 text-slate-700">
-                                    <li><strong>Heinrich (1931):</strong> อัตราส่วน <span class="recall-mask" onclick="toggleMask(this)">300 : 29 : 1</span> (บาดเจ็บเล็กน้อย/ไม่หยุดงาน 300 : บาดเจ็บหยุดงาน 29 : บาดเจ็บรุนแรง/เสียชีวิต 1)</li>
-                                    <li><strong>Frank E. Bird Jr. (1969):</strong> อัตราส่วน <span class="recall-mask" onclick="toggleMask(this)">600 : 30 : 10 : 1</span> (Near Miss 600 : ทรัพย์สินเสียหาย 30 : บาดเจ็บเล็กน้อย 10 : บาดเจ็บสาหัส/เสียชีวิต 1)</li>
-                                    <li><strong>ภูเขาน้ำแข็งต้นทุนอุบัติเหตุ:</strong> ต้นทุนทางตรง (ค่ารักษาพยาบาล เงินทดแทน) อยู่บนยอด ส่วนต้นทุนทางอ้อม/แฝง (หยุดผลิต ซ่อมเครื่องจักร ฝึกคนใหม่ เวลาเสียไป) สูงกว่าหลายเท่า</li>
+                                <div class="font-bold text-indigo-950">อัตราส่วนอุบัติเหตุ & ทฤษฎีภูเขาน้ำแข็งต้นทุน</div>
+                                <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                                    <li><strong>Heinrich (1931):</strong> อัตราส่วน <span class="recall-item font-bold" onclick="toggleRecallItem(this)">300 : 29 : 1</span> (บาดเจ็บเล็กน้อย 300 : บาดเจ็บหยุดงาน 29 : บาดเจ็บรุนแรง/เสียชีวิต 1)</li>
+                                    <li><strong>Frank E. Bird Jr. (1969):</strong> อัตราส่วน <span class="recall-item font-bold" onclick="toggleRecallItem(this)">600 : 30 : 10 : 1</span> (Near Miss 600 : ทรัพย์สินเสียหาย 30 : บาดเจ็บเล็กน้อย 10 : บาดเจ็บสาหัส/เสียชีวิต 1)</li>
+                                    <li><strong>ภูเขาน้ำแข็งต้นทุน:</strong> <span class="recall-item" onclick="toggleRecallItem(this)">ต้นทุนทางตรง (ค่ารักษาพยาบาล เงินทดแทน) อยู่บนยอด ส่วนต้นทุนทางอ้อม/แฝง (หยุดผลิต ซ่อมเครื่องจักร ฝึกคนใหม่ เวลาเสียไป) สูงกว่าหลายเท่า</span></li>
                                 </ul>
                             </div>
                         </div>
 
-                        <!-- 3.2 ทฤษฎีการเกิดอุบัติเหตุ 4 ทฤษฎี -->
+                        <!-- 3.2 ทฤษฎีการเกิดอุบัติเหตุ 4 แบบจำลอง -->
                         <div class="space-y-2.5">
                             <h4 class="font-bold text-base text-indigo-900 flex items-center gap-2">
                                 <i class="fa-solid fa-diagram-project"></i> ทฤษฎีการเกิดอุบัติเหตุทั้ง 4 แบบจำลอง
@@ -604,26 +699,26 @@
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
                                 <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-1">
                                     <div class="font-bold text-slate-900">1. ทฤษฎีโดมิโนของ Heinrich (Domino Theory)</div>
-                                    <p class="text-slate-700">
-                                        โดมิโน 5 ตัว: <em>(1) พื้นฐานสังคม/สิ่งแวดล้อม → (2) ความบกพร่องของบุคคล → (3) การกระทำ/สภาพที่ไม่ปลอดภัย (Unsafe Act <strong>88%</strong>, Unsafe Condition <strong>10%</strong>, เหตุสุดวิสัย <strong>2%</strong>) → (4) อุบัติเหตุ → (5) การบาดเจ็บ</em> การดึงตัวที่ 3 ออกจะหยุดลูกโซ่ได้ผลดีที่สุด
+                                    <p class="recall-item recall-block text-slate-700" onclick="toggleRecallItem(this)">
+                                        โดมิโน 5 ตัว: (1) พื้นฐานสังคม/สิ่งแวดล้อม → (2) ความบกพร่องของบุคคล → (3) การกระทำ/สภาพที่ไม่ปลอดภัย (Unsafe Act 88%, Unsafe Condition 10%, เหตุสุดวิสัย 2%) → (4) อุบัติเหตุ → (5) การบาดเจ็บ — ดึงตัวที่ 3 ออกได้ผลดีที่สุด
                                     </p>
                                 </div>
                                 <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-1">
                                     <div class="font-bold text-slate-900">2. ทฤษฎีพหุสาเหตุ (Multiple Causation Theory)</div>
-                                    <p class="text-slate-700">
-                                        อุบัติเหตุ 1 ครั้งไม่ได้เกิดจากสาเหตุเดียวหรือตัวโดมิโนเรียงแถวเส้นตรง แต่เกิดจากหลายสาเหตุที่เกี่ยวข้องสัมพันธ์กัน (เช่น คน เครื่องมือ สภาพแวดล้อม และระบบบริหารจัดการ) จึงต้องวิเคราะห์หาสาเหตุร่วมทั้งหมด
+                                    <p class="recall-item recall-block text-slate-700" onclick="toggleRecallItem(this)">
+                                        อุบัติเหตุไม่ได้เกิดจากสาเหตุเดียวหรือเส้นตรงเรียงตัวเดียว แต่เกิดจากหลายสาเหตุสัมพันธ์กัน (คน เครื่องมือ สภาพแวดล้อม ระบบบริหาร) จึงต้องวิเคราะห์หาสาเหตุร่วมทั้งหมด
                                     </p>
                                 </div>
                                 <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-1">
                                     <div class="font-bold text-slate-900">3. แบบจำลองสาเหตุการสูญเสีย (Loss Causation Model - ILCI)</div>
-                                    <p class="text-slate-700">
-                                        5 ขั้นตอน: <em>(1) ขาดการควบคุมของฝ่ายบริหาร (Lack of Control) → (2) สาเหตุพื้นฐาน (Basic/Root Causes: ปัจจัยส่วนบุคคลและปัจจัยด้านงาน) → (3) สาเหตุโดยตรง (Immediate Causes: UA/UC) → (4) เหตุการณ์/สัมผัสพลังงาน (Incident) → (5) ความสูญเสีย (Loss)</em>
+                                    <p class="recall-item recall-block text-slate-700" onclick="toggleRecallItem(this)">
+                                        5 ขั้นตอน: (1) ขาดการควบคุมของฝ่ายบริหาร (Lack of Control) → (2) สาเหตุพื้นฐาน (Basic/Root Causes: ปัจจัยส่วนบุคคลและปัจจัยด้านงาน) → (3) สาเหตุโดยตรง (Immediate Causes: UA/UC) → (4) เหตุการณ์ (Incident) → (5) ความสูญเสีย (Loss)
                                     </p>
                                 </div>
                                 <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-1">
                                     <div class="font-bold text-slate-900">4. ทฤษฎีเนยแข็งสวิส (Swiss Cheese Model)</div>
-                                    <p class="text-slate-700">
-                                        ระบบป้องกันมีหลายชั้นเปรียบเสมือนแผ่นชีสที่มีรูโหว่เกิดจาก <strong>Latent Conditions</strong> (เงื่อนไขแฝงในระบบ/การตัดสินใจ) และ <strong>Active Failures</strong> (ความผิดพลาดหน้างาน) เมื่อรูโหว่เรียงตรงกันจึงเกิดอุบัติเหตุ
+                                    <p class="recall-item recall-block text-slate-700" onclick="toggleRecallItem(this)">
+                                        แนวคิด Defense in Depth ที่มีหลายชั้นป้องกันเปรียบเหมือนแผ่นชีสที่มีรูโหว่จาก Latent Conditions (เงื่อนไขแฝงในระบบ) และ Active Failures (ความผิดพลาดหน้างาน) เมื่อรูโหว่เรียงตรงกันจึงเกิดอุบัติเหตุ
                                     </p>
                                 </div>
                             </div>
@@ -631,11 +726,11 @@
 
                         <!-- 3.3 ผู้บริหารมืออาชีพ & TSM vs MSM -->
                         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-2">
-                            <div class="font-bold text-slate-900">ผู้บริหารมืออาชีพ & การจัดการความปลอดภัยแบบดั้งเดิม (TSM) เทียบกับสมัยใหม่ (MSM)</div>
-                            <ul class="list-disc pl-5 space-y-1 text-slate-700">
-                                <li><strong>ผู้บริหารมืออาชีพ:</strong> มองความปลอดภัยเป็นส่วนหนึ่งของประสิทธิภาพและคุณภาพงาน (ไม่ใช่ภาระแยกส่วน) กำหนดนโยบาย จัดสรรทรัพยากร ติดตามผล และสร้างวัฒนธรรมเชิงรุก</li>
-                                <li><strong>TSM (Traditional Safety Management):</strong> เน้นแก้ปัญหาหลังเกิดเหตุ (Reactive) มุ่งจับผิด/ลงโทษคนงาน มองเฉพาะการบาดเจ็บทางกายและต้นทุนทางตรง</li>
-                                <li><strong>MSM (Modern Safety Management):</strong> เน้นเชิงรุกและป้องกันล่วงหน้า (Proactive) ครอบคลุมคน ทรัพย์สิน สิ่งแวดล้อม และระบบบริหารจัดการ (เช่น PDCA, ISO 45001, Risk Management, Leading & Lagging Indicators)</li>
+                            <div class="font-bold text-slate-900">คุณสมบัติผู้บริหารมืออาชีพ & TSM เทียบกับ MSM</div>
+                            <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                                <li><strong>ผู้บริหารมืออาชีพ:</strong> <span class="recall-item" onclick="toggleRecallItem(this)">บูรณาการความปลอดภัยเป็นส่วนหนึ่งของประสิทธิภาพและคุณภาพงาน กำหนดนโยบาย จัดสรรทรัพยากร ติดตามผล และเป็นแบบอย่างเชิงรุก</span></li>
+                                <li><strong>TSM (Traditional Safety Management):</strong> <span class="recall-item" onclick="toggleRecallItem(this)">เน้นแก้ปัญหาหลังเกิดเหตุ (Reactive) มุ่งจับผิด/ลงโทษ มองเฉพาะการบาดเจ็บทางกายและต้นทุนทางตรง</span></li>
+                                <li><strong>MSM (Modern Safety Management):</strong> <span class="recall-item" onclick="toggleRecallItem(this)">เน้นเชิงรุกและป้องกันล่วงหน้า (Proactive) ครอบคลุมคน ทรัพย์สิน สิ่งแวดล้อม และระบบบริหารจัดการ (PDCA, ISO 45001, Risk Management, Leading & Lagging Indicators)</span></li>
                             </ul>
                         </div>
                     </article>
@@ -645,7 +740,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
                             <div>
                                 <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 mb-1">
-                                    หัวข้อที่ 4 • สัดส่วนข้อสอบมากที่สุด 20 ข้อ
+                                    หัวข้อที่ 4 • สัดส่วนข้อสอบกลางภาคมากที่สุด 20 ข้อ
                                 </span>
                                 <h3 class="text-lg sm:text-xl font-bold text-slate-900">
                                     ลำดับขั้นการควบคุมอันตราย อุปกรณ์คุ้มครองความปลอดภัยส่วนบุคคล (PPE) และหลัก 3E
@@ -665,48 +760,48 @@
                                 <div class="p-3 rounded-xl bg-emerald-600 text-white shadow-2xs">
                                     <div class="font-bold text-emerald-100">1. สูงสุด</div>
                                     <div class="font-bold text-sm mt-0.5">Elimination</div>
-                                    <p class="text-emerald-50 mt-1 leading-snug">ขจัดอันตรายให้หมดไป เช่น เลิกใช้สารพิษหรือตัดจุดเสี่ยงทิ้ง</p>
+                                    <p class="recall-item recall-block text-emerald-50 mt-1 leading-snug" onclick="toggleRecallItem(this)">ขจัดอันตรายให้หมดไป เช่น เลิกใช้สารพิษหรือตัดจุดเสี่ยงทิ้ง</p>
                                 </div>
                                 <div class="p-3 rounded-xl bg-teal-600 text-white shadow-2xs">
                                     <div class="font-bold text-teal-100">2. รองลงมา</div>
                                     <div class="font-bold text-sm mt-0.5">Substitution</div>
-                                    <p class="text-teal-50 mt-1 leading-snug">ทดแทนด้วยสิ่งที่ปลอดภัยกว่า เช่น สีสูตรน้ำแทนตัวทำละลายพิษ</p>
+                                    <p class="recall-item recall-block text-teal-50 mt-1 leading-snug" onclick="toggleRecallItem(this)">ทดแทนด้วยสิ่งที่ปลอดภัยกว่า เช่น สีสูตรน้ำแทนตัวทำละลายพิษ</p>
                                 </div>
                                 <div class="p-3 rounded-xl bg-ocean-600 text-white shadow-2xs">
                                     <div class="font-bold text-sky-100">3. วิศวกรรม</div>
                                     <div class="font-bold text-sm mt-0.5">Engineering</div>
-                                    <p class="text-sky-50 mt-1 leading-snug">การ์ดเครื่องจักร ม่านแสง LOTO ระบบระบายอากาศ LEV สายดิน/RCD</p>
+                                    <p class="recall-item recall-block text-sky-50 mt-1 leading-snug" onclick="toggleRecallItem(this)">การ์ดเครื่องจักร ม่านแสง LOTO ระบบระบายอากาศ LEV สายดิน/RCD</p>
                                 </div>
                                 <div class="p-3 rounded-xl bg-indigo-600 text-white shadow-2xs">
                                     <div class="font-bold text-indigo-100">4. บริหารจัดการ</div>
                                     <div class="font-bold text-sm mt-0.5">Administrative</div>
-                                    <p class="text-indigo-50 mt-1 leading-snug">JSA, SSOP, Work Permit, ป้ายเตือน, อบรม, ลดเวลาสัมผัส</p>
+                                    <p class="recall-item recall-block text-indigo-50 mt-1 leading-snug" onclick="toggleRecallItem(this)">JSA, SSOP, Work Permit, ป้ายเตือน, อบรม, ลดเวลาสัมผัส</p>
                                 </div>
                                 <div class="p-3 rounded-xl bg-amber-600 text-white shadow-2xs">
                                     <div class="font-bold text-amber-100">5. ด่านสุดท้าย</div>
                                     <div class="font-bold text-sm mt-0.5">PPE</div>
-                                    <p class="text-amber-50 mt-1 leading-snug">หมวก แว่น Ear Plug/Muff หน้ากาก Full Body Harness รองเท้า</p>
+                                    <p class="recall-item recall-block text-amber-50 mt-1 leading-snug" onclick="toggleRecallItem(this)">หมวก แว่น Ear Plug/Muff หน้ากาก Full Body Harness รองเท้า</p>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- 4.2 PPE ข้อจำกัด การคัดเลือก และการจูงใจ -->
+                        <!-- 4.2 PPE ข้อจำกัด การคัดเลือก การจูงใจ และ 3E/4E/5E -->
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
                             <div class="p-4 rounded-xl bg-amber-50/50 border border-amber-200 space-y-1.5">
                                 <div class="font-bold text-amber-950">ข้อจำกัดและการคัดเลือก PPE อย่างถูกต้อง</div>
-                                <ul class="list-disc pl-5 space-y-1 text-slate-700">
-                                    <li><strong>ข้อจำกัดของ PPE:</strong> ไม่ได้กำจัดแหล่งอันตราย หากสวมผิดขนาด/ชำรุด/ถอดออกจะไม่ได้รับการป้องกัน อาจอึดอัด ร้อน หรือจำกัดการมองเห็น/การได้ยิน</li>
-                                    <li><strong>การคัดเลือก:</strong> ต้องตรงกับชนิดอันตราย (เช่น เคมีต้องดู Chemical Compatibility & Breakthrough Time; ทำงานบนที่สูง ≥2 ม. ใช้ Full Body Harness + Shock Absorber + จุดยึด ≥5,000 lb; ขาดออกซิเจน/IDLH ห้ามใช้หน้ากากกรองอากาศ ต้องใช้ SCBA/Airline)</li>
-                                    <li><strong>การลดทอนเสียง NRR:</strong> สูตร OSHA ประมาณการลดเสียงจริง ≈ <span class="recall-mask" onclick="toggleMask(this)">(NRR - 7) / 2</span> และใส่คู่กัน (Dual Protection) บวกเพิ่มจากค่าที่สูงกว่าอีกประมาณ <strong>5 dB</strong></li>
+                                <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                                    <li><strong>ข้อจำกัดของ PPE:</strong> <span class="recall-item" onclick="toggleRecallItem(this)">ไม่ได้กำจัดแหล่งอันตราย หากสวมผิดขนาด/ชำรุด/ถอดออกจะไม่ได้รับการป้องกัน อาจอึดอัด ร้อน หรือจำกัดการมองเห็น/การสื่อสาร</span></li>
+                                    <li><strong>การคัดเลือก:</strong> <span class="recall-item" onclick="toggleRecallItem(this)">ต้องตรงกับชนิดอันตราย — เคมีดู Chemical Compatibility & Breakthrough Time; ที่สูง ≥2 ม. ใช้ Full Body Harness + Shock Absorber + จุดยึด ≥5,000 lb; ขาด O₂/IDLH ใช้ SCBA/Airline เท่านั้น</span></li>
+                                    <li><strong>การลดทอนเสียง NRR:</strong> <span class="recall-item font-bold" onclick="toggleRecallItem(this)">สูตร OSHA ≈ (NRR - 7) / 2 และ Dual Protection บวกเพิ่มจากค่าที่สูงกว่าประมาณ 5 dB</span></li>
                                 </ul>
                             </div>
 
                             <div class="p-4 rounded-xl bg-emerald-50/50 border border-emerald-200 space-y-1.5">
-                                <div class="font-bold text-emerald-950">กลยุทธ์จูงใจให้สวม PPE & หลัก 3E (4E/5E)</div>
-                                <ul class="list-disc pl-5 space-y-1 text-slate-700">
-                                    <li><strong>การจูงใจให้สวม PPE:</strong> ให้พนักงานมีส่วนร่วมเลือกอุปกรณ์ที่สวมสบายและเหมาะกับสรีระ จัดอบรมให้เห็นความเสี่ยงจริง เป็นแบบอย่างที่ดี และชมเชย/ให้กำลังใจ</li>
-                                    <li><strong>หลัก 3E ของความปลอดภัย:</strong> <strong>Engineering</strong> (ปรับปรุงทางวิศวกรรม), <strong>Education</strong> (ให้ความรู้และฝึกอบรม), <strong>Enforcement</strong> (บังคับใช้กฎระเบียบและวินัย)</li>
-                                    <li><strong>ต่อยอด 4E / 5E:</strong> เพิ่ม <strong>Encouragement / Enthusiasm</strong> (สร้างแรงจูงใจ/การมีส่วนร่วม) และ <strong>Example / Evaluation</strong> (การเป็นแบบอย่าง/การประเมินผล)</li>
+                                <div class="font-bold text-emerald-950">กลยุทธ์จูงใจให้สวม PPE & หลัก 3E / 4E / 5E</div>
+                                <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                                    <li><strong>กลยุทธ์จูงใจให้สวม PPE:</strong> <span class="recall-item" onclick="toggleRecallItem(this)">ให้คนงานมีส่วนร่วมเลือกอุปกรณ์ที่สวมสบายเหมาะกับสรีระ ฝึกอบรมให้เห็นความเสี่ยงจริง เป็นแบบอย่างที่ดี และชมเชย/สร้างแรงจูงใจเชิงบวก</span></li>
+                                    <li><strong>หลัก 3E:</strong> <span class="recall-item font-bold" onclick="toggleRecallItem(this)">Engineering (วิศวกรรม), Education (การศึกษาฝึกอบรม), Enforcement (การบังคับใช้กฎระเบียบ)</span></li>
+                                    <li><strong>ต่อยอด 4E / 5E:</strong> <span class="recall-item" onclick="toggleRecallItem(this)">เพิ่ม Encouragement / Enthusiasm (สร้างแรงจูงใจ/การมีส่วนร่วม) และ Example / Evaluation (การเป็นแบบอย่าง/การประเมินผล)</span></li>
                                 </ul>
                             </div>
                         </div>
@@ -717,7 +812,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
                             <div>
                                 <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-rose-100 text-rose-800 mb-1">
-                                    หัวข้อที่ 5 • สัดส่วนข้อสอบ 15 ข้อ
+                                    หัวข้อที่ 5 • สัดส่วนข้อสอบกลางภาค 15 ข้อ
                                 </span>
                                 <h3 class="text-lg sm:text-xl font-bold text-slate-900">
                                     การตรวจความปลอดภัย การสอบสวนอุบัติเหตุ และสถิติอุบัติเหตุ (IFR / ISR / FSI)
@@ -732,20 +827,19 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
                             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
                                 <div class="font-bold text-slate-900">การตรวจความปลอดภัย (Safety Inspection)</div>
-                                <ul class="list-disc pl-5 space-y-1 text-slate-700">
-                                    <li><strong>วัตถุประสงค์ & หลักการ:</strong> ค้นหาสภาพการณ์และการกระทำที่ไม่ปลอดภัยเชิงรุก ตรวจตามรายการ/มาตรฐาน เตรียมการล่วงหน้าแต่ตรวจจริงให้ครอบคลุมและติดตามแก้ไขจนเสร็จ</li>
-                                    <li><strong>4 ประเภท:</strong> (1) ตรวจต่อเนื่อง/ประจำวัน (Continuous/Routine), (2) ตรวจเป็นระยะ (Periodic), (3) ตรวจเป็นกรณีพิเศษ/เฉพาะจุด (Special), (4) ตรวจก่อนเริ่มงาน/หลังซ่อมบำรุง</li>
-                                    <li><strong>4 ขั้นตอน:</strong> (1) วางแผนและเตรียมการ → (2) ดำเนินการตรวจและจดบันทึก → (3) วิเคราะห์และจัดลำดับความรุนแรง (Class A/B/C) → (4) เสนอแนะแก้ไขและติดตามผล</li>
-                                    <li><strong>ต่างจาก Safety Audit:</strong> Inspection เน้นหน้างาน/สภาพกายภาพและพฤติกรรม ส่วน Audit เน้นตรวจประเมินทั้งระบบบริหารจัดการ นโยบาย และเอกสารอย่างเป็นระบบ</li>
+                                <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                                    <li><strong>ความหมาย วัตถุประสงค์ และหลักการ:</strong> <span class="recall-item" onclick="toggleRecallItem(this)">ตรวจค้นหาสภาพการณ์และการกระทำที่ไม่ปลอดภัยเชิงรุก ตรวจตามรายการ/มาตรฐาน ครอบคลุมทั้งสภาพและพฤติกรรม บันทึก และติดตามแก้ไขจนเสร็จ</span></li>
+                                    <li><strong>ประเภทและ 4 ขั้นตอน:</strong> <span class="recall-item" onclick="toggleRecallItem(this)">ประเภท: ต่อเนื่อง/ประจำวัน, เป็นระยะตามแผน, ไม่แจ้งล่วงหน้า/เฉพาะจุด, เฉพาะกรณีพิเศษ — ขั้นตอน: (1) วางแผนเตรียมการ → (2) ตรวจและบันทึก → (3) วิเคราะห์จัดลำดับ Class A/B/C → (4) แก้ไขและติดตามผล</span></li>
+                                    <li><strong>Inspection vs Audit:</strong> <span class="recall-item" onclick="toggleRecallItem(this)">Inspection เน้นตรวจหน้างาน/สภาพกายภาพและพฤติกรรม ส่วน Audit เน้นตรวจประเมินระบบบริหารจัดการ นโยบาย เอกสาร และความสอดคล้องกับมาตรฐาน</span></li>
                                 </ul>
                             </div>
 
                             <div class="p-4 rounded-xl bg-rose-50/40 border border-rose-200 space-y-1.5">
                                 <div class="font-bold text-rose-950">การสอบสวนอุบัติเหตุ (Accident Investigation)</div>
-                                <ul class="list-disc pl-5 space-y-1 text-slate-700">
-                                    <li><strong>หลักสำคัญ:</strong> เน้น <strong>Fact-finding (ค้นหาข้อเท็จจริงและสาเหตุเชิงระบบ)</strong> ไม่ใช่ Fault-finding (หาแพะ/ลงโทษ) และทำ <strong>ASAP (โดยเร็วที่สุด)</strong> หลังช่วยคนและรักษาที่เกิดเหตุ</li>
-                                    <li><strong>สิ่งที่ต้องสอบสวน:</strong> อุบัติเหตุบาดเจ็บหยุดงาน/สาหัส/เสียชีวิต ทรัพย์สินเสียหายมาก รวมถึง <strong>Near Miss ที่มีศักยภาพรุนแรง (HiPo)</strong></li>
-                                    <li><strong>ผู้สอบสวน & เทคนิค:</strong> หัวหน้างาน จป. ผู้เชี่ยวชาญ และผู้บริหารที่เกี่ยวข้อง ใช้หลัก <strong>4P</strong> (People, Position, Parts, Paper), <strong>5W1H</strong>, <strong>5 Whys</strong>, <strong>Fishbone (4M)</strong> และ <strong>FTA</strong></li>
+                                <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                                    <li><strong>วัตถุประสงค์และหลักสำคัญ:</strong> <span class="recall-item" onclick="toggleRecallItem(this)">เน้น Fact-finding (ค้นหาข้อเท็จจริงและสาเหตุรากเหง้า) ไม่ใช่ Fault-finding (หาแพะ/ลงโทษ) และทำ ASAP (โดยเร็วที่สุด) หลังช่วยคนและรักษาที่เกิดเหตุ</span></li>
+                                    <li><strong>สิ่งที่ต้องสอบสวนและผู้สอบสวน:</strong> <span class="recall-item" onclick="toggleRecallItem(this)">สอบสวนอุบัติเหตุบาดเจ็บหยุดงาน/สาหัส/เสียชีวิต ทรัพย์สินเสียหายมาก และ Near Miss เสี่ยงสูง (HiPo) โดยหัวหน้างาน จป. ผู้เชี่ยวชาญ และผู้บริหาร</span></li>
+                                    <li><strong>เทคนิคเก็บข้อมูลและวิเคราะห์:</strong> <span class="recall-item" onclick="toggleRecallItem(this)">เก็บหลักฐาน 4P (People, Position, Parts, Paper), 5W1H และวิเคราะห์ด้วย 5 Whys, Fishbone/4M, FTA (AND/OR Gate) รวมถึง JSA และ SSOP</span></li>
                                 </ul>
                             </div>
                         </div>
@@ -757,22 +851,22 @@
                                     <i class="fa-solid fa-calculator text-ocean-600"></i> สูตรสถิติอุบัติเหตุ (ANSI Z16.1) และเครื่องคิดเลขจำลอง
                                 </h4>
                                 <span class="text-[11px] font-semibold text-ocean-800 bg-white px-2.5 py-0.5 rounded-full border border-ocean-200">
-                                    ฐานมาตรฐาน 1,000,000 ชั่วโมงทำงาน • เสียชีวิต/ทุพพลภาพถาวร = <span class="recall-mask" onclick="toggleMask(this)">6,000 วัน</span>
+                                    ฐาน 1,000,000 ชม. • เสียชีวิต/ทุพพลภาพถาวร = <span class="recall-item font-bold" onclick="toggleRecallItem(this)">6,000 วัน</span>
                                 </span>
                             </div>
 
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
                                 <div class="bg-white p-3 rounded-xl border border-ocean-100">
                                     <div class="font-bold text-ocean-800">IFR (อัตราความถี่การบาดเจ็บ)</div>
-                                    <div class="font-mono text-[11px] text-slate-700 mt-1">= (จำนวนครั้งบาดเจ็บ × 1,000,000) ÷ ชั่วโมงทำงานรวม</div>
+                                    <div class="recall-item recall-block font-mono text-[11px] text-slate-800 mt-1" onclick="toggleRecallItem(this)">= (จำนวนครั้งบาดเจ็บหยุดงาน × 1,000,000) ÷ ชั่วโมงทำงานรวม</div>
                                 </div>
                                 <div class="bg-white p-3 rounded-xl border border-ocean-100">
                                     <div class="font-bold text-safety-800">ISR (อัตราความรุนแรงการบาดเจ็บ)</div>
-                                    <div class="font-mono text-[11px] text-slate-700 mt-1">= (จำนวนวันสูญเสียรวม × 1,000,000) ÷ ชั่วโมงทำงานรวม</div>
+                                    <div class="recall-item recall-block font-mono text-[11px] text-slate-800 mt-1" onclick="toggleRecallItem(this)">= (จำนวนวันสูญเสียรวม × 1,000,000) ÷ ชั่วโมงทำงานรวม</div>
                                 </div>
                                 <div class="bg-white p-3 rounded-xl border border-indigo-100">
                                     <div class="font-bold text-indigo-800">FSI (ดัชนีความรุนแรงความถี่)</div>
-                                    <div class="font-mono text-[11px] text-slate-700 mt-1">= (IFR × ISR) ÷ 1,000</div>
+                                    <div class="recall-item recall-block font-mono text-[11px] text-slate-800 mt-1" onclick="toggleRecallItem(this)">= (IFR × ISR) ÷ 1,000</div>
                                 </div>
                             </div>
 
@@ -810,7 +904,8 @@
                             </div>
 
                             <p class="text-xs text-slate-700">
-                                <strong>ประโยชน์ของการประเมินสถิติการบาดเจ็บ:</strong> ใช้เปรียบเทียบแนวโน้มความปลอดภัยขององค์กรกับอดีตหรือมาตรฐานอุตสาหกรรม ค้นหาแผนก/งานที่มีความเสี่ยงสูง จัดสรรทรัพยากรและงบประมาณได้ตรงจุด และประเมินประสิทธิผลของมาตรการป้องกัน
+                                <strong>ประโยชน์ของการประเมินสถิติการบาดเจ็บ:</strong>
+                                <span class="recall-item" onclick="toggleRecallItem(this)">เปรียบเทียบแนวโน้มความปลอดภัยกับอดีตและมาตรฐาน ระบุแผนก/งานที่มีความเสี่ยงสูง จัดสรรงบประมาณและทรัพยากรได้ตรงจุด และประเมินประสิทธิผลของมาตรการป้องกัน</span>
                             </p>
                         </div>
                     </article>
@@ -821,10 +916,10 @@
                 <div class="bg-gradient-to-r from-ocean-900 to-safety-800 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div>
                         <h4 class="font-heading font-bold text-base sm:text-lg">พร้อมทดสอบความเข้าใจหรือยัง?</h4>
-                        <p class="text-xs sm:text-sm text-ocean-100">สลับไปยังหน้าข้อสอบเพื่อทำชุดกลางภาคจำลอง 80 ข้อ หรือฝึกทำแยกหัวข้อ (30 ข้อ/บท)</p>
+                        <p class="text-xs sm:text-sm text-ocean-100">สลับไปยังหน้า 2: ข้อสอบ เพื่อทำชุดกลางภาคจำลอง 80 ข้อ หรือฝึกทำแยกหัวข้อ (30 ข้อ/บท)</p>
                     </div>
                     <button onclick="switchMainPage('quiz')" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-heading font-semibold text-sm shadow transition flex items-center gap-2 shrink-0 cursor-pointer">
-                        <i class="fa-solid fa-pen-to-square"></i> ไปที่หน้าข้อสอบ
+                        <i class="fa-solid fa-pen-to-square"></i> ไปที่หน้า 2: ข้อสอบ
                     </button>
                 </div>
             </section>
@@ -1243,7 +1338,7 @@
             <div>© 2026 ระบบทบทวนวิชาอาชีวอนามัยและความปลอดภัย / วิศวกรรมความปลอดภัย</div>
             <div class="flex items-center gap-2">
                 <span>อ้างอิงตาม พ.ร.บ. ความปลอดภัย อาชีวอนามัย และสภาพแวดล้อมในการทำงาน พ.ศ. 2554 และมาตรฐานสากล</span>
-                <span id="secret-admin-trigger" onclick="handleSecretFooterClick()" class="cursor-default select-none text-slate-400 hover:text-slate-500 transition" title="v2.6">•</span>
+                <span id="secret-admin-trigger" onclick="handleSecretFooterClick()" class="cursor-default select-none text-slate-400 hover:text-slate-500 transition" title="v2.7">•</span>
             </div>
         </div>
     </footer>
@@ -1420,7 +1515,7 @@
 
             <div class="bg-white border-t border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 shrink-0">
                 <div class="text-[11px] text-slate-500">
-                    <i class="fa-solid fa-circle-info text-ocean-500 mr-1"></i> เข้าหน้านี้ด้วย <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[10px]">Ctrl + Shift + A</kbd> หรือคลิกที่โลโก้ 5 ครั้งติดกัน
+                    <i class="fa-solid fa-circle-info text-ocean-500 mr-1"></i> เข้าหน้านี้ด้วย <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[10px]">Ctrl + Shift + A</kbd> หรือคลิกที่ • ท้ายหน้า 3 ครั้ง
                 </div>
                 <div id="reset-confirm-group" class="flex items-center gap-2">
                     <button id="btn-show-reset" onclick="promptResetStats()" class="px-3.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer">
@@ -2689,12 +2784,7 @@
                 ],
                 answer: 0,
                 explanation: "หลัก 3E ของการป้องกันอุบัติเหตุ ได้แก่ Engineering (วิศวกรรม), Education (การศึกษาฝึกอบรม) และ Enforcement (การบังคับใช้กฎระเบียบ)",
-                wrongExplanations: [
-                    "",
-                    "ไม่ใช่หลัก 3E ของวิศวกรรมความปลอดภัย",
-                    "ไม่ใช่หลัก 3E ของวิศวกรรมความปลอดภัย",
-                    "ไม่ใช่หลัก 3E ของวิศวกรรมความปลอดภัย"
-                ]
+                wrongExplanations: ["", "ไม่ใช่หลัก 3E ของวิศวกรรมความปลอดภัย", "ไม่ใช่หลัก 3E ของวิศวกรรมความปลอดภัย", "ไม่ใช่หลัก 3E ของวิศวกรรมความปลอดภัย"]
             },
             {
                 id: 312, topicId: 3,
@@ -2707,12 +2797,7 @@
                 ],
                 answer: 0,
                 explanation: "4E ประกอบด้วย Engineering, Education, Enforcement และ Encouragement (หรือ Enthusiasm) คือการจูงใจ ส่งเสริมการมีส่วนร่วม และสร้างแรงบันดาลใจ",
-                wrongExplanations: [
-                    "",
-                    "Elimination เป็นลำดับขั้นแรกของ Hierarchy of Controls ไม่ใช่ 4E",
-                    "Evacuation เป็นขั้นตอนในแผนฉุกเฉิน",
-                    "Extinguishing เป็นการระงับอัคคีภัย"
-                ]
+                wrongExplanations: ["", "Elimination เป็นลำดับขั้นแรกของ Hierarchy of Controls ไม่ใช่ 4E", "Evacuation เป็นขั้นตอนในแผนฉุกเฉิน", "Extinguishing เป็นการระงับอัคคีภัย"]
             },
             {
                 id: 313, topicId: 3,
@@ -2725,12 +2810,7 @@
                 ],
                 answer: 1,
                 explanation: "Swiss Cheese Model เปรียบเทียบระบบป้องกันขององค์กรเหมือนแผ่นชีสที่มีรูโหว่ เมื่อรูโหว่ของทุกแผ่นเรียงตรงกัน อุบัติเหตุร้ายแรงจึงเกิดขึ้น",
-                wrongExplanations: [
-                    "Reason เน้นว่าความผิดพลาดของมนุษย์มักเกิดจาก 'Latent Conditions' ในระบบบริหาร",
-                    "",
-                    "ระบบป้องกันหลายชั้นช่วยลดโอกาสเกิดอุบัติเหตุได้มากขึ้น",
-                    "Swiss Cheese Model ใช้ในการวิเคราะห์เชิงระบบ"
-                ]
+                wrongExplanations: ["Reason เน้นว่าความผิดพลาดของมนุษย์มักเกิดจาก 'Latent Conditions' ในระบบบริหาร", "", "ระบบป้องกันหลายชั้นช่วยลดโอกาสเกิดอุบัติเหตุได้มากขึ้น", "Swiss Cheese Model ใช้ในการวิเคราะห์เชิงระบบ"]
             },
             {
                 id: 314, topicId: 3,
@@ -2743,12 +2823,7 @@
                 ],
                 answer: 1,
                 explanation: "Latent Conditions คือจุดอ่อนเชิงระบบที่เกิดจากการตัดสินใจของผู้บริหารหรือผู้ออกแบบในอดีต ซึ่งซ่อนตัวอยู่เงียบๆ จนมาประจวบเหมาะกับความผิดพลาดหน้างาน",
-                wrongExplanations: [
-                    "การกดปุ่มผิดหน้างานจัดเป็น 'Active Failure'",
-                    "",
-                    "การสะดุดล้มเป็นเหตุการณ์ที่เกิดขึ้นทันที",
-                    "ไฟไหม้เป็นอุบัติเหตุที่เกิดขึ้นแล้ว"
-                ]
+                wrongExplanations: ["การกดปุ่มผิดหน้างานจัดเป็น 'Active Failure'", "", "การสะดุดล้มเป็นเหตุการณ์ที่เกิดขึ้นทันที", "ไฟไหม้เป็นอุบัติเหตุที่เกิดขึ้นแล้ว"]
             },
             {
                 id: 315, topicId: 3,
@@ -2761,12 +2836,7 @@
                 ],
                 answer: 0,
                 explanation: "Risk = Likelihood (โอกาสเกิด) × Severity (ความรุนแรงของผลกระทบ)",
-                wrongExplanations: [
-                    "",
-                    "จำนวนพนักงานและชั่วโมงทำงานใช้คำนวณอัตราความถี่การบาดเจ็บ (IFR)",
-                    "ต้นทุนทางตรงและทางอ้อมนำมาบวกกันเป็นต้นทุนรวมของอุบัติเหตุ",
-                    "ไม่ใช่นิยามของความเสี่ยงในการประเมินอันตราย"
-                ]
+                wrongExplanations: ["", "จำนวนพนักงานและชั่วโมงทำงานใช้คำนวณอัตราความถี่การบาดเจ็บ (IFR)", "ต้นทุนทางตรงและทางอ้อมนำมาบวกกันเป็นต้นทุนรวมของอุบัติเหตุ", "ไม่ใช่นิยามของความเสี่ยงในการประเมินอันตราย"]
             },
             {
                 id: 316, topicId: 3,
@@ -2779,12 +2849,7 @@
                 ],
                 answer: 1,
                 explanation: "Hazard คือตัวแหล่งกำเนิดอันตราย ส่วน Risk คือโอกาสและความรุนแรงที่จะเกิดความสูญเสียจาก Hazard นั้น",
-                wrongExplanations: [
-                    "ในทางวิศวกรรมความปลอดภัย สองคำนี้มีความหมายเฉพาะที่แตกต่างกัน",
-                    "",
-                    "Risk ประเมินจาก Likelihood และ Severity",
-                    "ทั้งคนและเครื่องจักรสามารถก่อให้เกิดทั้ง Hazard และ Risk ได้"
-                ]
+                wrongExplanations: ["ในทางวิศวกรรมความปลอดภัย สองคำนี้มีความหมายเฉพาะที่แตกต่างกัน", "", "Risk ประเมินจาก Likelihood และ Severity", "ทั้งคนและเครื่องจักรสามารถก่อให้เกิดทั้ง Hazard และ Risk ได้"]
             },
             {
                 id: 317, topicId: 3,
@@ -2797,12 +2862,7 @@
                 ],
                 answer: 0,
                 explanation: "5ส เป็นพื้นฐานสำคัญของการจัดการความปลอดภัย ช่วยขจัดสิ่งกีดขวาง ลดเชื้อเพลิงสะสม และทำให้เห็นความผิดปกติได้ง่าย",
-                wrongExplanations: [
-                    "",
-                    "ประโยชน์หลักของ 5ส คือประสิทธิภาพ คุณภาพ และความปลอดภัยในการทำงาน",
-                    "5ส ไม่ได้เพิ่มความเร็วรอบเครื่องจักรโดยตรง",
-                    "5ส เป็นพื้นฐานสนับสนุน แต่ไม่สามารถใช้แทนการตรวจสอบความปลอดภัยได้"
-                ]
+                wrongExplanations: ["ประโยชน์หลักของ 5ส คือประสิทธิภาพ คุณภาพ และความปลอดภัยในการทำงาน", "", "5ส ไม่ได้เพิ่มความเร็วรอบเครื่องจักรโดยตรง", "5ส เป็นพื้นฐานสนับสนุน แต่ไม่สามารถใช้แทนการตรวจสอบความปลอดภัยได้"]
             },
             {
                 id: 318, topicId: 3,
@@ -2810,12 +2870,7 @@
                 options: ["Safety Audit", "Tool Box Talk (หรือ Safety Talk / KYT)", "Management Review", "Emergency Drill"],
                 answer: 1,
                 explanation: "Tool Box Talk เป็นการประชุมสั้นๆ 5-10 นาที ณ จุดปฏิบัติงานก่อนเริ่มงาน เพื่อทบทวนอันตรายเฉพาะหน้าของงานในวันนั้น",
-                wrongExplanations: [
-                    "Safety Audit คือการตรวจประเมินระบบการจัดการความปลอดภัยอย่างเป็นทางการ",
-                    "",
-                    "Management Review คือการทบทวนนโยบายและผลการดำเนินงานโดยผู้บริหารระดับสูง",
-                    "Emergency Drill คือการฝึกซ้อมรับมือเหตุฉุกเฉิน"
-                ]
+                wrongExplanations: ["Safety Audit คือการตรวจประเมินระบบการจัดการความปลอดภัยอย่างเป็นทางการ", "", "Management Review คือการทบทวนนโยบายและผลการดำเนินงานโดยผู้บริหารระดับสูง", "Emergency Drill คือการฝึกซ้อมรับมือเหตุฉุกเฉิน"]
             },
             {
                 id: 319, topicId: 3,
@@ -2828,12 +2883,7 @@
                 ],
                 answer: 1,
                 explanation: "KYT (Kiken Yochi Training) คือการฝึกคาดการณ์อันตรายล่วงหน้าก่อนเริ่มงาน",
-                wrongExplanations: [
-                    "ไม่ใช่การฝึกซ่อมเครื่องจักร",
-                    "",
-                    "ไม่ใช่หลักสูตรปฐมพยาบาล",
-                    "ไม่เกี่ยวกับการคำนวณต้นทุน"
-                ]
+                wrongExplanations: ["ไม่ใช่การฝึกซ่อมเครื่องจักร", "", "ไม่ใช่หลักสูตรปฐมพยาบาล", "ไม่เกี่ยวกับการคำนวณต้นทุน"]
             },
             {
                 id: 320, topicId: 3,
@@ -2846,12 +2896,7 @@
                 ],
                 answer: 1,
                 explanation: "Total Loss Control ครอบคลุมทั้งคน (People) เครื่องจักรอุปกรณ์ (Equipment) วัสดุวัตถุดิบ (Material) และสิ่งแวดล้อม (Environment)",
-                wrongExplanations: [
-                    "การมองเฉพาะคนบาดเจ็บเป็นแนวคิดแบบดั้งเดิม",
-                    "",
-                    "แคบเกินไป ไม่ครอบคลุมทรัพยากรมนุษย์และสิ่งแวดล้อม",
-                    "งบการเงินเป็นผลปลายทาง"
-                ]
+                wrongExplanations: ["การมองเฉพาะคนบาดเจ็บเป็นแนวคิดแบบดั้งเดิม", "", "แคบเกินไป ไม่ครอบคลุมทรัพยากรมนุษย์และสิ่งแวดล้อม", "งบการเงินเป็นผลปลายทาง"]
             },
             {
                 id: 321, topicId: 3,
@@ -2864,12 +2909,7 @@
                 ],
                 answer: 1,
                 explanation: "Lagging Indicators คือตัวชี้วัดผลลัพธ์ที่เกิดขึ้นแล้ว เช่น จำนวนอุบัติเหตุ อัตราความถี่การบาดเจ็บ (IFR) อัตราความรุนแรง (ISR)",
-                wrongExplanations: [
-                    "จำนวนการฝึกอบรมเป็น 'Leading Indicator (ตัวชี้วัดเชิงรุก)'",
-                    "",
-                    "การรายงาน Near Miss เป็น 'Leading Indicator'",
-                    "การแก้ไขข้อบกพร่องเชิงป้องกันเป็น 'Leading Indicator'"
-                ]
+                wrongExplanations: ["จำนวนการฝึกอบรมเป็น 'Leading Indicator (ตัวชี้วัดเชิงรุก)'", "", "การรายงาน Near Miss เป็น 'Leading Indicator'", "การแก้ไขข้อบกพร่องเชิงป้องกันเป็น 'Leading Indicator'"]
             },
             {
                 id: 322, topicId: 3,
@@ -2882,12 +2922,7 @@
                 ],
                 answer: 0,
                 explanation: "Leading Indicators ช่วยวัดคุณภาพของกิจกรรมป้องกันก่อนที่จะเกิดอุบัติเหตุจริง",
-                wrongExplanations: [
-                    "",
-                    "ไม่เกี่ยวข้องกับการยกเว้นการรายงานตามกฎหมาย",
-                    "ไม่เกี่ยวกับการคำนวณโบนัส",
-                    "Lagging Indicators เป็นมาตรฐานที่กฎหมายกำหนด"
-                ]
+                wrongExplanations: ["", "ไม่เกี่ยวข้องกับการยกเว้นการรายงานตามกฎหมาย", "ไม่เกี่ยวกับการคำนวณโบนัส", "Lagging Indicators เป็นมาตรฐานที่กฎหมายกำหนด"]
             },
             {
                 id: 323, topicId: 3,
@@ -2900,12 +2935,7 @@
                 ],
                 answer: 1,
                 explanation: "วัฒนธรรมความปลอดภัยเชิงบวกคือค่านิยมและพฤติกรรมร่วมกันที่ยึดความปลอดภัยเป็นหัวใจแม้ไม่มีผู้คุม",
-                wrongExplanations: [
-                    "การทำตามกฎเฉพาะต่อหน้า จป. เป็นระยะพึ่งพาการควบคุม",
-                    "",
-                    "การลงโทษรุนแรงทำให้เกิดการปกปิดข้อมูล",
-                    "การเน้นยอดผลิตเหนือความปลอดภัยเป็นสาเหตุหลักของอุบัติเหตุร้ายแรง"
-                ]
+                wrongExplanations: ["การทำตามกฎเฉพาะต่อหน้า จป. เป็นระยะพึ่งพาการควบคุม", "", "การลงโทษรุนแรงทำให้เกิดการปกปิดข้อมูล", "การเน้นยอดผลิตเหนือความปลอดภัยเป็นสาเหตุหลักของอุบัติเหตุร้ายแรง"]
             },
             {
                 id: 324, topicId: 3,
@@ -2918,12 +2948,7 @@
                 ],
                 answer: 3,
                 explanation: "Bradley Curve: Reactive -> Dependent -> Independent -> Interdependent (ทุกคนดูแลตักเตือนกันเป็นทีม)",
-                wrongExplanations: [
-                    "Reactive เป็นขั้นเริ่มต้น",
-                    "Dependent ยังต้องอาศัยการบังคับจากหัวหน้า",
-                    "Independent พนักงานดูแลตัวเองได้ดี แต่ยังไม่ขยายไปดูแลเพื่อนร่วมงาน",
-                    ""
-                ]
+                wrongExplanations: ["Reactive เป็นขั้นเริ่มต้น", "Dependent ยังต้องอาศัยการบังคับจากหัวหน้า", "Independent พนักงานดูแลตัวเองได้ดี แต่ยังไม่ขยายไปดูแลเพื่อนร่วมงาน", ""]
             },
             {
                 id: 325, topicId: 3,
@@ -2936,12 +2961,7 @@
                 ],
                 answer: 1,
                 explanation: "Pre-contact Control คือการป้องกันก่อนเกิดเหตุ เช่น PM, JSA, การฝึกอบรม",
-                wrongExplanations: [
-                    "Sprinkler ทำงานเมื่อเกิดไฟไหม้แล้ว จัดเป็น 'Contact Control'",
-                    "",
-                    "การทำประกันภัยเป็นการโอนย้ายความเสี่ยงหลังเกิดเหตุ",
-                    "การส่งโรงพยาบาลเป็นการบรรเทาผลกระทบหลังเกิดเหตุ"
-                ]
+                wrongExplanations: ["Sprinkler ทำงานเมื่อเกิดไฟไหม้แล้ว จัดเป็น 'Contact Control'", "", "การทำประกันภัยเป็นการโอนย้ายความเสี่ยงหลังเกิดเหตุ", "การส่งโรงพยาบาลเป็นการบรรเทาผลกระทบหลังเกิดเหตุ"]
             },
             {
                 id: 326, topicId: 3,
@@ -2954,12 +2974,7 @@
                 ],
                 answer: 1,
                 explanation: "PPE ทำหน้าที่ดูดซับและลดความรุนแรง 'ในขณะเกิดการปะทะ (Contact Stage)'",
-                wrongExplanations: [
-                    "Pre-contact คือการป้องกันก่อนเกิดการปะทะ",
-                    "",
-                    "Post-contact คือการปฐมพยาบาลและฟื้นฟูหลังเกิดเหตุ",
-                    "PPE เป็นส่วนสำคัญของ Contact Control"
-                ]
+                wrongExplanations: ["Pre-contact คือการป้องกันก่อนเกิดการปะทะ", "", "Post-contact คือการปฐมพยาบาลและฟื้นฟูหลังเกิดเหตุ", "PPE เป็นส่วนสำคัญของ Contact Control"]
             },
             {
                 id: 327, topicId: 3,
@@ -2967,12 +2982,7 @@
                 options: ["ISO 9001:2015", "ISO 14001:2015", "ISO 45001:2018", "ISO 22000:2018"],
                 answer: 2,
                 explanation: "ISO 45001:2018 คือมาตรฐานสากลด้านระบบการจัดการอาชีวอนามัยและความปลอดภัย (OH&S Management Systems)",
-                wrongExplanations: [
-                    "ISO 9001 เป็นมาตรฐานระบบบริหารงานคุณภาพ",
-                    "ISO 14001 เป็นมาตรฐานระบบการจัดการสิ่งแวดล้อม",
-                    "",
-                    "ISO 22000 เป็นมาตรฐานระบบการจัดการความปลอดภัยของอาหาร"
-                ]
+                wrongExplanations: ["ISO 9001 เป็นมาตรฐานระบบบริหารงานคุณภาพ", "ISO 14001 เป็นมาตรฐานระบบการจัดการสิ่งแวดล้อม", "", "ISO 22000 เป็นมาตรฐานระบบการจัดการความปลอดภัยของอาหาร"]
             },
             {
                 id: 328, topicId: 3,
@@ -2998,12 +3008,7 @@
                 ],
                 answer: 1,
                 explanation: "Risk Transfer คือการถ่ายโอนภาระความสูญเสียหรือความเสี่ยงให้ผู้อื่น เช่น การทำประกันภัย",
-                wrongExplanations: [
-                    "การยกเลิกกระบวนการอันตรายเรียกว่า 'Risk Avoidance / Elimination'",
-                    "",
-                    "การติดระบบระบายอากาศเป็นการลดความเสี่ยงทางวิศวกรรม",
-                    "การสวม PPE เป็นการลดความรุนแรง"
-                ]
+                wrongExplanations: ["การยกเลิกกระบวนการอันตรายเรียกว่า 'Risk Avoidance / Elimination'", "", "การติดระบบระบายอากาศเป็นการลดความเสี่ยงทางวิศวกรรม", "การสวม PPE เป็นการลดความรุนแรง"]
             },
             {
                 id: 330, topicId: 3,
@@ -3016,12 +3021,7 @@
                 ],
                 answer: 0,
                 explanation: "ผู้ปฏิบัติงานหน้างานรู้จุดเสี่ยงจริง การมีส่วนร่วมทำให้มาตรการปลอดภัยใช้งานได้จริง",
-                wrongExplanations: [
-                    "",
-                    "ผู้บริหารยังคงมีความรับผิดชอบตามกฎหมายสูงสุด",
-                    "ไม่ได้มีเป้าหมายเพื่อลดจำนวนเจ้าหน้าที่ความปลอดภัย",
-                    "พนักงานไม่ต้องออกเงินซื้ออุปกรณ์เอง"
-                ]
+                wrongExplanations: ["", "ผู้บริหารยังคงมีความรับผิดชอบตามกฎหมายสูงสุด", "ไม่ได้มีเป้าหมายเพื่อลดจำนวนเจ้าหน้าที่ความปลอดภัย", "พนักงานไม่ต้องออกเงินซื้ออุปกรณ์เอง"]
             },
 
             // ==================== หัวข้อที่ 4: การป้องกันควบคุมอันตราย & PPE (30 ข้อ) ====================
@@ -3036,12 +3036,7 @@
                 ],
                 answer: 2,
                 explanation: "ลำดับขั้นการควบคุมอันตรายเรียงจากประสิทธิภาพสูงสุดไปต่ำสุดคือ: Elimination -> Substitution -> Engineering Controls -> Administrative Controls -> PPE",
-                wrongExplanations: [
-                    "PPE เป็นมาตรการลำดับสุดท้าย",
-                    "Administrative Controls อยู่ลำดับที่ 4",
-                    "",
-                    "Engineering Controls อยู่ลำดับที่ 3"
-                ]
+                wrongExplanations: ["PPE เป็นมาตรการลำดับสุดท้าย", "Administrative Controls อยู่ลำดับที่ 4", "", "Engineering Controls อยู่ลำดับที่ 3"]
             },
             {
                 id: 402, topicId: 4,
@@ -3054,12 +3049,7 @@
                 ],
                 answer: 1,
                 explanation: "การแทนที่สารเคมีหรือกระบวนการที่มีอันตรายสูง ด้วยสิ่งที่ปลอดภัยกว่า เรียกว่า 'Substitution (การทดแทน)'",
-                wrongExplanations: [
-                    "Elimination คือการเลิกขั้นตอนนั้นไปเลย",
-                    "",
-                    "Engineering Controls เช่น การติดตั้งระบบดูดควัน",
-                    "Administrative Controls เช่น การติดป้ายเตือนหรือจัดกะ"
-                ]
+                wrongExplanations: ["Elimination คือการเลิกขั้นตอนนั้นไปเลย", "", "Engineering Controls เช่น การติดตั้งระบบดูดควัน", "Administrative Controls เช่น การติดป้ายเตือนหรือจัดกะ"]
             },
             {
                 id: 403, topicId: 4,
@@ -3072,12 +3062,7 @@
                 ],
                 answer: 1,
                 explanation: "การออกแบบหรือดัดแปลงทางกายภาพเพื่อแยกคนออกจากอันตราย จัดเป็น 'Engineering Controls'",
-                wrongExplanations: [
-                    "ไม่ได้เปลี่ยนชนิดของสารเคมีที่ใช้",
-                    "",
-                    "ไม่ใช่การออกกฎระเบียบหรือตารางเวลาทำงาน",
-                    "ไม่ใช่การสวมใส่อุปกรณ์บนร่างกายคนงาน"
-                ]
+                wrongExplanations: ["ไม่ได้เปลี่ยนชนิดของสารเคมีที่ใช้", "", "ไม่ใช่การออกกฎระเบียบหรือตารางเวลาทำงาน", "ไม่ใช่การสวมใส่อุปกรณ์บนร่างกายคนงาน"]
             },
             {
                 id: 404, topicId: 4,
@@ -3090,12 +3075,7 @@
                 ],
                 answer: 1,
                 explanation: "PPE เป็นเพียงสิ่งกีดขวางระหว่างอันตรายกับร่างกายมนุษย์ หากบกพร่องหรือไม่ได้สวมใส่ อันตรายจะเกิดได้ทันที",
-                wrongExplanations: [
-                    "โดยทั่วไป PPE มักมีต้นทุนเริ่มต้นต่ำกว่าการปรับปรุงทางวิศวกรรม",
-                    "",
-                    "กฎหมายบังคับให้ใช้ PPE เมื่อมาตรการลำดับบนยังไม่เพียงพอ",
-                    "PPE มีหลายประเภทครอบคลุมหลายอวัยวะ"
-                ]
+                wrongExplanations: ["โดยทั่วไป PPE มักมีต้นทุนเริ่มต้นต่ำกว่าการปรับปรุงทางวิศวกรรม", "", "กฎหมายบังคับให้ใช้ PPE เมื่อมาตรการลำดับบนยังไม่เพียงพอ", "PPE มีหลายประเภทครอบคลุมหลายอวัยวะ"]
             },
             {
                 id: 405, topicId: 4,
@@ -3108,12 +3088,7 @@
                 ],
                 answer: 1,
                 explanation: "LOTO คือการตัดแยกแหล่งพลังงานทั้งหมด ระบายพลังงานตกค้าง แล้วล็อกด้วยแม่กุญแจพร้อมติดป้ายเตือนก่อนซ่อมบำรุง",
-                wrongExplanations: [
-                    "กุญแจ LOTO ไม่ใช่กุญแจป้องกันขโมย",
-                    "",
-                    "ไม่เกี่ยวข้องกับการควบคุมเวลาพนักงาน",
-                    "ห้ามล็อกประตูทางออกฉุกเฉินโดยเด็ดขาด"
-                ]
+                wrongExplanations: ["กุญแจ LOTO ไม่ใช่กุญแจป้องกันขโมย", "", "ไม่เกี่ยวข้องกับการควบคุมเวลาพนักงาน", "ห้ามล็อกประตูทางออกฉุกเฉินโดยเด็ดขาด"]
             },
             {
                 id: 406, topicId: 4,
@@ -3126,12 +3101,7 @@
                 ],
                 answer: 1,
                 explanation: "ต้องมีขั้นตอน 'Try Out' เพื่อยืนยันว่าพลังงานถูกตัดจริงและไม่มีพลังงานตกค้าง",
-                wrongExplanations: [
-                    "หากไม่ทดสอบก่อน อาจเกิดอันตรายหากตัดไฟผิดวงจร",
-                    "",
-                    "ไม่จำเป็นต้องแจ้งฝ่ายบุคคล",
-                    "ยังคงต้องสวม PPE ที่เหมาะสม"
-                ]
+                wrongExplanations: ["หากไม่ทดสอบก่อน อาจเกิดอันตรายหากตัดไฟผิดวงจร", "", "ไม่จำเป็นต้องแจ้งฝ่ายบุคคล", "ยังคงต้องสวม PPE ที่เหมาะสม"]
             },
             {
                 id: 407, topicId: 4,
@@ -3144,12 +3114,7 @@
                 ],
                 answer: 1,
                 explanation: "หลักการ 'One Person, One Lock, One Key' กำหนดให้ทุกคนที่ทำงานคล้องล็อกส่วนตัวผ่าน Hasp",
-                wrongExplanations: [
-                    "หากใช้กุญแจตัวเดียว หัวหน้าช่างอาจเปิดเครื่องขณะเพื่อนยังทำงานอยู่",
-                    "",
-                    "Tagout อย่างเดียวไม่สามารถป้องกันทางกายภาพได้",
-                    "การยืนเฝ้ามีความเสี่ยงสูง"
-                ]
+                wrongExplanations: ["หากใช้กุญแจตัวเดียว หัวหน้าช่างอาจเปิดเครื่องขณะเพื่อนยังทำงานอยู่", "", "Tagout อย่างเดียวไม่สามารถป้องกันทางกายภาพได้", "การยืนเฝ้ามีความเสี่ยงสูง"]
             },
             {
                 id: 408, topicId: 4,
@@ -3162,12 +3127,7 @@
                 ],
                 answer: 0,
                 explanation: "In-running Nip Points คือจุดที่ชิ้นส่วนหมุนสองชิ้นหมุนสวนเข้าหากัน หรือชิ้นส่วนหมุนสัมผัสชิ้นส่วนเคลื่อนที่เชิงเส้น",
-                wrongExplanations: [
-                    "",
-                    "Shearing Action คือการเคลื่อนที่ตัดผ่านกันเหมือนใบมีดกรรไกร",
-                    "Punching Action คือการเคลื่อนที่ขึ้นลงกระแทกเจาะรู",
-                    "Bending Action คือการพับหรือดัดแผ่นโลหะ"
-                ]
+                wrongExplanations: ["", "Shearing Action คือการเคลื่อนที่ตัดผ่านกันเหมือนใบมีดกรรไกร", "Punching Action คือการเคลื่อนที่ขึ้นลงกระแทกเจาะรู", "Bending Action คือการพับหรือดัดแผ่นโลหะ"]
             },
             {
                 id: 409, topicId: 4,
@@ -3180,12 +3140,7 @@
                 ],
                 answer: 1,
                 explanation: "Interlocked Guard มีสวิตช์นิรภัยที่ตัดการทำงานของเครื่องทันทีเมื่อเปิดการ์ดออก",
-                wrongExplanations: [
-                    "Fixed Guard ยึดติดถาวรและไม่มีสวิตช์ตัดไฟ",
-                    "",
-                    "Adjustable Guard ต้องปรับขนาดช่องเปิดด้วยมือ",
-                    "Self-Adjusting Guard เปิด-ปิดตามขนาดชิ้นงาน"
-                ]
+                wrongExplanations: ["Fixed Guard ยึดติดถาวรและไม่มีสวิตช์ตัดไฟ", "", "Adjustable Guard ต้องปรับขนาดช่องเปิดด้วยมือ", "Self-Adjusting Guard เปิด-ปิดตามขนาดชิ้นงาน"]
             },
             {
                 id: 410, topicId: 4,
@@ -3198,12 +3153,7 @@
                 ],
                 answer: 0,
                 explanation: "ม่านแสงนิรภัย (Safety Light Curtain) เป็น Presence-Sensing Device ที่สั่งหยุดเครื่องทันทีเมื่อมีการตัดผ่านลำแสง",
-                wrongExplanations: [
-                    "",
-                    "Two-Hand Control บังคับให้ใช้มือทั้งสองข้างกดปุ่มพร้อมกัน",
-                    "Pullback Device ใช้สายดึงมือออกจากจุดอันตราย",
-                    "Fixed Guard เป็นแผงกั้นทางกายภาพ"
-                ]
+                wrongExplanations: ["", "Two-Hand Control บังคับให้ใช้มือทั้งสองข้างกดปุ่มพร้อมกัน", "Pullback Device ใช้สายดึงมือออกจากจุดอันตราย", "Fixed Guard เป็นแผงกั้นทางกายภาพ"]
             },
             {
                 id: 411, topicId: 4,
@@ -3216,12 +3166,7 @@
                 ],
                 answer: 1,
                 explanation: "Two-Hand Control ต้องแยกห่างและมีครอบกันโกง เพื่อให้มือทั้งสองอยู่ห่างจุดอันตรายขณะเครื่องทำงาน",
-                wrongExplanations: [
-                    "หากอยู่ติดกันคนงานจะใช้มือเดียวกดแล้วล้วงมือเข้าไปได้",
-                    "",
-                    "ต้องกดทั้งสองปุ่มพร้อมกัน",
-                    "การพันเทปกาวเป็นการทำลายระบบความปลอดภัย"
-                ]
+                wrongExplanations: ["หากอยู่ติดกันคนงานจะใช้มือเดียวกดแล้วล้วงมือเข้าไปได้", "", "ต้องกดทั้งสองปุ่มพร้อมกัน", "การพันเทปกาวเป็นการทำลายระบบความปลอดภัย"]
             },
             {
                 id: 412, topicId: 4,
@@ -3234,12 +3179,7 @@
                 ],
                 answer: 1,
                 explanation: "RCD เปรียบเทียบกระแส L และ N หากมีไฟรั่วลงดินเกินพิกัดจะตัดไฟอย่างรวดเร็ว",
-                wrongExplanations: [
-                    "การตรวจจับกระแสเกินและความร้อนเป็นหน้าที่ของ MCB หรือฟิวส์",
-                    "",
-                    "ไม่ได้เพิ่มแรงดันไฟฟ้า",
-                    "ไม่ได้แปลงชนิดกระแสไฟฟ้า"
-                ]
+                wrongExplanations: ["การตรวจจับกระแสเกินและความร้อนเป็นหน้าที่ของ MCB หรือฟิวส์", "", "ไม่ได้เพิ่มแรงดันไฟฟ้า", "ไม่ได้แปลงชนิดกระแสไฟฟ้า"]
             },
             {
                 id: 413, topicId: 4,
@@ -3252,12 +3192,7 @@
                 ],
                 answer: 1,
                 explanation: "สายดินสร้างเส้นทางความต้านทานต่ำให้กระแสไฟรั่วลงดินแทนที่จะไหลผ่านร่างกายมนุษย์",
-                wrongExplanations: [
-                    "สายดินไม่ได้ลดการใช้พลังงานไฟฟ้า",
-                    "",
-                    "การป้องกันฟ้าผ่าเป็นหน้าที่ของระบบล่อฟ้า",
-                    "ไม่เกี่ยวกับความเร็วรอบมอเตอร์"
-                ]
+                wrongExplanations: ["สายดินไม่ได้ลดการใช้พลังงานไฟฟ้า", "", "การป้องกันฟ้าผ่าเป็นหน้าที่ของระบบล่อฟ้า", "ไม่เกี่ยวกับความเร็วรอบมอเตอร์"]
             },
             {
                 id: 414, topicId: 4,
@@ -3270,12 +3205,7 @@
                 ],
                 answer: 2,
                 explanation: "CO2 และ Clean Agent ไม่นำไฟฟ้าและระเหยไม่ทิ้งคราบ จึงเหมาะกับอุปกรณ์ไฟฟ้าและอิเล็กทรอนิกส์",
-                wrongExplanations: [
-                    "น้ำเป็นตัวนำไฟฟ้า ห้ามใช้ดับเพลิง Class C",
-                    "โฟมมีส่วนประกอบของน้ำ เป็นตัวนำไฟฟ้า",
-                    "",
-                    "น้ำแรงดันสูงเป็นตัวนำไฟฟ้าและทำลายอุปกรณ์ไฟฟ้า"
-                ]
+                wrongExplanations: ["น้ำเป็นตัวนำไฟฟ้า ห้ามใช้ดับเพลิง Class C", "โฟมมีส่วนประกอบของน้ำ เป็นตัวนำไฟฟ้า", "", "น้ำแรงดันสูงเป็นตัวนำไฟฟ้าและทำลายอุปกรณ์ไฟฟ้า"]
             },
             {
                 id: 415, topicId: 4,
@@ -3283,12 +3213,7 @@
                 options: ["Class A", "Class B", "Class D", "Class K (หรือ Class F ตามมาตรฐานยุโรป)"],
                 answer: 3,
                 explanation: "เพลิงประเภท K คือเพลิงจากน้ำมันประกอบอาหารและไขมันสัตว์",
-                wrongExplanations: [
-                    "Class A คือเชื้อเพลิงของแข็งธรรมดา",
-                    "Class B คือของเหลวไวไฟและก๊าซไวไฟ",
-                    "Class D คือโลหะติดไฟ",
-                    ""
-                ]
+                wrongExplanations: ["Class A คือเชื้อเพลิงของแข็งธรรมดา", "Class B คือของเหลวไวไฟและก๊าซไวไฟ", "Class D คือโลหะติดไฟ", ""]
             },
             {
                 id: 416, topicId: 4,
@@ -3872,6 +3797,7 @@
         // ==================== ตัวแปรสถานะ (STATE) ====================
         let currentMainPage = 'notes'; // 'notes' (หน้า 1 อ่านเนื้อหา) | 'quiz' (หน้า 2 ข้อสอบ)
         let recallModeEnabled = false;
+        let desktopSidebarCollapsed = false;
 
         let currentQuizType = null; // 'midterm' หรือ 'topic'
         let currentTopicId = null;
@@ -3899,7 +3825,7 @@
         let secretClickCount = 0;
         let secretClickTimer = null;
 
-        // ==================== การสลับหน้าหลัก & แถบเลือกข้างๆ (SIDEBAR) ====================
+        // ==================== การสลับหน้าหลัก & แถบเลือกข้างๆ (COLLAPSIBLE SIDEBAR) ====================
         function switchMainPage(page) {
             currentMainPage = page;
             const pageNotes = document.getElementById('page-notes');
@@ -3961,6 +3887,28 @@
             }
         }
 
+        function toggleDesktopSidebar() {
+            desktopSidebarCollapsed = !desktopSidebarCollapsed;
+            const sidebar = document.getElementById('main-sidebar');
+            const floatingBtn = document.getElementById('floating-expand-sidebar-btn');
+            const icon = document.getElementById('desktop-sidebar-icon');
+            const label = document.getElementById('desktop-sidebar-label');
+
+            if (desktopSidebarCollapsed) {
+                sidebar.classList.add('desktop-collapsed');
+                floatingBtn.classList.remove('hidden');
+                floatingBtn.classList.add('flex');
+                if (icon) icon.className = 'fa-solid fa-angles-right';
+                if (label) label.textContent = 'ขยายแถบ';
+            } else {
+                sidebar.classList.remove('desktop-collapsed');
+                floatingBtn.classList.add('hidden');
+                floatingBtn.classList.remove('flex');
+                if (icon) icon.className = 'fa-solid fa-angles-left';
+                if (label) label.textContent = 'พับแถบ';
+            }
+        }
+
         function jumpToStudyTopic(topicDomId) {
             if (currentMainPage !== 'notes') {
                 switchMainPage('notes');
@@ -3975,28 +3923,59 @@
             }, 60);
         }
 
-        // ==================== ฟังก์ชันหน้าอ่านเนื้อหา (STUDY NOTES HELPERS) ====================
+        // ==================== โหมดทวนความจำ (EXPANDED RECALL / BLUR MODE) ====================
         function toggleRecallMode() {
             recallModeEnabled = !recallModeEnabled;
             const btn = document.getElementById('btn-recall-mode');
+            const bulkActions = document.getElementById('recall-bulk-actions');
             const helper = document.getElementById('recall-helper-note');
-            const masks = document.querySelectorAll('.recall-mask');
+            const items = document.querySelectorAll('.recall-item');
 
             if (recallModeEnabled) {
+                document.body.classList.add('recall-active');
+                items.forEach(item => item.classList.remove('revealed'));
                 btn.innerHTML = '<i class="fa-solid fa-eye"></i> <span>โหมดทวนจำ: เปิดอยู่</span>';
-                btn.className = "px-3.5 py-2 rounded-xl border border-emerald-500 bg-emerald-600 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer";
+                btn.className = "px-3.5 py-2 rounded-xl border border-emerald-600 bg-emerald-600 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer";
+                bulkActions.classList.remove('hidden');
+                bulkActions.classList.add('flex');
                 helper.classList.remove('hidden');
-                masks.forEach(m => m.classList.remove('revealed'));
             } else {
+                document.body.classList.remove('recall-active');
+                items.forEach(item => item.classList.remove('revealed'));
                 btn.innerHTML = '<i class="fa-solid fa-eye-slash"></i> <span>โหมดทวนจำ: ปิดอยู่</span>';
                 btn.className = "px-3.5 py-2 rounded-xl border border-ocean-200 bg-ocean-50 hover:bg-ocean-100 text-ocean-800 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer";
+                bulkActions.classList.add('hidden');
+                bulkActions.classList.remove('flex');
                 helper.classList.add('hidden');
-                masks.forEach(m => m.classList.add('revealed'));
             }
+            updateRecallProgressBadge();
         }
 
-        function toggleMask(el) {
+        function toggleRecallItem(el) {
+            if (!recallModeEnabled) return;
             el.classList.toggle('revealed');
+            updateRecallProgressBadge();
+        }
+
+        function setAllRecallRevealed(reveal) {
+            if (!recallModeEnabled) return;
+            const items = document.querySelectorAll('.recall-item');
+            items.forEach(item => {
+                if (reveal) {
+                    item.classList.add('revealed');
+                } else {
+                    item.classList.remove('revealed');
+                }
+            });
+            updateRecallProgressBadge();
+        }
+
+        function updateRecallProgressBadge() {
+            const badge = document.getElementById('recall-progress-badge');
+            if (!badge) return;
+            const total = document.querySelectorAll('.recall-item').length;
+            const revealed = document.querySelectorAll('.recall-item.revealed').length;
+            badge.textContent = `เปิดดูแล้ว ${revealed} / ${total} จุด`;
         }
 
         function setNotesFontSize(mode) {
@@ -4056,8 +4035,7 @@
         // ==================== เริ่มต้นระบบ (INITIALIZATION) ====================
         document.addEventListener('DOMContentLoaded', () => {
             try {
-                // เปิดเผยข้อความทวนจำในเบื้องต้นจนกว่าผู้ใช้จะกดเปิดโหมดทวนจำ
-                document.querySelectorAll('.recall-mask').forEach(m => m.classList.add('revealed'));
+                updateRecallProgressBadge();
                 calculateSafetyStats();
 
                 initAnalyticsTracking();
@@ -4459,7 +4437,7 @@
             });
         }
 
-        // ==================== MODAL เลือกโหมดเรียงข้อ / สุ่มข้อ ====================
+        // ==================== MODAL เลือกโหมดก่อนเริ่ม ====================
         function openModeModal(type, title, topicId = null) {
             if (currentMainPage !== 'quiz') {
                 switchMainPage('quiz');
